@@ -177,7 +177,9 @@ export async function getLatestFilms(limit: number): Promise<Film[]> {
     })
 
     const parser = new XMLParser({
-      isArray: (_, path) => path === "rss.channel.item"
+      isArray: (_, path) => path === "rss.channel.item",
+      tagValueProcessor: (tag, value) =>
+        tag === "letterboxd:filmTitle" ? undefined : value
     })
     const { rss }: XMLParserDocument<LetterboxdResponse> =
       parser.parse(response)

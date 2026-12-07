@@ -42,7 +42,7 @@ export async function GET(request: NextRequest) {
   return new Response(
     `
 <svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" fill="none">
-  <title>${escapeHtml(`${song.title} by ${escapeHtml(song.artist)}`)}</title>
+  <title>${escapeHtml(`${song.title} by ${song.artist}`)}</title>
   <defs>
     <rect id="cover" width="${COVER_WIDTH}" height="${COVER_HEIGHT}" rx="${COVER_RADIUS}" />
     <clipPath id="cover-mask">
@@ -66,7 +66,11 @@ export async function GET(request: NextRequest) {
       d="M32 16.576v14.697c0 1.075-.146 2.13-.614 3.105-.72 1.517-1.89 2.473-3.46 2.936-.868.26-1.764.402-2.67.442-2.369.122-4.425-1.538-4.844-3.95-.361-1.99.565-4.183 2.592-5.208.798-.401 1.667-.643 2.533-.824.945-.21 1.89-.401 2.825-.623.693-.16 1.14-.593 1.277-1.328.039-.16.048-.332.048-.492V11.318c0-.16-.03-.322-.067-.473-.097-.391-.37-.623-.76-.604-.4.02-.79.091-1.179.172-1.9.382-3.8.774-5.692 1.176l-9.228 1.92c-.04.01-.088.03-.128.03-.692.202-.935.524-.965 1.267-.01.11 0 .222 0 .332-.01 6.695 0 13.39-.01 20.084 0 1.087-.117 2.152-.535 3.156-.692 1.648-1.92 2.684-3.575 3.176-.878.261-1.774.413-2.691.442-2.388.091-4.377-1.547-4.785-3.97-.351-2.09.575-4.342 2.875-5.348.896-.382 1.822-.592 2.767-.793.711-.15 1.433-.301 2.144-.452.955-.21 1.452-.834 1.5-1.839V6.352c0-.322.04-.642.108-.955.175-.733.683-1.156 1.364-1.328.634-.172 1.287-.291 1.929-.432 1.832-.382 3.654-.765 5.486-1.137l5.662-1.187C25.584.971 27.249.62 28.926.279c.546-.11 1.102-.232 1.656-.273.769-.07 1.306.433 1.384 1.238.019.19.03.382.03.573v14.747l.004.012Z"
       transform="translate(${(COVER_WIDTH / 2 - COVER_PLACEHOLDER_WIDTH / 2) * 0.875}, ${COVER_HEIGHT / 2 - COVER_PLACEHOLDER_HEIGHT / 2})"
     />
-    <image href="${cover}" width="${COVER_WIDTH}" height="${COVER_HEIGHT}" preserveAspectRatio="xMidYMid slice" />
+    ${
+      cover
+        ? `<image href="${cover}" width="${COVER_WIDTH}" height="${COVER_HEIGHT}" preserveAspectRatio="xMidYMid slice" />`
+        : ""
+    }
     <use href="#cover" stroke="${dark ? "rgb(255 255 255 / 8%)" : "rgb(0 0 0 / 6%)"}" stroke-width="2" />
   </g>
   <g transform="translate(${COVER_WIDTH + PADDING}, 0)">
