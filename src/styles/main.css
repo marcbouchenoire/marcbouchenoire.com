@@ -108,7 +108,10 @@
 }
 
 @utility content {
-  @apply mx-auto w-full max-w-(--breakpoint-md) px-[max(--spacing(5),env(safe-area-inset-left))];
+  @apply mx-auto w-full max-w-(--breakpoint-md);
+
+  padding-right: max(--spacing(5), env(safe-area-inset-right));
+  padding-left: max(--spacing(5), env(safe-area-inset-left));
 }
 
 @utility content-md {
