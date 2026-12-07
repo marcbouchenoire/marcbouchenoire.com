@@ -11,6 +11,7 @@ import liveblocksThread from "public/work/liveblocks/thread.png"
 import masterThesis from "public/work/master/thesis.png"
 import masterVive from "public/work/master/vive.png"
 import type { ComponentProps, ReactNode } from "react"
+import { LazyVideo } from "src/components/LazyVideo"
 import { withExternalCdn } from "src/utils/with-external-cdn"
 import {
   CodeHighlight,
@@ -413,7 +414,7 @@ export function Work(props: ComponentProps<"section">) {
                   title="DevTools"
                 >
                   <div className="relative aspect-574/760 bg-black">
-                    <video
+                    <LazyVideo
                       autoPlay
                       className="absolute h-full w-full object-cover"
                       loop
@@ -536,7 +537,7 @@ export function Work(props: ComponentProps<"section">) {
                   title="liveblocks.io"
                 >
                   <div className="relative aspect-920/560 bg-black">
-                    <video
+                    <LazyVideo
                       autoPlay
                       className="absolute h-full w-full object-cover"
                       loop
@@ -556,7 +557,7 @@ export function Work(props: ComponentProps<"section">) {
                   title="liveblocks.io"
                 >
                   <div className="relative aspect-920/560 bg-black">
-                    <video
+                    <LazyVideo
                       autoPlay
                       className="absolute h-full w-full object-cover"
                       loop
@@ -611,7 +612,7 @@ export function Work(props: ComponentProps<"section">) {
                 title="framer.com"
               >
                 <div className="relative aspect-920/560 bg-black">
-                  <video
+                  <LazyVideo
                     autoPlay
                     className="absolute h-full w-full object-cover"
                     loop
@@ -689,7 +690,7 @@ export function Work(props: ComponentProps<"section">) {
                   }
                 >
                   <div className="relative aspect-920/560 bg-black">
-                    <video
+                    <LazyVideo
                       autoPlay
                       className="absolute h-full w-full object-cover"
                       loop
@@ -785,7 +786,7 @@ export function Work(props: ComponentProps<"section">) {
           <div className="sm:-ml-12 relative flex flex-1 items-center justify-center p-12 pt-0 sm:aspect-auto sm:basis-1/3 sm:p-0 lg:basis-1/2">
             <div className="perspective-far pointer-events-none relative z-2 aspect-4/3 w-full max-w-sm bg-green-600/0 drop-shadow-floaty sm:absolute sm:max-w-none lg:aspect-9/7">
               <Headset className="-rotate-z-6 pointer-events-auto absolute top-[16%] w-[90%]">
-                <video
+                <LazyVideo
                   autoPlay
                   className="absolute h-full w-full object-cover"
                   loop
@@ -809,7 +810,7 @@ export function Work(props: ComponentProps<"section">) {
                 className="-rotate-z-8 pointer-events-auto absolute top-[56%] right-[19%] w-[12%]"
                 direction="left"
               >
-                <video
+                <LazyVideo
                   autoPlay
                   className="absolute h-full w-full object-cover"
                   loop
