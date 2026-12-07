@@ -87,11 +87,17 @@ export function TofuPolaroid({
         }
       }
 
+      const handlePointerCancel = () => {
+        setDragging(false)
+      }
+
       document.addEventListener("pointerup", handlePointerUp)
+      document.addEventListener("pointercancel", handlePointerCancel)
 
       return () => {
         document.body.classList.remove("grabbing")
         document.removeEventListener("pointerup", handlePointerUp)
+        document.removeEventListener("pointercancel", handlePointerCancel)
       }
     }
 
