@@ -204,7 +204,7 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
         <li className="dark:text-gray-350 my-5 flex items-center gap-4 text-gray-500">
           <a
             className="focusable bg-lecolededesign/10 text-lecolededesign hover:bg-lecolededesign/20 focus-visible:ring-lecolededesign/40 dark:bg-lecolededesign-dark/20 dark:text-lecolededesign-dark dark:focus-visible:ring-lecolededesign-dark/40 dark:hover:bg-lecolededesign-dark/30 aspect-square w-13 flex-none cursor-pointer rounded-md transition"
-            href="https://en.lecolededesign.com/"
+            href="https://lecolededesign.com/en"
             rel="noreferrer"
             target="_blank"
           >
