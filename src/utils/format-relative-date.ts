@@ -1,9 +1,11 @@
 import {
-  formatDistanceToNowStrict,
+  formatDistanceStrict,
   isSameMinute,
   isToday,
   isTomorrow,
-  isYesterday
+  isYesterday,
+  parseISO,
+  startOfToday
 } from "date-fns"
 import { capitalize } from "./capitalize"
 
@@ -34,28 +36,31 @@ export interface FormatRelativeDateOptions {
  * @param [options.simplifyYesterday] - Whether to simplify a date from yesterday as "Yesterday".
  */
 export function formatRelativeDate(
-  date: Date,
+  date: Date | string,
   {
     simplifyToday,
     simplifyTomorrow,
     simplifyYesterday
   }: FormatRelativeDateOptions = {}
 ) {
-  if (simplifyToday && isToday(date)) {
+  const parsedDate = typeof date === "string" ? parseISO(date) : date
+  const now = typeof date === "string" ? startOfToday() : new Date()
+
+  if (simplifyToday && isToday(parsedDate)) {
     return "Today"
   }
 
-  if (simplifyTomorrow && isTomorrow(date)) {
+  if (simplifyTomorrow && isTomorrow(parsedDate)) {
     return "Tomorrow"
   }
 
-  if (simplifyYesterday && isYesterday(date)) {
+  if (simplifyYesterday && isYesterday(parsedDate)) {
     return "Yesterday"
   }
 
-  if (isSameMinute(date, new Date())) {
+  if (isSameMinute(parsedDate, now)) {
     return "Now"
   }
 
-  return capitalize(formatDistanceToNowStrict(date, { addSuffix: true }))
+  return capitalize(formatDistanceStrict(parsedDate, now, { addSuffix: true }))
 }

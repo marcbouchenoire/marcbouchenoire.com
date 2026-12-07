@@ -99,7 +99,7 @@ export async function GET(request: NextRequest) {
       font-weight="var(--font-weight-semibold)"
       transform="translate(0, 44)"
     >
-      ${truncate(film.title, LABEL_LENGTH)}
+      ${escapeHtml(truncate(film.title, LABEL_LENGTH))}
     </text>
     <g transform="translate(-2, 57)">
       <g>

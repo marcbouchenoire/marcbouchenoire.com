@@ -1,4 +1,4 @@
-import { execSync } from "node:child_process"
+import { spawnSync } from "node:child_process"
 import { clsx } from "clsx"
 import { cacheLife } from "next/cache"
 import { type ComponentProps, Suspense } from "react"
@@ -29,9 +29,19 @@ async function Year(props: ComponentProps<"time">) {
  * @param props - A set of `span` props.
  */
 function LatestCommit(props: ComponentProps<"span">) {
-  const commit = process.env.VERCEL_GIT_COMMIT_SHA
-    ? process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7)
-    : execSync("git rev-parse --short HEAD").toString()
+  let commit = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7)
+
+  if (!commit) {
+    const result = spawnSync("git", ["rev-parse", "--short", "HEAD"], {
+      encoding: "utf8"
+    })
+
+    if (result.status !== 0) {
+      return null
+    }
+
+    commit = result.stdout.trim()
+  }
 
   return <span {...props}>#{commit}</span>
 }

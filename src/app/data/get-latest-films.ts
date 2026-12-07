@@ -95,7 +95,7 @@ interface LetterboxdResponse {
     /**
      * The feed's content.
      */
-    item: (LetterboxdFilmEntry | LetterboxdUnknownEntry)[]
+    item?: (LetterboxdFilmEntry | LetterboxdUnknownEntry)[]
   }
 }
 
@@ -103,7 +103,7 @@ export interface Film {
   /**
    * The date at which the film was watched.
    */
-  date: Date
+  date: string
 
   /**
    * The film's poster.
@@ -150,7 +150,7 @@ function formatFilm(entry: LetterboxdFilmEntry): Film {
     title: decode(entry["letterboxd:filmTitle"]),
     year: entry["letterboxd:filmYear"],
     rating: entry["letterboxd:memberRating"],
-    date: new Date(entry["letterboxd:watchedDate"]),
+    date: entry["letterboxd:watchedDate"],
     rewatch: entry["letterboxd:rewatch"] === "Yes",
     poster,
     url: LETTERBOXD_FILM_URL(slug)
@@ -176,11 +176,13 @@ export async function getLatestFilms(limit: number): Promise<Film[]> {
       return response.text()
     })
 
-    const parser = new XMLParser()
+    const parser = new XMLParser({
+      isArray: (_, path) => path === "rss.channel.item"
+    })
     const { rss }: XMLParserDocument<LetterboxdResponse> =
       parser.parse(response)
 
-    const films = rss.channel.item
+    const films = (rss.channel.item ?? [])
       .filter(
         (item): item is LetterboxdFilmEntry => "letterboxd:watchedDate" in item
       )

@@ -208,13 +208,15 @@ export async function getLatestSongs(limit: number): Promise<Song[]> {
     const songs = response.recenttracks.track
       .slice(0, limit + 1)
       .map(formatSong)
+    const [latestSong, previousSong] = songs
 
     // De-duplicate the first "now playing" song if needed
     if (
-      songs[0].playing &&
-      songs[0].url === songs[1].url &&
-      songs[1].date &&
-      Date.now() - songs[1].date.getTime() < NOW_PLAYING_DEDUPLICATION_THRESHOLD
+      latestSong?.playing &&
+      previousSong?.date &&
+      latestSong.url === previousSong.url &&
+      Date.now() - previousSong.date.getTime() <
+        NOW_PLAYING_DEDUPLICATION_THRESHOLD
     ) {
       songs.splice(1, 1)
     }

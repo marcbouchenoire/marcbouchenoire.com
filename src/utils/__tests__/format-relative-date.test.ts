@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test"
+import { describe, expect, it, setSystemTime } from "bun:test"
 import { addDays, subDays } from "date-fns"
 import { formatRelativeDate } from "../format-relative-date"
 
@@ -54,4 +54,19 @@ describe("formatRelativeDate", () => {
       }
     }
   )
+
+  it("formats date-only strings relative to the current calendar day", () => {
+    setSystemTime(new Date(1996, 9, 14, 23, 30))
+    try {
+      expect(formatRelativeDate("1996-10-14", { simplifyToday: true })).toBe(
+        "Today"
+      )
+      expect(
+        formatRelativeDate("1996-10-13", { simplifyYesterday: true })
+      ).toBe("Yesterday")
+      expect(formatRelativeDate("1996-10-12")).toBe("2 days ago")
+    } finally {
+      setSystemTime()
+    }
+  })
 })
