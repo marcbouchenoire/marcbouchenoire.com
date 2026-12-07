@@ -3,6 +3,7 @@ import type { NextConfig } from "next"
 const config: NextConfig = {
   trailingSlash: false,
   cacheComponents: true,
+  partialPrefetching: true,
   images: {
     qualities: [75, 95]
   },
