@@ -9,6 +9,11 @@ interface CustomizableTitleSelectProps extends ComponentProps<"span"> {
    * The options to select from.
    */
   options: string[]
+
+  /**
+   * The select's label.
+   */
+  label?: string
 }
 
 /**
@@ -16,9 +21,11 @@ interface CustomizableTitleSelectProps extends ComponentProps<"span"> {
  *
  * @param props - A set of `span` props.
  * @param props.options - The options to select from.
+ * @param [props.label] - The select's label.
  * @param [props.className] - A list of one or more classes.
  */
 function CustomizableTitleSelect({
+  label,
   options,
   className,
   ...props
@@ -42,6 +49,7 @@ function CustomizableTitleSelect({
         <span className="dark:text-gray-550 text-gray-300">*</span>
       </span>
       <select
+        aria-label={label}
         className="absolute inset-0 h-full w-full cursor-context-menu opacity-0"
         onChange={handleChange}
         value={value}
@@ -65,9 +73,13 @@ export function CustomizableTitle(props: ComponentProps<"span">) {
   return (
     <span {...props}>
       <CustomizableTitleSelect
+        label="Discipline"
         options={["Design", "Product", "Interaction", "System", "API"]}
       />{" "}
-      <CustomizableTitleSelect options={["Engineer", "Designer"]} />
+      <CustomizableTitleSelect
+        label="Role"
+        options={["Engineer", "Designer"]}
+      />
     </span>
   )
 }
