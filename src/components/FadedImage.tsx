@@ -46,7 +46,7 @@ export function FadedImage({
   )
 
   useEffect(() => {
-    if (ref.current.complete) {
+    if (ref.current.complete && ref.current.naturalWidth > 0) {
       setLoaded(true)
     }
   }, [])
