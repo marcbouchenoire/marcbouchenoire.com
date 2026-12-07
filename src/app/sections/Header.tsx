@@ -3,19 +3,16 @@
 import { clsx } from "clsx"
 import Image from "next/image"
 import Link from "next/link"
-import { usePathname, useSelectedLayoutSegment } from "next/navigation"
+import { useSelectedLayoutSegment } from "next/navigation"
 import portrait from "public/portrait.jpg"
-import { type ComponentProps, useMemo } from "react"
+import type { ComponentProps } from "react"
 import { capitalize } from "src/utils/capitalize"
 import { InternetTime } from "../components/InternetTime"
 import { ThemeToggle } from "../components/ThemeToggle"
 import styles from "./Header.module.css"
 
-function Breadcrumbs() {
-  const segment = useSelectedLayoutSegment()
-  const formattedSegment = useMemo(() => {
-    return segment && !segment.startsWith("/") ? capitalize(segment) : null
-  }, [segment])
+function Breadcrumbs({ segment }: { segment: string }) {
+  const formattedSegment = segment.startsWith("/") ? null : capitalize(segment)
 
   return (
     <span className="flex items-center whitespace-pre text-gray-700 leading-none dark:text-gray-100">
@@ -67,12 +64,16 @@ function Breadcrumbs() {
  * @param [props.className] - A list of one or more classes.
  */
 export function Header({ className, ...props }: ComponentProps<"header">) {
-  const pathname = usePathname()
+  const segment = useSelectedLayoutSegment()
 
   return (
     <header className={clsx(className, "pt-6 lg:pt-8")} {...props}>
       <div className="flex items-center justify-between text-gray-700 dark:text-gray-100">
-        {pathname === "/" ? <InternetTime /> : <Breadcrumbs />}
+        {segment === null ? (
+          <InternetTime />
+        ) : (
+          <Breadcrumbs segment={segment} />
+        )}
         <ThemeToggle />
       </div>
     </header>
