@@ -19,3 +19,22 @@
     @apply relative mx-[-0.495em] inline-block px-[0.5em];
   }
 }
+
+.links {
+  --column-gap: --spacing(2.5);
+  --row-gap: --spacing(3);
+
+  gap: var(--row-gap) var(--column-gap);
+
+  @apply -ml-2.5 mt-8 flex flex-wrap;
+
+  > a {
+    position: relative;
+
+    &::before {
+      position: absolute;
+      inset: calc(var(--row-gap) / -2) calc(var(--column-gap) / -2);
+      content: "";
+    }
+  }
+}

@@ -86,10 +86,10 @@ export function Introduction({
           .
         </p>
       </div>
-      <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3">
+      <div className={styles.links}>
         <a
           aria-label="Twitter (or 𝕏)"
-          className="focusable -ml-2.5 flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-twitter transition hover:text-twitter/50 hover:shadow-twitter/5 focus-visible:ring-twitter/40 dark:text-twitter-dark dark:focus-visible:ring-twitter-dark/40 dark:hover:text-twitter-dark/50"
+          className="focusable flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-twitter transition hover:text-twitter/50 hover:shadow-twitter/5 focus-visible:ring-twitter/40 dark:text-twitter-dark dark:focus-visible:ring-twitter-dark/40 dark:hover:text-twitter-dark/50"
           href="https://twitter.com/marcbouchenoire"
           rel="me noreferrer"
           target="_blank"
@@ -112,7 +112,7 @@ export function Introduction({
         </a>
         <a
           aria-label="Bluesky"
-          className="focusable -ml-2.5 flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-bluesky transition hover:text-bluesky/50 hover:shadow-bluesky/5 focus-visible:ring-bluesky/40 dark:text-bluesky-dark dark:focus-visible:ring-bluesky-dark/40 dark:hover:text-bluesky-dark/50"
+          className="focusable flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-bluesky transition hover:text-bluesky/50 hover:shadow-bluesky/5 focus-visible:ring-bluesky/40 dark:text-bluesky-dark dark:focus-visible:ring-bluesky-dark/40 dark:hover:text-bluesky-dark/50"
           href="https://bsky.app/profile/marcbouchenoire.com"
           rel="me noreferrer"
           target="_blank"
@@ -134,7 +134,7 @@ export function Introduction({
         </a>
         <a
           aria-label="Mastodon"
-          className="focusable -ml-2.5 flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-mastodon transition hover:text-mastodon/50 hover:shadow-mastodon/5 focus-visible:ring-mastodon/40 dark:text-mastodon-dark dark:focus-visible:ring-mastodon-dark/40 dark:hover:text-mastodon-dark/50"
+          className="focusable flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-mastodon transition hover:text-mastodon/50 hover:shadow-mastodon/5 focus-visible:ring-mastodon/40 dark:text-mastodon-dark dark:focus-visible:ring-mastodon-dark/40 dark:hover:text-mastodon-dark/50"
           href="https://mastodon.social/@marcbouchenoire"
           rel="me noreferrer"
           target="_blank"
@@ -156,7 +156,7 @@ export function Introduction({
         </a>
         <a
           aria-label="GitHub"
-          className="focusable -ml-2.5 flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-github transition hover:text-github/50 hover:shadow-github/5 focus-visible:ring-github/40 dark:text-github-dark dark:focus-visible:ring-github-dark/40 dark:hover:text-github-dark/50"
+          className="focusable flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-github transition hover:text-github/50 hover:shadow-github/5 focus-visible:ring-github/40 dark:text-github-dark dark:focus-visible:ring-github-dark/40 dark:hover:text-github-dark/50"
           href="https://github.com/marcbouchenoire"
           rel="me noreferrer"
           target="_blank"
@@ -178,7 +178,7 @@ export function Introduction({
         </a>
         <a
           aria-label="Dribbble"
-          className="focusable -ml-2.5 flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-dribbble transition hover:text-dribbble/50 hover:shadow-dribbble/5 focus-visible:ring-dribbble/40 dark:text-dribbble-dark dark:focus-visible:ring-dribbble-dark/40 dark:hover:text-dribbble-dark/50"
+          className="focusable flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-dribbble transition hover:text-dribbble/50 hover:shadow-dribbble/5 focus-visible:ring-dribbble/40 dark:text-dribbble-dark dark:focus-visible:ring-dribbble-dark/40 dark:hover:text-dribbble-dark/50"
           href="https://dribbble.com/marcbouchenoire"
           rel="me noreferrer"
           target="_blank"
@@ -199,7 +199,7 @@ export function Introduction({
           </svg>
         </a>
         <a
-          className="focusable -ml-2.5 flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-red-500 transition hover:text-red-500/50 hover:shadow-red-500/5 focus-visible:ring-red-500/40 dark:text-red-400 dark:focus-visible:ring-red-400/40 dark:hover:text-red-400/50"
+          className="focusable flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-red-500 transition hover:text-red-500/50 hover:shadow-red-500/5 focus-visible:ring-red-500/40 dark:text-red-400 dark:focus-visible:ring-red-400/40 dark:hover:text-red-400/50"
           href="mailto:mail@marcbouchenoire.com"
           title="Email"
         >
