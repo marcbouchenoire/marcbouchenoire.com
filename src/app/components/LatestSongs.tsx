@@ -33,7 +33,7 @@ function LatestSong({ song, className, ...props }: LatestSongProps) {
     <a
       className={clsx(
         className,
-        "focusable flex w-fit min-w-0 max-w-full gap-4 rounded-sm pr-2 ring-offset-4 transition hover:opacity-60 focus-visible:ring-red-500/40 dark:ring-offset-gray-900 dark:focus-visible:ring-red-400/40"
+        "focusable flex w-fit max-w-full min-w-0 gap-4 rounded-sm pr-2 ring-offset-4 transition hover:opacity-60 focus-visible:ring-red-500/40 dark:ring-offset-gray-900 dark:focus-visible:ring-red-400/40"
       )}
       href={url}
       rel="noreferrer"
@@ -62,9 +62,9 @@ function LatestSong({ song, className, ...props }: LatestSongProps) {
         )}
       </div>
       <div className="flex min-w-0 flex-col justify-center">
-        <small className="flex items-center font-semibold text-2xs text-rose-500 uppercase leading-tight tracking-widest dark:text-rose-400">
+        <small className="text-2xs flex items-center leading-tight font-semibold tracking-widest text-rose-500 uppercase dark:text-rose-400">
           <svg
-            className="-ml-px mr-1 flex-none will-change-transform"
+            className="mr-1 -ml-px flex-none will-change-transform"
             fill="currentColor"
             height="20"
             role="presentation"

@@ -10,16 +10,16 @@ import type { ComponentProps } from "react"
 export function Experience({ className, ...props }: ComponentProps<"section">) {
   return (
     <section className={clsx(className, "content")} {...props}>
-      <h2 className="mb-2 font-bold text-gray-800 text-xl dark:text-white">
+      <h2 className="mb-2 text-xl font-bold text-gray-800 dark:text-white">
         Experience
       </h2>
-      <p className="max-w-[46ch] text-gray-500 leading-relaxed dark:text-gray-350">
+      <p className="dark:text-gray-350 max-w-[46ch] leading-relaxed text-gray-500">
         The places I’ve worked and studied at.
       </p>
       <ul className="mt-8">
-        <li className="my-5 flex items-center gap-4 text-gray-500 dark:text-gray-350">
+        <li className="dark:text-gray-350 my-5 flex items-center gap-4 text-gray-500">
           <a
-            className="focusable aspect-square w-13 flex-none cursor-pointer rounded-md bg-liveblocks/10 text-liveblocks transition hover:bg-liveblocks/20 focus-visible:ring-liveblocks/40 dark:bg-liveblocks-dark/20 dark:text-liveblocks-dark dark:focus-visible:ring-liveblocks-dark/40 dark:hover:bg-liveblocks-dark/30"
+            className="focusable bg-liveblocks/10 text-liveblocks hover:bg-liveblocks/20 focus-visible:ring-liveblocks/40 dark:bg-liveblocks-dark/20 dark:text-liveblocks-dark dark:focus-visible:ring-liveblocks-dark/40 dark:hover:bg-liveblocks-dark/30 aspect-square w-13 flex-none cursor-pointer rounded-md transition"
             href="https://liveblocks.io/"
             rel="noreferrer"
             target="_blank"
@@ -44,9 +44,9 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
               <span className="truncate font-semibold text-gray-700 dark:text-gray-100">
                 Liveblocks
               </span>
-              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 font-medium text-gray-500 text-xs leading-none dark:bg-gray-800 dark:text-gray-400">
+              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 text-xs leading-none font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                 2023
-                <span className="mx-0.5 text-gray-350 dark:text-gray-550">
+                <span className="text-gray-350 dark:text-gray-550 mx-0.5">
                   –
                 </span>
                 Present
@@ -59,16 +59,16 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
             </p>
           </div>
         </li>
-        <li className="my-5 flex items-center gap-4 text-gray-500 dark:text-gray-350">
+        <li className="dark:text-gray-350 my-5 flex items-center gap-4 text-gray-500">
           <div className="aspect-square w-13 flex-none" />
           <div className="flex min-w-0 flex-col justify-center">
             <p className="mb-1 flex items-center">
               <span className="truncate font-semibold text-gray-700 dark:text-gray-100">
                 Liveblocks
               </span>
-              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 font-medium text-gray-500 text-xs leading-none dark:bg-gray-800 dark:text-gray-400">
+              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 text-xs leading-none font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                 2022
-                <span className="mx-0.5 text-gray-350 dark:text-gray-550">
+                <span className="text-gray-350 dark:text-gray-550 mx-0.5">
                   –
                 </span>
                 23
@@ -81,9 +81,9 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
             </p>
           </div>
         </li>
-        <li className="my-5 flex items-center gap-4 text-gray-500 dark:text-gray-350">
+        <li className="dark:text-gray-350 my-5 flex items-center gap-4 text-gray-500">
           <a
-            className="focusable aspect-square w-13 flex-none cursor-pointer rounded-md bg-framer/10 text-framer transition hover:bg-framer/20 focus-visible:ring-framer/40 dark:bg-framer-dark/20 dark:text-framer-dark dark:focus-visible:ring-framer-dark/40 dark:hover:bg-framer-dark/30"
+            className="focusable bg-framer/10 text-framer hover:bg-framer/20 focus-visible:ring-framer/40 dark:bg-framer-dark/20 dark:text-framer-dark dark:focus-visible:ring-framer-dark/40 dark:hover:bg-framer-dark/30 aspect-square w-13 flex-none cursor-pointer rounded-md transition"
             href="https://www.framer.com/"
             rel="noreferrer"
             target="_blank"
@@ -108,9 +108,9 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
               <span className="truncate font-semibold text-gray-700 dark:text-gray-100">
                 Framer
               </span>
-              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 font-medium text-gray-500 text-xs leading-none dark:bg-gray-800 dark:text-gray-400">
+              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 text-xs leading-none font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                 2021
-                <span className="mx-0.5 text-gray-350 dark:text-gray-550">
+                <span className="text-gray-350 dark:text-gray-550 mx-0.5">
                   –
                 </span>
                 22
@@ -123,16 +123,16 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
             </p>
           </div>
         </li>
-        <li className="my-5 flex items-center gap-4 text-gray-500 dark:text-gray-350">
+        <li className="dark:text-gray-350 my-5 flex items-center gap-4 text-gray-500">
           <div className="aspect-square w-13 flex-none" />
           <div className="flex min-w-0 flex-col justify-center">
             <p className="mb-1 flex items-center">
               <span className="truncate font-semibold text-gray-700 dark:text-gray-100">
                 Framer
               </span>
-              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 font-medium text-gray-500 text-xs leading-none dark:bg-gray-800 dark:text-gray-400">
+              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 text-xs leading-none font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                 2019
-                <span className="mx-0.5 text-gray-350 dark:text-gray-550">
+                <span className="text-gray-350 dark:text-gray-550 mx-0.5">
                   –
                 </span>
                 21
@@ -145,14 +145,14 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
             </p>
           </div>
         </li>
-        <li className="my-5 flex items-center gap-4 text-gray-500 dark:text-gray-350">
+        <li className="dark:text-gray-350 my-5 flex items-center gap-4 text-gray-500">
           <div className="aspect-square w-13 flex-none" />
           <div className="flex min-w-0 flex-col justify-center">
             <p className="mb-1 flex items-center">
               <span className="truncate font-semibold text-gray-700 dark:text-gray-100">
                 Framer
               </span>
-              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 font-medium text-gray-500 text-xs leading-none dark:bg-gray-800 dark:text-gray-400">
+              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 text-xs leading-none font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                 2019
               </span>
             </p>
@@ -163,9 +163,9 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
             </p>
           </div>
         </li>
-        <li className="my-5 flex items-center gap-4 text-gray-500 dark:text-gray-350">
+        <li className="dark:text-gray-350 my-5 flex items-center gap-4 text-gray-500">
           <a
-            className="focusable aspect-square w-13 flex-none cursor-pointer rounded-md bg-awkward/10 text-awkward transition hover:bg-awkward/20 focus-visible:ring-awkward/40 dark:bg-awkward-dark/20 dark:text-awkward-dark dark:focus-visible:ring-awkward-dark/40 dark:hover:bg-awkward-dark/30"
+            className="focusable bg-awkward/10 text-awkward hover:bg-awkward/20 focus-visible:ring-awkward/40 dark:bg-awkward-dark/20 dark:text-awkward-dark dark:focus-visible:ring-awkward-dark/40 dark:hover:bg-awkward-dark/30 aspect-square w-13 flex-none cursor-pointer rounded-md transition"
             href="https://www.awkward.co/"
             rel="noreferrer"
             target="_blank"
@@ -190,7 +190,7 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
               <span className="truncate font-semibold text-gray-700 dark:text-gray-100">
                 Awkward
               </span>
-              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 font-medium text-gray-500 text-xs leading-none dark:bg-gray-800 dark:text-gray-400">
+              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 text-xs leading-none font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                 2018
               </span>
             </p>
@@ -201,9 +201,9 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
             </p>
           </div>
         </li>
-        <li className="my-5 flex items-center gap-4 text-gray-500 dark:text-gray-350">
+        <li className="dark:text-gray-350 my-5 flex items-center gap-4 text-gray-500">
           <a
-            className="focusable aspect-square w-13 flex-none cursor-pointer rounded-md bg-lecolededesign/10 text-lecolededesign transition hover:bg-lecolededesign/20 focus-visible:ring-lecolededesign/40 dark:bg-lecolededesign-dark/20 dark:text-lecolededesign-dark dark:focus-visible:ring-lecolededesign-dark/40 dark:hover:bg-lecolededesign-dark/30"
+            className="focusable bg-lecolededesign/10 text-lecolededesign hover:bg-lecolededesign/20 focus-visible:ring-lecolededesign/40 dark:bg-lecolededesign-dark/20 dark:text-lecolededesign-dark dark:focus-visible:ring-lecolededesign-dark/40 dark:hover:bg-lecolededesign-dark/30 aspect-square w-13 flex-none cursor-pointer rounded-md transition"
             href="https://en.lecolededesign.com/"
             rel="noreferrer"
             target="_blank"
@@ -228,9 +228,9 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
               <span className="truncate font-semibold text-gray-700 dark:text-gray-100">
                 L’École de Design
               </span>
-              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 font-medium text-gray-500 text-xs leading-none dark:bg-gray-800 dark:text-gray-400">
+              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 text-xs leading-none font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                 2017
-                <span className="mx-0.5 text-gray-350 dark:text-gray-550">
+                <span className="text-gray-350 dark:text-gray-550 mx-0.5">
                   –
                 </span>
                 19
@@ -243,16 +243,16 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
             </p>
           </div>
         </li>
-        <li className="my-5 flex items-center gap-4 text-gray-500 dark:text-gray-350">
+        <li className="dark:text-gray-350 my-5 flex items-center gap-4 text-gray-500">
           <div className="aspect-square w-13 flex-none" />
           <div className="flex min-w-0 flex-col justify-center">
             <p className="mb-1 flex items-center">
               <span className="truncate font-semibold text-gray-700 dark:text-gray-100">
                 L’École de Design
               </span>
-              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 font-medium text-gray-500 text-xs leading-none dark:bg-gray-800 dark:text-gray-400">
+              <span className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 text-xs leading-none font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                 2014
-                <span className="mx-0.5 text-gray-350 dark:text-gray-550">
+                <span className="text-gray-350 dark:text-gray-550 mx-0.5">
                   –
                 </span>
                 17

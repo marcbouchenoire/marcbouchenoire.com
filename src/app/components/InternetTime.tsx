@@ -186,10 +186,10 @@ export function InternetTime({ className, ...props }: ComponentProps<"a">) {
       <span
         className={clsx(
           styles.mask,
-          "pointer-events-none relative h-[3lh] translate-y-[0.125lh] select-none tabular-nums leading-none"
+          "pointer-events-none relative h-[3lh] translate-y-[0.125lh] leading-none tabular-nums select-none"
         )}
       >
-        <span className="absolute top-[1lh] select-text font-medium text-transparent">
+        <span className="absolute top-[1lh] font-medium text-transparent select-text">
           {time}
         </span>
         <span

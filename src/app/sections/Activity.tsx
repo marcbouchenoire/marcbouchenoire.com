@@ -15,10 +15,10 @@ const NUMBER_OF_ACTIVITIES = 3
 export function Activity({ className, ...props }: ComponentProps<"section">) {
   return (
     <section className={clsx(className, "content")} {...props}>
-      <h2 className="mb-2 font-bold text-gray-800 text-xl dark:text-white">
+      <h2 className="mb-2 text-xl font-bold text-gray-800 dark:text-white">
         Activity
       </h2>
-      <p className="max-w-[46ch] text-gray-500 leading-relaxed dark:text-gray-350">
+      <p className="dark:text-gray-350 max-w-[46ch] leading-relaxed text-gray-500">
         What I’ve recently{" "}
         <a
           className="link text-gray-800 dark:text-white"
@@ -41,11 +41,11 @@ export function Activity({ className, ...props }: ComponentProps<"section">) {
       </p>
       <RefreshBoundary className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
         <LatestSongs
-          className="min-w-0 max-w-full"
+          className="max-w-full min-w-0"
           limit={NUMBER_OF_ACTIVITIES}
         />
         <LatestFilms
-          className="min-w-0 max-w-full"
+          className="max-w-full min-w-0"
           limit={NUMBER_OF_ACTIVITIES}
         />
       </RefreshBoundary>

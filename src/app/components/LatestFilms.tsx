@@ -34,7 +34,7 @@ function LatestFilm({ film, className, ...props }: LatestFilmProps) {
     <a
       className={clsx(
         className,
-        "focusable flex w-fit min-w-0 max-w-full gap-4 rounded-sm pr-2 ring-offset-4 transition hover:opacity-60 focus-visible:ring-lime-500/40 dark:ring-offset-gray-900 dark:focus-visible:ring-lime-400/40"
+        "focusable flex w-fit max-w-full min-w-0 gap-4 rounded-sm pr-2 ring-offset-4 transition hover:opacity-60 focus-visible:ring-lime-500/40 dark:ring-offset-gray-900 dark:focus-visible:ring-lime-400/40"
       )}
       href={url}
       rel="noreferrer"
@@ -65,9 +65,9 @@ function LatestFilm({ film, className, ...props }: LatestFilmProps) {
         )}
       </div>
       <div className="flex min-w-0 flex-col justify-center">
-        <small className="flex items-center font-semibold text-2xs text-lime-500 uppercase leading-tight tracking-widest dark:text-lime-400">
+        <small className="text-2xs flex items-center leading-tight font-semibold tracking-widest text-lime-500 uppercase dark:text-lime-400">
           <svg
-            className="-ml-px mr-1 flex-none"
+            className="mr-1 -ml-px flex-none"
             height="20"
             role="presentation"
             width="20"
@@ -100,7 +100,7 @@ function LatestFilm({ film, className, ...props }: LatestFilmProps) {
           </span>{" "}
           {year && (
             <time
-              className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 font-medium text-gray-500 text-xs leading-none dark:bg-gray-800 dark:text-gray-400"
+              className="ml-1.5 inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 text-xs leading-none font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400"
               dateTime={String(year)}
             >
               {year}
@@ -111,7 +111,7 @@ function LatestFilm({ film, className, ...props }: LatestFilmProps) {
           <div
             aria-label={`${rating ?? 0} out of 5`}
             className={clsx(
-              "-ml-px relative h-[20px] w-[96px]",
+              "relative -ml-px h-[20px] w-[96px]",
               !rating && "skeleton"
             )}
             role="img"

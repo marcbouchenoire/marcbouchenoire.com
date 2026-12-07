@@ -59,7 +59,7 @@ export default function Layout({ children }: PropsWithChildren) {
                 <div
                   className={clsx(
                     styles.auraMask,
-                    "-z-1 absolute left-[-100%] h-full w-[300%] overflow-hidden opacity-50 [--aura-rainbow-offset:-20%] md:left-[-150%] md:w-[400%] dark:opacity-30 sm:[--aura-rainbow-offset:-15%] md:[--aura-offset:-10%]"
+                    "absolute left-[-100%] -z-1 h-full w-[300%] overflow-hidden opacity-50 [--aura-rainbow-offset:-20%] sm:[--aura-rainbow-offset:-15%] md:left-[-150%] md:w-[400%] md:[--aura-offset:-10%] dark:opacity-30"
                   )}
                 >
                   <div

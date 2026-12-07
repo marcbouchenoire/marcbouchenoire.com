@@ -21,7 +21,7 @@ export function Introduction({
     <section className={clsx(className, "content")} {...props}>
       <div>
         <div className="relative size-[80px]">
-          <div className="highlight dark:highlight-invert absolute h-full w-full select-none rounded-full bg-gray-800/10 dark:bg-gray-100/10">
+          <div className="highlight dark:highlight-invert absolute h-full w-full rounded-full bg-gray-800/10 select-none dark:bg-gray-100/10">
             <Image
               alt="Marc Bouchenoire"
               className="pointer-events-none absolute inset-0 h-full w-full overflow-hidden rounded-full"
@@ -34,40 +34,40 @@ export function Introduction({
           </div>
           <TofuPolaroid className="right-[-3.65rem] bottom-[-4.35rem] w-[8.5rem]" />
         </div>
-        <h1 className="mt-5 mb-2.5 font-semibold text-2xl text-gray-800 dark:text-white">
+        <h1 className="mt-5 mb-2.5 text-2xl font-semibold text-gray-800 dark:text-white">
           Marc Bouchenoire
         </h1>
-        <p className="text-gray-400 text-lg dark:text-gray-450">
+        <p className="dark:text-gray-450 text-lg text-gray-400">
           Detail-obsessed <CustomizableTitle />
         </p>
       </div>
-      <div className="mt-11 mb-10 text-gray-500 dark:text-gray-350">
-        <p className="my-4 max-w-[64ch] text-pretty leading-loose">
+      <div className="dark:text-gray-350 mt-11 mb-10 text-gray-500">
+        <p className="my-4 max-w-[64ch] leading-loose text-pretty">
           Designing and building{" "}
           <em className={clsx(styles.delightful, "cursor-text")}>
             <Characters>delightful</Characters>
           </em>{" "}
           products, interactions, and APIs.
         </p>
-        <p className="my-4 max-w-[56ch] text-pretty leading-loose">
+        <p className="my-4 max-w-[56ch] leading-loose text-pretty">
           I’m currently living in Nantes, France and working on collaborative
           components—amongst other things—at{" "}
           <a
-            className="group relative ml-[-0.05em] whitespace-nowrap pr-[0.2em] pl-[0.25em] font-medium text-liveblocks-alternate focus-visible:outline-hidden dark:text-liveblocks-alternate-dark"
+            className="group text-liveblocks-alternate dark:text-liveblocks-alternate-dark relative ml-[-0.05em] pr-[0.2em] pl-[0.25em] font-medium whitespace-nowrap focus-visible:outline-hidden"
             href="https://liveblocks.io/"
             rel="noreferrer"
             target="_blank"
           >
             <span
               aria-hidden
-              className="after:-left-px before:-z-1 pointer-events-none absolute top-[-0.075lh] left-0 h-[0.75lh] w-full select-none before:absolute before:inset-0 before:rounded-r-sm before:bg-liveblocks before:opacity-10 before:transition after:absolute after:top-[-25%] after:h-[125%] after:w-[2px] after:rounded-full after:bg-liveblocks group-hover:before:opacity-20 group-focus-visible:before:opacity-20 dark:after:bg-liveblocks-dark dark:before:bg-liveblocks-dark dark:before:opacity-20 dark:group-focus-visible:before:opacity-30 dark:group-hover:before:opacity-30"
+              className="before:bg-liveblocks after:bg-liveblocks dark:after:bg-liveblocks-dark dark:before:bg-liveblocks-dark pointer-events-none absolute top-[-0.075lh] left-0 h-[0.75lh] w-full select-none before:absolute before:inset-0 before:-z-1 before:rounded-r-sm before:opacity-10 before:transition group-hover:before:opacity-20 group-focus-visible:before:opacity-20 after:absolute after:top-[-25%] after:-left-px after:h-[125%] after:w-[2px] after:rounded-full dark:before:opacity-20 dark:group-hover:before:opacity-30 dark:group-focus-visible:before:opacity-30"
             >
-              <span className="-left-px absolute top-[-25%] h-[125%] w-[2px] rounded-full bg-liveblocks dark:bg-liveblocks-dark" />
-              <span className="-left-px -translate-y-full absolute top-0 origin-top-left whitespace-nowrap rounded-[0.35em] rounded-bl-none bg-liveblocks px-[0.3rem] py-[0.25rem] font-medium text-2xs text-white leading-none dark:bg-liveblocks-dark">
+              <span className="bg-liveblocks dark:bg-liveblocks-dark absolute top-[-25%] -left-px h-[125%] w-[2px] rounded-full" />
+              <span className="bg-liveblocks text-2xs dark:bg-liveblocks-dark absolute top-0 -left-px origin-top-left -translate-y-full rounded-[0.35em] rounded-bl-none px-[0.3rem] py-[0.25rem] leading-none font-medium whitespace-nowrap text-white">
                 Marc
                 {/* biome-ignore lint/a11y/noSvgWithoutTitle: The parent element has an `aria-hidden` attribute */}
                 <svg
-                  className="absolute bottom-[-0.25rem] left-[2px] z-1 size-[0.25rem] overflow-visible text-liveblocks dark:text-liveblocks-dark"
+                  className="text-liveblocks dark:text-liveblocks-dark absolute bottom-[-0.25rem] left-[2px] z-1 size-[0.25rem] overflow-visible"
                   fill="none"
                   viewBox="0 0 4 4"
                   xmlns="http://www.w3.org/2000/svg"
@@ -89,7 +89,7 @@ export function Introduction({
       <div className={styles.links}>
         <a
           aria-label="Twitter (or 𝕏)"
-          className="focusable flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-twitter transition hover:text-twitter/50 hover:shadow-twitter/5 focus-visible:ring-twitter/40 dark:text-twitter-dark dark:focus-visible:ring-twitter-dark/40 dark:hover:text-twitter-dark/50"
+          className="focusable text-twitter hover:text-twitter/50 hover:shadow-twitter/5 focus-visible:ring-twitter/40 dark:text-twitter-dark dark:focus-visible:ring-twitter-dark/40 dark:hover:text-twitter-dark/50 flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium transition"
           href="https://twitter.com/marcbouchenoire"
           rel="me noreferrer"
           target="_blank"
@@ -112,7 +112,7 @@ export function Introduction({
         </a>
         <a
           aria-label="Bluesky"
-          className="focusable flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-bluesky transition hover:text-bluesky/50 hover:shadow-bluesky/5 focus-visible:ring-bluesky/40 dark:text-bluesky-dark dark:focus-visible:ring-bluesky-dark/40 dark:hover:text-bluesky-dark/50"
+          className="focusable text-bluesky hover:text-bluesky/50 hover:shadow-bluesky/5 focus-visible:ring-bluesky/40 dark:text-bluesky-dark dark:focus-visible:ring-bluesky-dark/40 dark:hover:text-bluesky-dark/50 flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium transition"
           href="https://bsky.app/profile/marcbouchenoire.com"
           rel="me noreferrer"
           target="_blank"
@@ -134,7 +134,7 @@ export function Introduction({
         </a>
         <a
           aria-label="Mastodon"
-          className="focusable flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-mastodon transition hover:text-mastodon/50 hover:shadow-mastodon/5 focus-visible:ring-mastodon/40 dark:text-mastodon-dark dark:focus-visible:ring-mastodon-dark/40 dark:hover:text-mastodon-dark/50"
+          className="focusable text-mastodon hover:text-mastodon/50 hover:shadow-mastodon/5 focus-visible:ring-mastodon/40 dark:text-mastodon-dark dark:focus-visible:ring-mastodon-dark/40 dark:hover:text-mastodon-dark/50 flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium transition"
           href="https://mastodon.social/@marcbouchenoire"
           rel="me noreferrer"
           target="_blank"
@@ -156,7 +156,7 @@ export function Introduction({
         </a>
         <a
           aria-label="GitHub"
-          className="focusable flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-github transition hover:text-github/50 hover:shadow-github/5 focus-visible:ring-github/40 dark:text-github-dark dark:focus-visible:ring-github-dark/40 dark:hover:text-github-dark/50"
+          className="focusable text-github hover:text-github/50 hover:shadow-github/5 focus-visible:ring-github/40 dark:text-github-dark dark:focus-visible:ring-github-dark/40 dark:hover:text-github-dark/50 flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium transition"
           href="https://github.com/marcbouchenoire"
           rel="me noreferrer"
           target="_blank"
@@ -178,7 +178,7 @@ export function Introduction({
         </a>
         <a
           aria-label="Dribbble"
-          className="focusable flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-dribbble transition hover:text-dribbble/50 hover:shadow-dribbble/5 focus-visible:ring-dribbble/40 dark:text-dribbble-dark dark:focus-visible:ring-dribbble-dark/40 dark:hover:text-dribbble-dark/50"
+          className="focusable text-dribbble hover:text-dribbble/50 hover:shadow-dribbble/5 focus-visible:ring-dribbble/40 dark:text-dribbble-dark dark:focus-visible:ring-dribbble-dark/40 dark:hover:text-dribbble-dark/50 flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium transition"
           href="https://dribbble.com/marcbouchenoire"
           rel="me noreferrer"
           target="_blank"
@@ -199,7 +199,7 @@ export function Introduction({
           </svg>
         </a>
         <a
-          className="focusable flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-red-500 transition hover:text-red-500/50 hover:shadow-red-500/5 focus-visible:ring-red-500/40 dark:text-red-400 dark:focus-visible:ring-red-400/40 dark:hover:text-red-400/50"
+          className="focusable flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium text-red-500 transition hover:text-red-500/50 hover:shadow-red-500/5 focus-visible:ring-red-500/40 dark:text-red-400 dark:hover:text-red-400/50 dark:focus-visible:ring-red-400/40"
           href="mailto:mail@marcbouchenoire.com"
           title="Email"
         >

@@ -67,7 +67,7 @@ function Browser({
     <div
       className={clsx(
         className,
-        "dark:highlight-invert overflow-hidden rounded-lg bg-gray-50/80 shadow-floaty backdrop-blur-lg backdrop-saturate-200 dark:bg-gray-800/80"
+        "dark:highlight-invert shadow-floaty overflow-hidden rounded-lg bg-gray-50/80 backdrop-blur-lg backdrop-saturate-200 dark:bg-gray-800/80"
       )}
       {...props}
     >
@@ -99,11 +99,11 @@ function Browser({
         </div>
         {title &&
           (popup ? (
-            <div className="text-center text-3xs text-black/40 dark:text-white/40">
+            <div className="text-3xs text-center text-black/40 dark:text-white/40">
               {title}
             </div>
           ) : (
-            <div className="flex h-5 select-none items-center justify-center rounded-sm bg-black/5 px-3 text-3xs text-black/40 dark:bg-white/10 dark:text-white/40">
+            <div className="text-3xs flex h-5 items-center justify-center rounded-sm bg-black/5 px-3 text-black/40 select-none dark:bg-white/10 dark:text-white/40">
               <span className="max-w-full truncate text-center leading-none">
                 {title}
               </span>
@@ -129,7 +129,7 @@ function Code({ children, lang, title, className, ...props }: CodeProps) {
     <div
       className={clsx(
         className,
-        "highlight-invert overflow-hidden rounded-lg bg-gray-800/80 shadow-floaty backdrop-blur-lg backdrop-saturate-200"
+        "highlight-invert shadow-floaty overflow-hidden rounded-lg bg-gray-800/80 backdrop-blur-lg backdrop-saturate-200"
       )}
       {...props}
     >
@@ -140,7 +140,7 @@ function Code({ children, lang, title, className, ...props }: CodeProps) {
           <div className="aspect-square w-2 rounded-full bg-white/20" />
         </div>
         {title && (
-          <div className="text-center text-3xs text-white/40">{title}</div>
+          <div className="text-3xs text-center text-white/40">{title}</div>
         )}
       </div>
       <div className="flex-1">
@@ -170,12 +170,12 @@ function Phone({ direction, children, className, ...props }: PhoneProps) {
       className={clsx(
         className,
         styles.phoneShadow,
-        "dark:highlight-invert group aspect-425/862 rounded-[15.294%/7.541%] bg-white/80 shadow-floaty backdrop-blur-lg backdrop-saturate-200 dark:bg-gray-800/80"
+        "dark:highlight-invert group shadow-floaty aspect-425/862 rounded-[15.294%/7.541%] bg-white/80 backdrop-blur-lg backdrop-saturate-200 dark:bg-gray-800/80"
       )}
       data-direction={direction}
       {...props}
     >
-      <div className="absolute top-[2.7%] bottom-[3.1%] drop-shadow-phone group-data-[direction=left]:right-[5.4%] group-data-[direction=right]:right-[6.35%] group-data-[direction=left]:left-[6.35%] group-data-[direction=right]:left-[5.4%]">
+      <div className="drop-shadow-phone absolute top-[2.7%] bottom-[3.1%] group-data-[direction=left]:right-[5.4%] group-data-[direction=left]:left-[6.35%] group-data-[direction=right]:right-[6.35%] group-data-[direction=right]:left-[5.4%]">
         <svg className="absolute" height={0} role="presentation" width={0}>
           <clipPath clipPathUnits="objectBoundingBox" id="phone-mask">
             <path d="M0.779,0.011 V0.011 c0,0.011,-0.019,0.026,-0.062,0.026 h-0.432 C0.241,0.037,0.222,0.022,0.222,0.011 v0 c0,-0.005,0,-0.011,-0.02,-0.011 H0.116 C0.043,0,0,0.02,0,0.053 v0.893 C0,0.98,0.043,1,0.116,1 h0.769 C0.957,1,1,0.98,1,0.947 V0.053 C1,0.02,0.957,0,0.884,0 h-0.085 C0.779,0,0.779,0.005,0.779,0.011" />
@@ -244,7 +244,7 @@ function Book({ children, className, ...props }: ComponentProps<"div">) {
         className={clsx(
           styles.bookBackCoverGradient,
           styles.bookBackCoverSecondaryGradient,
-          "absolute inset-x-0 top-[5%] bottom-[-5%] rounded-[4.615%/3.297%] bg-current shadow-floaty"
+          "shadow-floaty absolute inset-x-0 top-[5%] bottom-[-5%] rounded-[4.615%/3.297%] bg-current"
         )}
       />
       <div
@@ -276,15 +276,15 @@ export function Work(props: ComponentProps<"section">) {
       <div className="content content-lg">
         <div
           className={clsx(
-            "relative z-1 mb-5 flex flex-col rounded-lg bg-blue-500 shadow-blue-500/10 shadow-xl before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-cyan-400/60 before:to-cyan-400/0 sm:mb-8 sm:flex-row lg:mb-10 dark:bg-blue-400 dark:shadow-blue-400/10 dark:before:from-cyan-300/60 dark:before:to-cyan-300/0",
-            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-2 **:[a]:decoration-blue-100/30 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-blue-100/50 **:[a]:focus-visible:ring-blue-100/30 **:[a]:dark:decoration-blue-900/20 **:[a]:dark:focus-visible:ring-blue-900/20 **:[a]:dark:hover:decoration-blue-900/40"
+            "relative z-1 mb-5 flex flex-col rounded-lg bg-blue-500 shadow-xl shadow-blue-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-cyan-400/60 before:to-cyan-400/0 sm:mb-8 sm:flex-row lg:mb-10 dark:bg-blue-400 dark:shadow-blue-400/10 dark:before:from-cyan-300/60 dark:before:to-cyan-300/0",
+            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-blue-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-blue-100/50 **:[a]:focus-visible:ring-blue-100/30 **:[a]:dark:decoration-blue-900/20 **:[a]:dark:hover:decoration-blue-900/40 **:[a]:dark:focus-visible:ring-blue-900/20"
           )}
         >
           <div className="z-1 flex-1 p-8 selection:bg-white/30 sm:basis-1/2 sm:p-12 sm:pr-10 dark:selection:bg-blue-900/30">
-            <h3 className="mb-3 text-pretty font-semibold text-lg text-white leading-none dark:text-blue-900">
+            <h3 className="mb-3 text-lg leading-none font-semibold text-pretty text-white dark:text-blue-900">
               Liveblocks
             </h3>
-            <p className="text-pretty text-blue-100 leading-relaxed dark:text-blue-900/80">
+            <p className="leading-relaxed text-pretty text-blue-100 dark:text-blue-900/80">
               I started getting involved on the product engineering side with{" "}
               <a
                 href="https://liveblocks.io/devtools"
@@ -361,10 +361,10 @@ export function Work(props: ComponentProps<"section">) {
               , and more.
             </p>
           </div>
-          <div className="sm:-mr-12 relative flex flex-1 items-center justify-center p-12 pt-8 pb-20 sm:aspect-auto sm:basis-1/3 sm:p-0 lg:basis-1/2">
+          <div className="relative flex flex-1 items-center justify-center p-12 pt-8 pb-20 sm:-mr-12 sm:aspect-auto sm:basis-1/3 sm:p-0 lg:basis-1/2">
             <div className="relative z-2 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none lg:aspect-9/7">
               <div className="perspective-far pointer-events-none absolute inset-0">
-                <div className="-rotate-z-4 pointer-events-auto absolute top-[-10%] right-[36%] aspect-460/520 w-[30%] translate-x-[-2%] rotate-x-14 rotate-y-6 overflow-hidden rounded-[2.6087%/2.3077%] shadow-floaty lg:top-[-12%] lg:right-[8%] lg:w-[40%]">
+                <div className="shadow-floaty pointer-events-auto absolute top-[-10%] right-[36%] aspect-460/520 w-[30%] translate-x-[-2%] rotate-x-14 rotate-y-6 -rotate-z-4 overflow-hidden rounded-[2.6087%/2.3077%] lg:top-[-12%] lg:right-[8%] lg:w-[40%]">
                   <div
                     className={clsx(
                       styles.scrollGradient,
@@ -382,7 +382,7 @@ export function Work(props: ComponentProps<"section">) {
                   </div>
                 </div>
                 <Code
-                  className="-rotate-z-6 pointer-events-auto absolute top-[20%] left-[6%] h-[60%] w-[52%] translate-x-[2%] rotate-x-16 rotate-y-18 text-[0.26rem] lg:top-[10%] lg:w-[52%] lg:text-[0.36rem]"
+                  className="pointer-events-auto absolute top-[20%] left-[6%] h-[60%] w-[52%] translate-x-[2%] rotate-x-16 rotate-y-18 -rotate-z-6 text-[0.26rem] lg:top-[10%] lg:w-[52%] lg:text-[0.36rem]"
                   lang="tsx"
                   title="Primitives.tsx"
                 >
@@ -409,7 +409,7 @@ export function Work(props: ComponentProps<"section">) {
                   `}
                 </Code>
                 <Browser
-                  className="-rotate-y-20 pointer-events-auto absolute right-[4%] bottom-[-10%] w-[50%] translate-x-[-2%] rotate-x-16 rotate-z-8 lg:right-0 lg:bottom-[-20%] lg:w-[56%]"
+                  className="pointer-events-auto absolute right-[4%] bottom-[-10%] w-[50%] translate-x-[-2%] rotate-x-16 -rotate-y-20 rotate-z-8 lg:right-0 lg:bottom-[-20%] lg:w-[56%]"
                   popup
                   title="DevTools"
                 >
@@ -427,8 +427,8 @@ export function Work(props: ComponentProps<"section">) {
                     />
                   </div>
                 </Browser>
-                <div className="-rotate-z-10 pointer-events-auto absolute bottom-[4%] left-0 aspect-648/463 w-[54%] translate-x-2 rotate-x-26 rotate-y-14 lg:bottom-[12%]">
-                  <div className="absolute top-[10.799%] right-[-17.9012%] z-1 aspect-292/332 w-[45.0617%] overflow-hidden rounded-[4.1096%/3.6145%] shadow-floaty">
+                <div className="pointer-events-auto absolute bottom-[4%] left-0 aspect-648/463 w-[54%] translate-x-2 rotate-x-26 rotate-y-14 -rotate-z-10 lg:bottom-[12%]">
+                  <div className="shadow-floaty absolute top-[10.799%] right-[-17.9012%] z-1 aspect-292/332 w-[45.0617%] overflow-hidden rounded-[4.1096%/3.6145%]">
                     <Image
                       alt="An emoji picker"
                       className="absolute h-full w-full object-cover"
@@ -437,7 +437,7 @@ export function Work(props: ComponentProps<"section">) {
                       width="120"
                     />
                   </div>
-                  <div className="absolute bottom-[15.982%] left-[32.4074%] z-1 aspect-135/253 w-[20.833%] overflow-hidden rounded-[6.6667%/3.5573%] shadow-floaty">
+                  <div className="shadow-floaty absolute bottom-[15.982%] left-[32.4074%] z-1 aspect-135/253 w-[20.833%] overflow-hidden rounded-[6.6667%/3.5573%]">
                     <Image
                       alt="A list of mention suggestions"
                       className="absolute h-full w-full object-cover"
@@ -446,7 +446,7 @@ export function Work(props: ComponentProps<"section">) {
                       width="60"
                     />
                   </div>
-                  <div className="absolute h-full w-full overflow-hidden rounded-[1.8518%/2.5918%] shadow-floaty">
+                  <div className="shadow-floaty absolute h-full w-full overflow-hidden rounded-[1.8518%/2.5918%]">
                     <div
                       className={clsx(
                         styles.scrollGradient,
@@ -469,15 +469,15 @@ export function Work(props: ComponentProps<"section">) {
         </div>
         <div
           className={clsx(
-            "relative my-5 flex flex-col rounded-lg bg-violet-500 shadow-violet-500/10 shadow-xl before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-fuchsia-400/60 before:to-fuchsia-400/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-violet-400 dark:shadow-violet-400/10 dark:before:from-fuchsia-300/60 dark:before:to-fuchsia-300/0",
-            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-2 **:[a]:decoration-violet-100/30 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-violet-100/50 **:[a]:focus-visible:ring-violet-100/30 **:[a]:dark:decoration-violet-900/20 **:[a]:dark:focus-visible:ring-violet-900/20 **:[a]:dark:hover:decoration-violet-900/40"
+            "relative my-5 flex flex-col rounded-lg bg-violet-500 shadow-xl shadow-violet-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-fuchsia-400/60 before:to-fuchsia-400/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-violet-400 dark:shadow-violet-400/10 dark:before:from-fuchsia-300/60 dark:before:to-fuchsia-300/0",
+            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-violet-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-violet-100/50 **:[a]:focus-visible:ring-violet-100/30 **:[a]:dark:decoration-violet-900/20 **:[a]:dark:hover:decoration-violet-900/40 **:[a]:dark:focus-visible:ring-violet-900/20"
           )}
         >
           <div className="z-1 flex-1 p-8 selection:bg-white/30 sm:basis-1/2 sm:p-12 dark:selection:bg-violet-900/30">
-            <h3 className="mb-3 text-pretty font-semibold text-lg text-white leading-none dark:text-violet-900">
+            <h3 className="mb-3 text-lg leading-none font-semibold text-pretty text-white dark:text-violet-900">
               Liveblocks.io
             </h3>
-            <p className="text-pretty text-violet-100 leading-relaxed dark:text-violet-900/80">
+            <p className="leading-relaxed text-pretty text-violet-100 dark:text-violet-900/80">
               Before focusing on the product engineering side of{" "}
               <a href="https://liveblocks.io" rel="noreferrer" target="_blank">
                 Liveblocks
@@ -529,11 +529,11 @@ export function Work(props: ComponentProps<"section">) {
               , and more.
             </p>
           </div>
-          <div className="sm:-ml-12 relative flex flex-1 items-center justify-center p-12 pt-0 sm:aspect-auto sm:basis-1/3 sm:p-0 lg:basis-1/2">
+          <div className="relative flex flex-1 items-center justify-center p-12 pt-0 sm:-ml-12 sm:aspect-auto sm:basis-1/3 sm:p-0 lg:basis-1/2">
             <div className="relative z-2 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none lg:aspect-9/7">
               <div className="perspective-far pointer-events-none absolute inset-0">
                 <Browser
-                  className="lg:-bottom-8 -rotate-z-12 pointer-events-auto absolute bottom-0 left-0 w-[65%] translate-x-[2%] rotate-x-26 rotate-y-22 lg:w-[75%]"
+                  className="pointer-events-auto absolute bottom-0 left-0 w-[65%] translate-x-[2%] rotate-x-26 rotate-y-22 -rotate-z-12 lg:-bottom-8 lg:w-[75%]"
                   title="liveblocks.io"
                 >
                   <div className="relative aspect-920/560 bg-black">
@@ -553,7 +553,7 @@ export function Work(props: ComponentProps<"section">) {
               </div>
               <div className="perspective-far pointer-events-none absolute inset-0">
                 <Browser
-                  className="lg:-top-3 -rotate-y-16 pointer-events-auto absolute top-0 right-0 w-[65%] translate-x-[-2%] rotate-x-18 rotate-z-8 lg:w-[75%]"
+                  className="pointer-events-auto absolute top-0 right-0 w-[65%] translate-x-[-2%] rotate-x-18 -rotate-y-16 rotate-z-8 lg:-top-3 lg:w-[75%]"
                   title="liveblocks.io"
                 >
                   <div className="relative aspect-920/560 bg-black">
@@ -576,15 +576,15 @@ export function Work(props: ComponentProps<"section">) {
         </div>
         <div
           className={clsx(
-            "relative mb-5 flex flex-col rounded-lg bg-sky-500 shadow-sky-500/10 shadow-xl before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-cyan-400/80 before:to-cyan-400/0 sm:mb-8 sm:flex-row lg:mb-10 dark:bg-sky-400 dark:shadow-sky-400/10 dark:before:from-cyan-300/80 dark:before:to-cyan-300/0",
-            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-2 **:[a]:decoration-sky-100/30 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-sky-100/50 **:[a]:focus-visible:ring-sky-100/30 **:[a]:dark:decoration-sky-900/20 **:[a]:dark:focus-visible:ring-sky-900/20 **:[a]:dark:hover:decoration-sky-900/40"
+            "relative mb-5 flex flex-col rounded-lg bg-sky-500 shadow-xl shadow-sky-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-cyan-400/80 before:to-cyan-400/0 sm:mb-8 sm:flex-row lg:mb-10 dark:bg-sky-400 dark:shadow-sky-400/10 dark:before:from-cyan-300/80 dark:before:to-cyan-300/0",
+            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-sky-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-sky-100/50 **:[a]:focus-visible:ring-sky-100/30 **:[a]:dark:decoration-sky-900/20 **:[a]:dark:hover:decoration-sky-900/40 **:[a]:dark:focus-visible:ring-sky-900/20"
           )}
         >
           <div className="z-1 flex-1 p-8 selection:bg-white/30 sm:basis-1/2 sm:p-12 sm:pr-10 dark:selection:bg-sky-900/30">
-            <h3 className="mb-3 text-pretty font-semibold text-lg text-white leading-none dark:text-sky-900">
+            <h3 className="mb-3 text-lg leading-none font-semibold text-pretty text-white dark:text-sky-900">
               Framer.com
             </h3>
-            <p className="text-pretty text-sky-100 leading-relaxed dark:text-sky-900/80">
+            <p className="leading-relaxed text-pretty text-sky-100 dark:text-sky-900/80">
               As part of the site team, I worked on various aspects of{" "}
               <a
                 href="https://www.framer.com/"
@@ -605,10 +605,10 @@ export function Work(props: ComponentProps<"section">) {
               systems, custom hooks to orchestrate scroll animations, and more.
             </p>
           </div>
-          <div className="sm:-mr-12 lg:-mr-12 relative flex flex-1 items-center justify-center p-12 pt-0 pb-16 sm:basis-1/3 sm:p-0 lg:basis-1/2">
-            <div className="perspective-far lg:-bottom-20 z-2 flex w-full max-w-sm items-center sm:absolute sm:inset-0 sm:max-w-none">
+          <div className="relative flex flex-1 items-center justify-center p-12 pt-0 pb-16 sm:-mr-12 sm:basis-1/3 sm:p-0 lg:-mr-12 lg:basis-1/2">
+            <div className="perspective-far z-2 flex w-full max-w-sm items-center sm:absolute sm:inset-0 sm:max-w-none lg:-bottom-20">
               <Browser
-                className="-rotate-y-20 w-full translate-x-[-2%] rotate-x-16 rotate-z-8"
+                className="w-full translate-x-[-2%] rotate-x-16 -rotate-y-20 rotate-z-8"
                 title="framer.com"
               >
                 <div className="relative aspect-920/560 bg-black">
@@ -630,15 +630,15 @@ export function Work(props: ComponentProps<"section">) {
         </div>
         <div
           className={clsx(
-            "relative my-5 flex flex-col rounded-lg bg-fuchsia-500 shadow-fuchsia-500/10 shadow-xl before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-rose-400/60 before:to-rose-400/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-fuchsia-400 dark:shadow-fuchsia-400/10 dark:before:from-rose-300/60 dark:before:to-rose-300/0",
-            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-2 **:[a]:decoration-fuchsia-100/30 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-fuchsia-100/50 **:[a]:focus-visible:ring-fuchsia-100/30 **:[a]:dark:decoration-fuchsia-900/20 **:[a]:dark:focus-visible:ring-fuchsia-900/20 **:[a]:dark:hover:decoration-fuchsia-900/40"
+            "relative my-5 flex flex-col rounded-lg bg-fuchsia-500 shadow-xl shadow-fuchsia-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-rose-400/60 before:to-rose-400/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-fuchsia-400 dark:shadow-fuchsia-400/10 dark:before:from-rose-300/60 dark:before:to-rose-300/0",
+            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-fuchsia-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-fuchsia-100/50 **:[a]:focus-visible:ring-fuchsia-100/30 **:[a]:dark:decoration-fuchsia-900/20 **:[a]:dark:hover:decoration-fuchsia-900/40 **:[a]:dark:focus-visible:ring-fuchsia-900/20"
           )}
         >
           <div className="z-1 flex-1 p-8 selection:bg-white/30 sm:basis-1/2 sm:p-12 dark:selection:bg-fuchsia-900/30">
-            <h3 className="mb-3 text-pretty font-semibold text-lg text-white leading-none dark:text-fuchsia-900">
+            <h3 className="mb-3 text-lg leading-none font-semibold text-pretty text-white dark:text-fuchsia-900">
               Framer Motion
             </h3>
-            <p className="text-pretty text-fuchsia-100 leading-relaxed dark:text-fuchsia-900/80">
+            <p className="leading-relaxed text-pretty text-fuchsia-100 dark:text-fuchsia-900/80">
               I worked on{" "}
               <a
                 href="https://www.framer.com/motion"
@@ -653,11 +653,11 @@ export function Work(props: ComponentProps<"section">) {
               animations and gestures.
             </p>
           </div>
-          <div className="sm:-ml-12 relative flex flex-1 items-center justify-center p-12 pt-0 sm:aspect-auto sm:basis-1/3 sm:p-0 lg:basis-1/2">
+          <div className="relative flex flex-1 items-center justify-center p-12 pt-0 sm:-ml-12 sm:aspect-auto sm:basis-1/3 sm:p-0 lg:basis-1/2">
             <div className="relative z-2 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none lg:aspect-9/7">
               <div className="perspective-far pointer-events-none absolute inset-0">
                 <Browser
-                  className="lg:-top-10 -rotate-z-4 pointer-events-auto absolute top-0 left-0 w-[60%] translate-x-[2%] rotate-x-12 rotate-y-16 lg:w-[80%]"
+                  className="pointer-events-auto absolute top-0 left-0 w-[60%] translate-x-[2%] rotate-x-12 rotate-y-16 -rotate-z-4 lg:-top-10 lg:w-[80%]"
                   title={
                     <>
                       framer.com
@@ -679,7 +679,7 @@ export function Work(props: ComponentProps<"section">) {
               </div>
               <div className="perspective-far pointer-events-none absolute inset-0">
                 <Browser
-                  className="lg:-bottom-2 -rotate-y-20 pointer-events-auto absolute right-0 bottom-0 w-[80%] translate-x-[-2%] rotate-x-18 rotate-z-8"
+                  className="pointer-events-auto absolute right-0 bottom-0 w-[80%] translate-x-[-2%] rotate-x-18 -rotate-y-20 rotate-z-8 lg:-bottom-2"
                   title={
                     <>
                       framer.com
@@ -709,15 +709,15 @@ export function Work(props: ComponentProps<"section">) {
         </div>
         <div
           className={clsx(
-            "relative mt-5 flex flex-col rounded-lg bg-orange-500 shadow-orange-500/10 shadow-xl before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-yellow-400/60 before:to-yellow-400/0 sm:mt-8 sm:flex-row lg:mt-10 dark:bg-orange-300 dark:shadow-orange-400/10 dark:before:from-yellow-300/60 dark:before:to-yellow-300/0",
-            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-2 **:[a]:decoration-orange-100/30 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-orange-100/50 **:[a]:focus-visible:ring-orange-100/30 **:[a]:dark:decoration-orange-900/20 **:[a]:dark:focus-visible:ring-orange-900/20 **:[a]:dark:hover:decoration-orange-900/40"
+            "relative mt-5 flex flex-col rounded-lg bg-orange-500 shadow-xl shadow-orange-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-yellow-400/60 before:to-yellow-400/0 sm:mt-8 sm:flex-row lg:mt-10 dark:bg-orange-300 dark:shadow-orange-400/10 dark:before:from-yellow-300/60 dark:before:to-yellow-300/0",
+            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-orange-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-orange-100/50 **:[a]:focus-visible:ring-orange-100/30 **:[a]:dark:decoration-orange-900/20 **:[a]:dark:hover:decoration-orange-900/40 **:[a]:dark:focus-visible:ring-orange-900/20"
           )}
         >
           <div className="z-1 flex-1 p-8 selection:bg-white/30 sm:basis-1/2 sm:p-12 sm:pr-10 dark:selection:bg-orange-900/30">
-            <h3 className="mb-3 text-pretty font-semibold text-lg text-white leading-none dark:text-orange-900">
+            <h3 className="mb-3 text-lg leading-none font-semibold text-pretty text-white dark:text-orange-900">
               Sketch Elements
             </h3>
-            <p className="text-pretty text-orange-100 leading-relaxed dark:text-orange-900/80">
+            <p className="leading-relaxed text-pretty text-orange-100 dark:text-orange-900/80">
               I designed Sketch Elements, a UI kit built with and distributed by{" "}
               <a
                 href="https://www.sketch.com/"
@@ -731,10 +731,10 @@ export function Work(props: ComponentProps<"section">) {
               customization, showcasing advanced Symbols use cases.
             </p>
           </div>
-          <div className="perspective-far max-sm:-mb-6 sm:-mr-12 relative z-2 flex flex-1 items-center justify-center sm:basis-1/3">
-            <div className="md:-top-16 -rotate-y-12 mx-12 mt-0 mb-24 grid aspect-square w-full max-w-sm translate-x-[-2%] rotate-x-6 rotate-z-4 grid-cols-2 gap-8 sm:absolute sm:m-0 sm:max-w-[22rem] lg:top-[-5.5rem] lg:grid-cols-[1fr_1.2fr]">
+          <div className="perspective-far relative z-2 flex flex-1 items-center justify-center max-sm:-mb-6 sm:-mr-12 sm:basis-1/3">
+            <div className="mx-12 mt-0 mb-24 grid aspect-square w-full max-w-sm translate-x-[-2%] rotate-x-6 -rotate-y-12 rotate-z-4 grid-cols-2 gap-8 sm:absolute sm:m-0 sm:max-w-[22rem] md:-top-16 lg:top-[-5.5rem] lg:grid-cols-[1fr_1.2fr]">
               <Phone
-                className="-mb-8 md:-mb-16 relative self-end"
+                className="relative -mb-8 self-end md:-mb-16"
                 direction="right"
               >
                 <div
@@ -770,12 +770,12 @@ export function Work(props: ComponentProps<"section">) {
             </div>
           </div>
         </div>
-        <div className="relative my-5 flex flex-col rounded-lg bg-rose-500 shadow-rose-500/10 shadow-xl before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-orange-400/60 before:to-orange-400/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-rose-400 dark:shadow-rose-400/10 dark:before:from-orange-300/60 dark:before:to-orange-300/0">
+        <div className="relative my-5 flex flex-col rounded-lg bg-rose-500 shadow-xl shadow-rose-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-orange-400/60 before:to-orange-400/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-rose-400 dark:shadow-rose-400/10 dark:before:from-orange-300/60 dark:before:to-orange-300/0">
           <div className="z-1 flex-1 p-8 selection:bg-white/30 sm:basis-1/2 sm:p-12 dark:selection:bg-rose-900/30">
-            <h3 className="mb-3 text-pretty font-semibold text-lg text-white leading-none dark:text-rose-900">
+            <h3 className="mb-3 text-lg leading-none font-semibold text-pretty text-white dark:text-rose-900">
               Master’s degree
             </h3>
-            <p className="text-pretty text-rose-100 leading-relaxed dark:text-rose-900/80">
+            <p className="leading-relaxed text-pretty text-rose-100 dark:text-rose-900/80">
               During my master’s in interaction design, I worked on language
               learning through the lens of immersive interfaces. My thesis
               focused on language immersion and some of its ideas resulted in a
@@ -783,9 +783,9 @@ export function Work(props: ComponentProps<"section">) {
               aspects of spatial computing.
             </p>
           </div>
-          <div className="sm:-ml-12 relative flex flex-1 items-center justify-center p-12 pt-0 sm:aspect-auto sm:basis-1/3 sm:p-0 lg:basis-1/2">
-            <div className="perspective-far pointer-events-none relative z-2 aspect-4/3 w-full max-w-sm bg-green-600/0 drop-shadow-floaty sm:absolute sm:max-w-none lg:aspect-9/7">
-              <Headset className="-rotate-z-6 pointer-events-auto absolute top-[16%] w-[90%]">
+          <div className="relative flex flex-1 items-center justify-center p-12 pt-0 sm:-ml-12 sm:aspect-auto sm:basis-1/3 sm:p-0 lg:basis-1/2">
+            <div className="perspective-far drop-shadow-floaty pointer-events-none relative z-2 aspect-4/3 w-full max-w-sm bg-green-600/0 sm:absolute sm:max-w-none lg:aspect-9/7">
+              <Headset className="pointer-events-auto absolute top-[16%] w-[90%] -rotate-z-6">
                 <LazyVideo
                   autoPlay
                   className="absolute h-full w-full object-cover"
@@ -807,7 +807,7 @@ export function Work(props: ComponentProps<"section">) {
                 />
               </div>
               <Phone
-                className="-rotate-z-8 pointer-events-auto absolute top-[56%] right-[19%] w-[12%]"
+                className="pointer-events-auto absolute top-[56%] right-[19%] w-[12%] -rotate-z-8"
                 direction="left"
               >
                 <LazyVideo

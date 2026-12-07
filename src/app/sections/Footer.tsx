@@ -51,7 +51,7 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
       )}
       {...props}
     >
-      <hr className="w-full border-gray-150 border-t dark:border-gray-800" />
+      <hr className="border-gray-150 w-full border-t dark:border-gray-800" />
       <div className="flex items-center py-6 lg:py-8">
         <span>
           <RandomEmoji />{" "}
@@ -81,7 +81,7 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
           </svg>
           <span>
             <span>marcbouchenoire.com</span>
-            <LatestCommit className="hidden text-gray-350 sm:inline dark:text-gray-450" />
+            <LatestCommit className="text-gray-350 dark:text-gray-450 hidden sm:inline" />
           </span>
         </a>
       </div>

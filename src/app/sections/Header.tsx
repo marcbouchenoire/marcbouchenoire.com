@@ -15,17 +15,17 @@ function Breadcrumbs({ segment }: { segment: string }) {
   const formattedSegment = segment.startsWith("/") ? null : capitalize(segment)
 
   return (
-    <span className="flex items-center whitespace-pre text-gray-700 leading-none dark:text-gray-100">
+    <span className="flex items-center leading-none whitespace-pre text-gray-700 dark:text-gray-100">
       <Link
         aria-label="Return to home page"
-        className="link -ml-1 -mr-0.5 inline-flex items-center gap-2.5 py-1 pr-0.5 pl-1"
+        className="link -mr-0.5 -ml-1 inline-flex items-center gap-2.5 py-1 pr-0.5 pl-1"
         href="/"
       >
         <Image
           alt="Marc Bouchenoire"
           className={clsx(
             styles.portraitShadow,
-            "highlight relative inline-block h-4 w-4 flex-none select-none overflow-hidden rounded-full bg-white ring-offset-2"
+            "highlight relative inline-block h-4 w-4 flex-none overflow-hidden rounded-full bg-white ring-offset-2 select-none"
           )}
           height="20"
           priority

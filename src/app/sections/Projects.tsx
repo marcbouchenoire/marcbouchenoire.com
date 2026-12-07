@@ -36,13 +36,13 @@ function ProjectDetails({
     <small
       className={clsx(
         className,
-        "flex items-center gap-4 font-semibold text-2xs text-gray-400 uppercase leading-tight tracking-widest"
+        "text-2xs flex items-center gap-4 leading-tight font-semibold tracking-widest text-gray-400 uppercase"
       )}
       {...props}
     >
       <span className="flex items-center">
         <svg
-          className="-ml-px mr-1 flex-none"
+          className="mr-1 -ml-px flex-none"
           height="20"
           role="presentation"
           width="20"
@@ -66,7 +66,7 @@ function ProjectDetails({
       {repository ? (
         <span className="flex items-center">
           <svg
-            className="-ml-px mr-1 flex-none"
+            className="mr-1 -ml-px flex-none"
             height="20"
             role="presentation"
             width="20"
@@ -97,10 +97,10 @@ export function Projects(props: ComponentProps<"section">) {
   return (
     <section {...props}>
       <div className="content">
-        <h2 className="mb-2 font-bold text-gray-800 text-xl dark:text-white">
+        <h2 className="mb-2 text-xl font-bold text-gray-800 dark:text-white">
           Projects
         </h2>
-        <p className="max-w-[46ch] text-gray-500 leading-relaxed dark:text-gray-350">
+        <p className="dark:text-gray-350 max-w-[46ch] leading-relaxed text-gray-500">
           A selection of{" "}
           <a
             className="link text-gray-800 dark:text-white"
@@ -115,13 +115,13 @@ export function Projects(props: ComponentProps<"section">) {
       </div>
       <div className="content mt-8 flex flex-col gap-7">
         <a
-          className="focusable -mb-0.5 -mt-1 -mx-1.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 focus-visible:ring-frimousse/40 dark:ring-offset-gray-900 dark:focus-visible:ring-frimousse-dark/40"
+          className="focusable focus-visible:ring-frimousse/40 dark:focus-visible:ring-frimousse-dark/40 -mx-1.5 -mt-1 -mb-0.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 dark:ring-offset-gray-900"
           href="https://frimousse.liveblocks.io/"
           rel="noreferrer"
           target="_blank"
         >
           <div className="flex flex-1 flex-col gap-2.5">
-            <h3 className="inline-flex items-center gap-2 font-semibold text-frimousse dark:text-frimousse-dark">
+            <h3 className="text-frimousse dark:text-frimousse-dark inline-flex items-center gap-2 font-semibold">
               <svg
                 aria-label="Frimousse"
                 className="inline-block size-4.5"
@@ -136,7 +136,7 @@ export function Projects(props: ComponentProps<"section">) {
               </svg>
               <span>Frimousse</span>
             </h3>
-            <p className="-mt-0.5 text-pretty text-gray-500 leading-relaxed dark:text-gray-350">
+            <p className="dark:text-gray-350 -mt-0.5 leading-relaxed text-pretty text-gray-500">
               A lightweight, unstyled, and composable emoji picker for React.
             </p>
             <ProjectDetails
@@ -144,7 +144,7 @@ export function Projects(props: ComponentProps<"section">) {
               repository="liveblocks/frimousse"
             />
           </div>
-          <div className="highlight dark:highlight-invert relative aspect-16/10 h-18 xs:h-21 flex-none self-start overflow-hidden rounded-md">
+          <div className="highlight dark:highlight-invert xs:h-21 relative aspect-16/10 h-18 flex-none self-start overflow-hidden rounded-md">
             <Image
               alt="Frimousse"
               className="absolute inset-0 size-full object-cover dark:hidden"
@@ -161,13 +161,13 @@ export function Projects(props: ComponentProps<"section">) {
           </div>
         </a>
         <a
-          className="focusable -mb-0.5 -mt-1 -mx-1.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 focus-visible:ring-splatoon/40 dark:ring-offset-gray-900 dark:focus-visible:ring-splatoon-dark/40"
+          className="focusable focus-visible:ring-splatoon/40 dark:focus-visible:ring-splatoon-dark/40 -mx-1.5 -mt-1 -mb-0.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 dark:ring-offset-gray-900"
           href="https://www.raycast.com/marcbouchenoire/splatoon"
           rel="noreferrer"
           target="_blank"
         >
           <div className="flex flex-1 flex-col gap-2.5">
-            <h3 className="inline-flex items-center gap-2 font-semibold text-splatoon dark:text-splatoon-dark">
+            <h3 className="text-splatoon dark:text-splatoon-dark inline-flex items-center gap-2 font-semibold">
               <Image
                 alt="Splatoon"
                 className="size-5"
@@ -176,12 +176,12 @@ export function Projects(props: ComponentProps<"section">) {
               />
               <span>Splatoon</span>
             </h3>
-            <p className="-mt-0.5 text-pretty text-gray-500 leading-relaxed dark:text-gray-350">
+            <p className="dark:text-gray-350 -mt-0.5 leading-relaxed text-pretty text-gray-500">
               A Raycast extension to view Splatoon’s current schedules.
             </p>
             <ProjectDetails date="2024-01-22" />
           </div>
-          <div className="highlight dark:highlight-invert relative aspect-16/10 h-18 xs:h-21 flex-none self-start overflow-hidden rounded-md">
+          <div className="highlight dark:highlight-invert xs:h-21 relative aspect-16/10 h-18 flex-none self-start overflow-hidden rounded-md">
             <Image
               alt="Splatoon"
               className="absolute inset-0 size-full object-cover"
@@ -191,13 +191,13 @@ export function Projects(props: ComponentProps<"section">) {
           </div>
         </a>
         <a
-          className="focusable -mb-0.5 -mt-1 -mx-1.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 focus-visible:ring-typometer/40 dark:ring-offset-gray-900 dark:focus-visible:ring-typometer-dark/40"
+          className="focusable focus-visible:ring-typometer/40 dark:focus-visible:ring-typometer-dark/40 -mx-1.5 -mt-1 -mb-0.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 dark:ring-offset-gray-900"
           href="https://typometer.marcbouchenoire.com/"
           rel="noreferrer"
           target="_blank"
         >
           <div className="flex flex-1 flex-col gap-2.5">
-            <h3 className="inline-flex items-center gap-2 font-semibold text-typometer dark:text-typometer-dark">
+            <h3 className="text-typometer dark:text-typometer-dark inline-flex items-center gap-2 font-semibold">
               <svg
                 aria-label="Typometer"
                 className="inline-block h-[1em] translate-y-0.5"
@@ -251,7 +251,7 @@ export function Projects(props: ComponentProps<"section">) {
                 />
               </svg>
             </h3>
-            <p className="text-pretty text-gray-500 leading-relaxed dark:text-gray-350">
+            <p className="dark:text-gray-350 leading-relaxed text-pretty text-gray-500">
               Measure text asynchronously.
             </p>
             <ProjectDetails
@@ -259,7 +259,7 @@ export function Projects(props: ComponentProps<"section">) {
               repository="marcbouchenoire/typometer"
             />
           </div>
-          <div className="highlight dark:highlight-invert relative aspect-16/10 h-18 xs:h-21 flex-none self-start overflow-hidden rounded-md">
+          <div className="highlight dark:highlight-invert xs:h-21 relative aspect-16/10 h-18 flex-none self-start overflow-hidden rounded-md">
             <Image
               alt="Typometer"
               className="absolute inset-0 size-full object-cover dark:hidden"
@@ -276,13 +276,13 @@ export function Projects(props: ComponentProps<"section">) {
           </div>
         </a>
         <a
-          className="focusable -mb-0.5 -mt-1 -mx-1.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 focus-visible:ring-symbolist/40 dark:ring-offset-gray-900 dark:focus-visible:ring-symbolist-dark/40"
+          className="focusable focus-visible:ring-symbolist/40 dark:focus-visible:ring-symbolist-dark/40 -mx-1.5 -mt-1 -mb-0.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 dark:ring-offset-gray-900"
           href="https://symbolist.marcbouchenoire.com/"
           rel="noreferrer"
           target="_blank"
         >
           <div className="flex flex-1 flex-col gap-2.5">
-            <h3 className="inline-flex items-center gap-2 font-semibold text-symbolist dark:text-symbolist-dark">
+            <h3 className="text-symbolist dark:text-symbolist-dark inline-flex items-center gap-2 font-semibold">
               <svg
                 aria-label="Symbolist"
                 className="inline-block h-[1em] translate-y-px"
@@ -312,7 +312,7 @@ export function Projects(props: ComponentProps<"section">) {
                 />
               </svg>
             </h3>
-            <p className="text-pretty text-gray-500 leading-relaxed dark:text-gray-350">
+            <p className="dark:text-gray-350 leading-relaxed text-pretty text-gray-500">
               A collection of every symbol from SF Symbols.
             </p>
             <ProjectDetails
@@ -320,7 +320,7 @@ export function Projects(props: ComponentProps<"section">) {
               repository="marcbouchenoire/symbolist"
             />
           </div>
-          <div className="highlight dark:highlight-invert relative aspect-16/10 h-18 xs:h-21 flex-none self-start overflow-hidden rounded-md">
+          <div className="highlight dark:highlight-invert xs:h-21 relative aspect-16/10 h-18 flex-none self-start overflow-hidden rounded-md">
             <Image
               alt="Symbolist"
               className="absolute inset-0 size-full object-cover dark:hidden"
@@ -337,16 +337,16 @@ export function Projects(props: ComponentProps<"section">) {
           </div>
         </a>
         <a
-          className="focusable -mb-0.5 -mt-1 -mx-1.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 focus-visible:ring-dimmmensions/40 dark:ring-offset-gray-900 dark:focus-visible:ring-dimmmensions-dark/40"
+          className="focusable focus-visible:ring-dimmmensions/40 dark:focus-visible:ring-dimmmensions-dark/40 -mx-1.5 -mt-1 -mb-0.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 dark:ring-offset-gray-900"
           href="https://dimmmensions.marcbouchenoire.com/"
           rel="noreferrer"
           target="_blank"
         >
           <div className="flex flex-1 flex-col gap-2.5">
-            <h3 className="inline-flex items-center gap-2 font-semibold text-dimmmensions dark:text-dimmmensions-dark">
+            <h3 className="text-dimmmensions dark:text-dimmmensions-dark inline-flex items-center gap-2 font-semibold">
               <svg
                 aria-label="Dimmmensions"
-                className="-translate-y-px inline-block h-[1em]"
+                className="inline-block h-[1em] -translate-y-px"
                 role="img"
                 viewBox="0 0 652 80"
                 xmlns="http://www.w3.org/2000/svg"
@@ -382,11 +382,11 @@ export function Projects(props: ComponentProps<"section">) {
                   fillRule="evenodd"
                 />
               </svg>
-              <span className="inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 font-medium text-gray-500 text-xs leading-none dark:bg-gray-800 dark:text-gray-400">
+              <span className="inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 text-xs leading-none font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                 Archived
               </span>
             </h3>
-            <p className="text-pretty text-gray-500 leading-relaxed dark:text-gray-350">
+            <p className="dark:text-gray-350 leading-relaxed text-pretty text-gray-500">
               A collection of dimensions from iOS and iPadOS devices.
             </p>
             <ProjectDetails
@@ -394,7 +394,7 @@ export function Projects(props: ComponentProps<"section">) {
               repository="marcbouchenoire/dimmmensions"
             />
           </div>
-          <div className="highlight dark:highlight-invert relative aspect-16/10 h-18 xs:h-21 flex-none self-start overflow-hidden rounded-md">
+          <div className="highlight dark:highlight-invert xs:h-21 relative aspect-16/10 h-18 flex-none self-start overflow-hidden rounded-md">
             <Image
               alt="Dimmmensions"
               className="absolute inset-0 size-full object-cover dark:hidden"
@@ -411,7 +411,7 @@ export function Projects(props: ComponentProps<"section">) {
           </div>
         </a>
         <a
-          className="focusable -mb-0.5 -mt-1 -mx-1.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 focus-visible:ring-teal-500/40 dark:ring-offset-gray-900 dark:focus-visible:ring-teal-400/40"
+          className="focusable -mx-1.5 -mt-1 -mb-0.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 focus-visible:ring-teal-500/40 dark:ring-offset-gray-900 dark:focus-visible:ring-teal-400/40"
           href="https://github.com/awkward/alembic"
           rel="noreferrer"
           target="_blank"
@@ -419,16 +419,16 @@ export function Projects(props: ComponentProps<"section">) {
           <div className="flex flex-1 flex-col gap-2.5">
             <h3 className="inline-flex items-center gap-2 font-semibold text-teal-500 dark:text-teal-400">
               <span>Alembic</span>
-              <span className="inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 font-medium text-gray-500 text-xs leading-none dark:bg-gray-800 dark:text-gray-400">
+              <span className="inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 text-xs leading-none font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                 Archived
               </span>
             </h3>
-            <p className="text-pretty text-gray-500 leading-relaxed dark:text-gray-350">
+            <p className="dark:text-gray-350 leading-relaxed text-pretty text-gray-500">
               A Sketch plugin to extract a color palette from images.
             </p>
             <ProjectDetails date="2017-08-25" repository="awkward/alembic" />
           </div>
-          <div className="highlight dark:highlight-invert relative aspect-16/10 h-18 xs:h-21 flex-none self-start overflow-hidden rounded-md">
+          <div className="highlight dark:highlight-invert xs:h-21 relative aspect-16/10 h-18 flex-none self-start overflow-hidden rounded-md">
             <Image
               alt="Alembic"
               className="absolute inset-0 size-full object-cover"
@@ -438,7 +438,7 @@ export function Projects(props: ComponentProps<"section">) {
           </div>
         </a>
         <a
-          className="focusable -mb-0.5 -mt-1 -mx-1.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 focus-visible:ring-sky-500/40 dark:ring-offset-gray-900 dark:focus-visible:ring-sky-400/40"
+          className="focusable -mx-1.5 -mt-1 -mb-0.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 focus-visible:ring-sky-500/40 dark:ring-offset-gray-900 dark:focus-visible:ring-sky-400/40"
           href="https://github.com/marcbouchenoire/sketch-maps"
           rel="noreferrer"
           target="_blank"
@@ -446,11 +446,11 @@ export function Projects(props: ComponentProps<"section">) {
           <div className="flex flex-1 flex-col gap-2.5">
             <h3 className="inline-flex items-center gap-2 font-semibold text-sky-500 dark:text-sky-400">
               <span>Sketch Maps</span>
-              <span className="inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 font-medium text-gray-500 text-xs leading-none dark:bg-gray-800 dark:text-gray-400">
+              <span className="inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 text-xs leading-none font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                 Archived
               </span>
             </h3>
-            <p className="text-pretty text-gray-500 leading-relaxed dark:text-gray-350">
+            <p className="dark:text-gray-350 leading-relaxed text-pretty text-gray-500">
               A Sketch plugin to fill layers with maps.
             </p>
             <ProjectDetails
@@ -458,7 +458,7 @@ export function Projects(props: ComponentProps<"section">) {
               repository="marcbouchenoire/sketch-maps"
             />
           </div>
-          <div className="highlight dark:highlight-invert relative aspect-16/10 h-18 xs:h-21 flex-none self-start overflow-hidden rounded-md">
+          <div className="highlight dark:highlight-invert xs:h-21 relative aspect-16/10 h-18 flex-none self-start overflow-hidden rounded-md">
             <Image
               alt="Sketch Maps"
               className="absolute inset-0 size-full object-cover"
@@ -468,7 +468,7 @@ export function Projects(props: ComponentProps<"section">) {
           </div>
         </a>
         <a
-          className="focusable -mb-0.5 -mt-1 -mx-1.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 focus-visible:ring-blue-500/40 dark:ring-offset-gray-900 dark:focus-visible:ring-blue-400/40"
+          className="focusable -mx-1.5 -mt-1 -mb-0.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 focus-visible:ring-blue-500/40 dark:ring-offset-gray-900 dark:focus-visible:ring-blue-400/40"
           href="https://github.com/marcbouchenoire/sketch-constraints"
           rel="noreferrer"
           target="_blank"
@@ -476,11 +476,11 @@ export function Projects(props: ComponentProps<"section">) {
           <div className="flex flex-1 flex-col gap-2.5">
             <h3 className="inline-flex items-center gap-2 font-semibold text-blue-500 dark:text-blue-400">
               <span>Sketch Constraints</span>
-              <span className="inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 font-medium text-gray-500 text-xs leading-none dark:bg-gray-800 dark:text-gray-400">
+              <span className="inline-block flex-none translate-y-px rounded-sm bg-gray-100 p-1 text-xs leading-none font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                 Archived
               </span>
             </h3>
-            <p className="text-pretty text-gray-500 leading-relaxed dark:text-gray-350">
+            <p className="dark:text-gray-350 leading-relaxed text-pretty text-gray-500">
               A Sketch plugin that integrates constraints to lay out layers.
             </p>
             <ProjectDetails
@@ -488,7 +488,7 @@ export function Projects(props: ComponentProps<"section">) {
               repository="marcbouchenoire/sketch-constraints"
             />
           </div>
-          <div className="highlight dark:highlight-invert relative aspect-16/10 h-18 xs:h-21 flex-none self-start overflow-hidden rounded-md">
+          <div className="highlight dark:highlight-invert xs:h-21 relative aspect-16/10 h-18 flex-none self-start overflow-hidden rounded-md">
             <Image
               alt="Sketch Constraints"
               className="absolute inset-0 size-full object-cover"

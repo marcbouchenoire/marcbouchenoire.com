@@ -1,6 +1,5 @@
 "use cache"
 
-import { toBase64 } from "fast-base64/js"
 import { cacheLife } from "next/cache"
 
 /**
@@ -13,9 +12,7 @@ export async function encodeImage(url: string) {
 
   const response = await fetch(url)
   const buffer = await response.arrayBuffer()
-  const array = new Uint8Array(buffer)
   const mime = response.headers.get("content-type") as string
-  const base64 = toBase64(array)
 
-  return `data:${mime};base64,${base64}`
+  return `data:${mime};base64,${Buffer.from(buffer).toString("base64")}`
 }

@@ -19,7 +19,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "correctness": {
         "noUnknownFunction": "off",
         "noUnusedFunctionParameters": "on",
@@ -58,12 +58,9 @@
         "noAutofocus": "off"
       },
       "nursery": {
-        "useSortedClasses": {
+        "useTailwindSortedClasses": {
           "fix": "safe",
-          "level": "on",
-          "options": {
-            "functions": ["classNames", "clsx", "cn"]
-          }
+          "level": "on"
         }
       }
     }
@@ -90,5 +87,6 @@
     "clientKind": "git",
     "useIgnoreFile": true,
     "defaultBranch": "main"
-  }
+  },
+  "tailwind": { "mergeFunctions": ["classNames", "clsx", "cn"] }
 }
