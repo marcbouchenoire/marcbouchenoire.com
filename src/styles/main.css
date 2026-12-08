@@ -75,6 +75,19 @@
   --breakpoint-xs: 30rem;
 }
 
+@utility squircle-* {
+  border-radius: --value(--radius-*, [length]);
+
+  @supports (corner-shape: squircle) {
+    border-radius: calc(--value(--radius-*, [length]) * 1.65);
+
+    &, &::before, &::after {
+      corner-shape: squircle;
+    }
+  }
+}
+
+
 @utility focusable {
   @apply box-decoration-clone focus-visible:decoration-transparent! focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-gray-500/40 dark:focus-visible:ring-gray-400/40;
 }
