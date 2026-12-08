@@ -33,7 +33,9 @@ export async function GET(request: NextRequest) {
     return new Response(undefined, { status: 500 })
   }
 
-  const poster = film.poster ? await encodeImage(film.poster) : undefined
+  const poster = film.poster
+    ? await encodeImage(film.poster, POSTER_WIDTH, POSTER_HEIGHT)
+    : undefined
   const date = formatRelativeDate(film.date, {
     simplifyToday: true,
     simplifyYesterday: true

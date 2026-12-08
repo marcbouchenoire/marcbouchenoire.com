@@ -30,7 +30,9 @@ export async function GET(request: NextRequest) {
     return new Response(undefined, { status: 500 })
   }
 
-  const cover = song.cover ? await encodeImage(song.cover) : undefined
+  const cover = song.cover
+    ? await encodeImage(song.cover, COVER_WIDTH, COVER_HEIGHT)
+    : undefined
   const date = song.date
     ? formatRelativeDate(song.date, {
         simplifyYesterday: true

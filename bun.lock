@@ -3,6 +3,7 @@
   "workspaces": {
     "": {
       "dependencies": {
+        "@next/safe-image-optimization": "0.0.5",
         "@shikijs/transformers": "^4.6.1",
         "clsx": "^2.1.1",
         "date-fns": "^4.4.0",

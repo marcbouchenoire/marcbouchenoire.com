@@ -1,24 +1,49 @@
 "use cache"
 
+import { defaultPool } from "@next/safe-image-optimization"
 import { cacheLife } from "next/cache"
 
 /**
  * Fetch an image and encode it as a base64 data URI when available.
  *
  * @param url - The image's URL.
+ * @param [width] - The desired width of the image.
+ * @param [height] - The desired height of the image.
  */
-export async function encodeImage(url: string): Promise<string | undefined> {
+export async function encodeImage(
+  url: string,
+  width?: number,
+  height?: number
+): Promise<string | undefined> {
   try {
     const response = await fetch(url)
     const mime = response.headers.get("content-type")?.split(";")[0].trim()
 
     if (response.ok && mime && /^image\/[\w.+-]+$/i.test(mime)) {
-      const buffer = await response.arrayBuffer()
+      const original = Buffer.from(await response.arrayBuffer())
 
-      if (buffer.byteLength > 0) {
-        cacheLife("max")
+      if (original.length > 0) {
+        const thumbnail = await defaultPool()
+          .prepare(original)
+          .animated("reject")
+          .timeoutMs(5000)
+          .autoOrient()
+          .resize(
+            width ? width * 2 : undefined,
+            height ? height * 2 : undefined,
+            { withoutEnlargement: true }
+          )
+          .webp({ quality: 75 })
+          .toBuffer()
+          .catch(() => undefined)
 
-        return `data:${mime};base64,${Buffer.from(buffer).toString("base64")}`
+        cacheLife("days")
+
+        if (thumbnail && thumbnail.length < original.length) {
+          return `data:image/webp;base64,${thumbnail.toString("base64")}`
+        }
+
+        return `data:${mime};base64,${original.toString("base64")}`
       }
     }
   } catch (error) {
@@ -26,6 +51,5 @@ export async function encodeImage(url: string): Promise<string | undefined> {
   }
 
   cacheLife("seconds")
-
   return undefined
 }
