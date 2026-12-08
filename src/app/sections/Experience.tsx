@@ -17,17 +17,17 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
         The places I’ve worked and studied at.
       </p>
       <ul className="mt-8 grid gap-9">
-        <li className="flex items-start gap-4">
+        <li>
           <a
-            className="focusable bg-liveblocks/10 text-liveblocks hover:bg-liveblocks/20 focus-visible:ring-liveblocks/40 dark:bg-liveblocks-dark/20 dark:text-liveblocks-dark dark:focus-visible:ring-liveblocks-dark/40 dark:hover:bg-liveblocks-dark/30 size-13 flex-none rounded-md transition"
+            aria-label="Liveblocks"
+            className="group focusable focus-visible:ring-liveblocks/40 dark:focus-visible:ring-liveblocks-dark/40 flex items-start gap-4 rounded-sm ring-offset-5 transition dark:ring-offset-gray-900"
             href="https://liveblocks.io/"
             rel="noreferrer"
             target="_blank"
           >
             <svg
-              aria-label="Liveblocks"
-              className="size-full"
-              role="img"
+              aria-hidden="true"
+              className="bg-liveblocks/10 text-liveblocks group-hover:bg-liveblocks/20 group-focus:bg-liveblocks/20 dark:bg-liveblocks-dark/20 dark:text-liveblocks-dark dark:group-hover:bg-liveblocks-dark/30 dark:group-focus:bg-liveblocks-dark/30 size-13 flex-none rounded-md transition"
               viewBox="0 0 56 56"
             >
               <path
@@ -36,42 +36,51 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                 fillRule="evenodd"
               />
             </svg>
+            <div className="min-w-0 flex-1">
+              <h3 className="font-semibold text-gray-700 dark:text-gray-100">
+                Liveblocks
+              </h3>
+              <ul className="mt-1.5 grid gap-1.5">
+                <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
+                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                    Staff Design Engineer
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
+                    2023<span className="mx-0.5">–</span>
+                    <span className="relative inline-block">
+                      <span
+                        aria-hidden="true"
+                        className="invisible select-none"
+                      >
+                        {new Date().getFullYear()}
+                      </span>
+                      <span className="absolute inset-0">Now</span>
+                    </span>
+                  </span>
+                </li>
+                <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
+                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                    Senior Design Engineer
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
+                    2022<span className="mx-0.5">–</span>2023
+                  </span>
+                </li>
+              </ul>
+            </div>
           </a>
-          <div className="min-w-0 flex-1">
-            <h3 className="font-semibold text-gray-700 dark:text-gray-100">
-              Liveblocks
-            </h3>
-            <ul className="mt-1.5 grid grid-cols-[minmax(0,1fr)_max-content] gap-x-3 gap-y-1.5">
-              <li className="col-span-full grid grid-cols-subgrid items-baseline-last text-gray-500 dark:text-gray-400">
-                <span className="min-w-0 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
-                  Staff Design Engineer
-                </span>
-                <span className="whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                  2023<span className="mx-0.5">–</span>Now
-                </span>
-              </li>
-              <li className="col-span-full grid grid-cols-subgrid items-baseline-last text-gray-500 dark:text-gray-400">
-                <span className="min-w-0 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
-                  Senior Design Engineer
-                </span>
-                <span className="whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                  2022<span className="mx-0.5">–</span>2023
-                </span>
-              </li>
-            </ul>
-          </div>
         </li>
-        <li className="flex items-start gap-4">
+        <li>
           <a
-            className="focusable bg-framer/10 text-framer hover:bg-framer/20 focus-visible:ring-framer/40 dark:bg-framer-dark/20 dark:text-framer-dark dark:focus-visible:ring-framer-dark/40 dark:hover:bg-framer-dark/30 size-13 flex-none rounded-md transition"
+            aria-label="Framer"
+            className="group focusable focus-visible:ring-framer/40 dark:focus-visible:ring-framer-dark/40 flex items-start gap-4 rounded-sm ring-offset-5 transition dark:ring-offset-gray-900"
             href="https://www.framer.com/"
             rel="noreferrer"
             target="_blank"
           >
             <svg
-              aria-label="Framer"
-              className="size-full"
-              role="img"
+              aria-hidden="true"
+              className="bg-framer/10 text-framer group-hover:bg-framer/20 group-focus:bg-framer/20 dark:bg-framer-dark/20 dark:text-framer-dark dark:group-hover:bg-framer-dark/30 dark:group-focus:bg-framer-dark/30 size-13 flex-none rounded-md transition"
               viewBox="0 0 56 56"
             >
               <path
@@ -80,50 +89,50 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                 fillRule="evenodd"
               />
             </svg>
+            <div className="min-w-0 flex-1">
+              <h3 className="font-semibold text-gray-700 dark:text-gray-100">
+                Framer
+              </h3>
+              <ul className="mt-1.5 grid gap-1.5">
+                <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
+                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                    Design Engineer
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
+                    2021<span className="mx-0.5">–</span>2022
+                  </span>
+                </li>
+                <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
+                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                    Product Designer
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
+                    2019<span className="mx-0.5">–</span>2021
+                  </span>
+                </li>
+                <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
+                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                    Product Design Intern
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
+                    2019
+                  </span>
+                </li>
+              </ul>
+            </div>
           </a>
-          <div className="min-w-0 flex-1">
-            <h3 className="font-semibold text-gray-700 dark:text-gray-100">
-              Framer
-            </h3>
-            <ul className="mt-1.5 grid grid-cols-[minmax(0,1fr)_max-content] gap-x-3 gap-y-1.5">
-              <li className="col-span-full grid grid-cols-subgrid items-baseline-last text-gray-500 dark:text-gray-400">
-                <span className="min-w-0 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
-                  Design Engineer
-                </span>
-                <span className="whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                  2021<span className="mx-0.5">–</span>2022
-                </span>
-              </li>
-              <li className="col-span-full grid grid-cols-subgrid items-baseline-last text-gray-500 dark:text-gray-400">
-                <span className="min-w-0 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
-                  Product Designer
-                </span>
-                <span className="whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                  2019<span className="mx-0.5">–</span>2021
-                </span>
-              </li>
-              <li className="col-span-full flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
-                <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
-                  Product Design Intern
-                </span>
-                <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                  2019
-                </span>
-              </li>
-            </ul>
-          </div>
         </li>
-        <li className="flex items-start gap-4">
+        <li>
           <a
-            className="focusable bg-awkward/10 text-awkward hover:bg-awkward/20 focus-visible:ring-awkward/40 dark:bg-awkward-dark/20 dark:text-awkward-dark dark:focus-visible:ring-awkward-dark/40 dark:hover:bg-awkward-dark/30 size-13 flex-none rounded-md transition"
+            aria-label="Awkward"
+            className="group focusable focus-visible:ring-awkward/40 dark:focus-visible:ring-awkward-dark/40 flex items-start gap-4 rounded-sm ring-offset-5 transition dark:ring-offset-gray-900"
             href="https://www.awkward.co/"
             rel="noreferrer"
             target="_blank"
           >
             <svg
-              aria-label="Awkward"
-              className="size-full"
-              role="img"
+              aria-hidden="true"
+              className="bg-awkward/10 text-awkward group-hover:bg-awkward/20 group-focus:bg-awkward/20 dark:bg-awkward-dark/20 dark:text-awkward-dark dark:group-hover:bg-awkward-dark/30 dark:group-focus:bg-awkward-dark/30 size-13 flex-none rounded-md transition"
               viewBox="0 0 56 56"
             >
               <path
@@ -132,34 +141,34 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                 fillRule="evenodd"
               />
             </svg>
+            <div className="min-w-0 flex-1">
+              <h3 className="font-semibold text-gray-700 dark:text-gray-100">
+                Awkward
+              </h3>
+              <ul className="mt-1.5 grid gap-1.5">
+                <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
+                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                    Product Design Intern
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
+                    2018
+                  </span>
+                </li>
+              </ul>
+            </div>
           </a>
-          <div className="min-w-0 flex-1">
-            <h3 className="font-semibold text-gray-700 dark:text-gray-100">
-              Awkward
-            </h3>
-            <ul className="mt-1.5 grid grid-cols-[minmax(0,1fr)_max-content] gap-x-3 gap-y-1.5">
-              <li className="col-span-full flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
-                <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
-                  Product Design Intern
-                </span>
-                <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                  2018
-                </span>
-              </li>
-            </ul>
-          </div>
         </li>
-        <li className="flex items-start gap-4">
+        <li>
           <a
-            className="focusable bg-lecolededesign/10 text-lecolededesign hover:bg-lecolededesign/20 focus-visible:ring-lecolededesign/40 dark:bg-lecolededesign-dark/20 dark:text-lecolededesign-dark dark:focus-visible:ring-lecolededesign-dark/40 dark:hover:bg-lecolededesign-dark/30 size-13 flex-none rounded-md transition"
+            aria-label="L’École de Design"
+            className="group focusable focus-visible:ring-lecolededesign/40 dark:focus-visible:ring-lecolededesign-dark/40 flex items-start gap-4 rounded-sm ring-offset-5 transition dark:ring-offset-gray-900"
             href="https://lecolededesign.com/en"
             rel="noreferrer"
             target="_blank"
           >
             <svg
-              aria-label="L’École de Design"
-              className="size-full"
-              role="img"
+              aria-hidden="true"
+              className="bg-lecolededesign/10 text-lecolededesign group-hover:bg-lecolededesign/20 group-focus:bg-lecolededesign/20 dark:bg-lecolededesign-dark/20 dark:text-lecolededesign-dark dark:group-hover:bg-lecolededesign-dark/30 dark:group-focus:bg-lecolededesign-dark/30 size-13 flex-none rounded-md transition"
               viewBox="0 0 56 56"
             >
               <path
@@ -168,30 +177,30 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                 fillRule="evenodd"
               />
             </svg>
+            <div className="min-w-0 flex-1">
+              <h3 className="font-semibold text-gray-700 dark:text-gray-100">
+                L’École de Design
+              </h3>
+              <ul className="mt-1.5 grid gap-1.5">
+                <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
+                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                    Master’s degree in Immersive Design
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
+                    2017<span className="mx-0.5">–</span>2019
+                  </span>
+                </li>
+                <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
+                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                    Bachelor’s degree in Interaction Design
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
+                    2014<span className="mx-0.5">–</span>2017
+                  </span>
+                </li>
+              </ul>
+            </div>
           </a>
-          <div className="min-w-0 flex-1">
-            <h3 className="font-semibold text-gray-700 dark:text-gray-100">
-              L’École de Design
-            </h3>
-            <ul className="mt-1.5 grid grid-cols-[minmax(0,1fr)_max-content] gap-x-3 gap-y-1.5">
-              <li className="col-span-full grid grid-cols-subgrid items-baseline-last text-gray-500 dark:text-gray-400">
-                <span className="min-w-0 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
-                  Master’s degree in Immersive Design
-                </span>
-                <span className="whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                  2017<span className="mx-0.5">–</span>2019
-                </span>
-              </li>
-              <li className="col-span-full grid grid-cols-subgrid items-baseline-last text-gray-500 dark:text-gray-400">
-                <span className="min-w-0 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
-                  Bachelor’s degree in Interaction Design
-                </span>
-                <span className="whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                  2014<span className="mx-0.5">–</span>2017
-                </span>
-              </li>
-            </ul>
-          </div>
         </li>
       </ul>
     </section>
