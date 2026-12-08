@@ -727,7 +727,15 @@ export function Work(props: ComponentProps<"section">) {
               Sketch Elements
             </h3>
             <p className="leading-relaxed text-pretty text-orange-100 dark:text-orange-900/80">
-              I designed Sketch Elements, a UI kit built with and distributed by{" "}
+              I designed{" "}
+              <a
+                href="https://web.archive.org/web/20171223053127/https://sketchapp.com/elements"
+                rel="noreferrer"
+                target="_blank"
+              >
+                Sketch Elements
+              </a>
+              , a UI kit built with and distributed by{" "}
               <a
                 href="https://www.sketch.com/"
                 rel="noreferrer"
