@@ -46,14 +46,9 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                     Staff Design Engineer
                   </span>
                   <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                    2023<span className="mx-0.5">–</span>
-                    <span className="relative inline-block">
-                      <span
-                        aria-hidden="true"
-                        className="invisible select-none"
-                      >
-                        {new Date().getFullYear()}
-                      </span>
+                    <time dateTime="2023">2023</time>
+                    <span className="mx-0.5">–</span>
+                    <span className="relative inline-block before:invisible before:content-['0000']">
                       <span className="absolute inset-0">Now</span>
                     </span>
                   </span>
@@ -63,7 +58,9 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                     Senior Design Engineer
                   </span>
                   <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                    2022<span className="mx-0.5">–</span>2023
+                    <time dateTime="2022">2022</time>
+                    <span className="mx-0.5">–</span>
+                    <time dateTime="2023">2023</time>
                   </span>
                 </li>
               </ul>
@@ -99,7 +96,9 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                     Design Engineer
                   </span>
                   <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                    2021<span className="mx-0.5">–</span>2022
+                    <time dateTime="2021">2021</time>
+                    <span className="mx-0.5">–</span>
+                    <time dateTime="2022">2022</time>
                   </span>
                 </li>
                 <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
@@ -107,16 +106,21 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                     Product Designer
                   </span>
                   <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                    2019<span className="mx-0.5">–</span>2021
+                    <time dateTime="2019">2019</time>
+                    <span className="mx-0.5">–</span>
+                    <time dateTime="2021">2021</time>
                   </span>
                 </li>
                 <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
                   <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
                     Product Design Intern
                   </span>
-                  <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
+                  <time
+                    className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500"
+                    dateTime="2019"
+                  >
                     2019
-                  </span>
+                  </time>
                 </li>
               </ul>
             </div>
@@ -150,9 +154,12 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                   <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
                     Product Design Intern
                   </span>
-                  <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
+                  <time
+                    className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500"
+                    dateTime="2018"
+                  >
                     2018
-                  </span>
+                  </time>
                 </li>
               </ul>
             </div>
@@ -187,7 +194,9 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                     Master’s degree in Immersive Design
                   </span>
                   <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                    2017<span className="mx-0.5">–</span>2019
+                    <time dateTime="2017">2017</time>
+                    <span className="mx-0.5">–</span>
+                    <time dateTime="2019">2019</time>
                   </span>
                 </li>
                 <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
@@ -195,7 +204,9 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                     Bachelor’s degree in Interaction Design
                   </span>
                   <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
-                    2014<span className="mx-0.5">–</span>2017
+                    <time dateTime="2014">2014</time>
+                    <span className="mx-0.5">–</span>
+                    <time dateTime="2017">2017</time>
                   </span>
                 </li>
               </ul>
