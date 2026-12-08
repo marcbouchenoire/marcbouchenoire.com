@@ -2,7 +2,7 @@
 
 import { clsx } from "clsx"
 import {
-  animate,
+  animateSingleValue,
   clamp,
   motion,
   useMotionValue,
@@ -71,15 +71,18 @@ export function TofuPolaroid({
         })
 
         overlayOpacity.set(1)
-        animate(overlayOpacity, 0, { duration: 2, ease: "easeOut" })
+        animateSingleValue(overlayOpacity, 0, { duration: 2, ease: "easeOut" })
         highlightOpacity.set(0.1)
-        animate(highlightOpacity, 1, { duration: 2, ease: "easeOut" })
+        animateSingleValue(highlightOpacity, 1, {
+          duration: 2,
+          ease: "easeOut"
+        })
 
         if ((x.get() === 0 && y.get() === 0) || isAnimating) {
           x.stop()
           x.set(0)
           setAnimating(true)
-          animate(x, [0, -3, 3, -3, 3, 0], {
+          animateSingleValue(x, [0, -3, 3, -3, 3, 0], {
             duration: 0.4,
             ease: "easeInOut",
             onComplete: () => setAnimating(false)

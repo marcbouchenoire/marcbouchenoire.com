@@ -3,12 +3,16 @@ import type { NextConfig } from "next"
 const config: NextConfig = {
   trailingSlash: false,
   cacheComponents: true,
-  partialPrefetching: true,
+  partialPrefetching: false,
+  agentRules: false,
   images: {
+    imageSizes: [32, 48, 64, 96, 128, 150, 256, 300, 384],
     qualities: [75, 95]
   },
   experimental: {
-    inlineCss: true
+    inlineCss: true,
+    agentUpgrade: false,
+    agentFeedback: false
   },
   async redirects() {
     return [

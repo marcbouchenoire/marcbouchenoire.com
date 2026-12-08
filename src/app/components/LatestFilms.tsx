@@ -60,6 +60,7 @@ function LatestFilm({ film, className, ...props }: LatestFilmProps) {
             alt={title}
             className="absolute h-full w-full object-cover"
             key={title}
+            loading="lazy"
             src={poster}
           />
         )}

@@ -27,12 +27,16 @@ export function getInternetTime(date = new Date()) {
 }
 
 /**
- * Get an automatically updating internet time string.
+ * Get an internet time string that updates while active.
  */
-export function useInternetTime() {
+export function useInternetTime(isActive = true) {
   const [time, setTime] = useState<string>(DEFAULT_TIME)
 
   useEffect(() => {
+    if (!isActive) {
+      return
+    }
+
     setTime(getInternetTime())
 
     const interval = window.setInterval(() => {
@@ -42,7 +46,7 @@ export function useInternetTime() {
     return () => {
       window.clearInterval(interval)
     }
-  }, [])
+  }, [isActive])
 
   return time
 }

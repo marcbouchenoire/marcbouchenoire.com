@@ -2,118 +2,67 @@
 
 import { clsx } from "clsx"
 import {
-  type MotionValue,
   motion,
-  motionValue,
-  useMotionValueEvent,
+  useComposedRefs,
+  useInView,
   useSpring,
   useTransform
 } from "motion/react"
-import {
-  type ComponentProps,
-  memo,
-  useCallback,
-  useEffect,
-  useRef
-} from "react"
-import { useInitial } from "src/utils/use-initial"
+import { type ComponentProps, Fragment, memo, useEffect, useRef } from "react"
 import { useInternetTime } from "src/utils/use-internet-time"
+import { wrap } from "src/utils/wrap"
 import styles from "./InternetTime.module.css"
 
-const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 const STAGGER_DELAY = 100
 
-interface RollingDigitProps extends ComponentProps<typeof motion.span> {
-  /**
-   * The parent digits' current index.
-   */
-  currentIndex: MotionValue<number>
-
-  /**
-   * The digit's index.
-   */
-  digitIndex: number
+interface RollingDigitProps {
+  value: number
+  delay: number
+  isInView: boolean
 }
 
-interface RollingDigitsProps {
-  /**
-   * The digit's value.
-   */
-  value: MotionValue<number>
-
-  /**
-   * The rolling animation's delay.
-   */
-  delay?: number
-}
-
-function RollingDigit({
-  currentIndex,
-  digitIndex,
-  ...props
-}: RollingDigitProps) {
-  const opacity = useTransform(currentIndex, (index) => {
-    return Math.max(1 - Math.abs(index - digitIndex), 0)
-  })
-  return <motion.span {...props} style={{ opacity }} />
-}
-
-const RollingDigits = memo(({ value, delay }: RollingDigitsProps) => {
-  const delayTimeouts = useInitial(
-    () => new Set<ReturnType<typeof setTimeout>>()
+const RollingDigit = memo(({ value, delay, isInView }: RollingDigitProps) => {
+  const target = useRef(0)
+  const position = useSpring(0, { stiffness: 120, damping: 20 })
+  const currentDigit = useTransform(position, (position) =>
+    wrap(Math.floor(position), 0, 10)
   )
-  const isSecondaryDigit = useRef(false)
-  const index = useSpring(0, {
-    stiffness: 120,
-    damping: 20
-  })
-  const y = useTransform(
-    index,
-    (index) => `-${(index / (DIGITS.length * 2)) * 100}%`
+  const nextDigit = useTransform(currentDigit, (digit) => (digit + 1) % 10)
+  const progress = useTransform(
+    position,
+    (position) => position - Math.floor(position)
   )
-
-  const ttt = useCallback(() => {
-    const previous = value.getPrevious() ?? value.get()
-    const current = value.get()
-
-    if (previous !== current) {
-      // Move back to the primary set of digits when possible
-      if (isSecondaryDigit.current) {
-        isSecondaryDigit.current = false
-        index.jump(previous)
-      }
-
-      // If backwards (e.g. 9 to 0), move to the secondary set of digits instead
-      if (current < previous) {
-        isSecondaryDigit.current = true
-        index.set(current + DIGITS.length)
-      } else {
-        index.set(current)
-      }
-    }
-  }, [value])
-
-  useMotionValueEvent(value, "change", () => {
-    if (!delay) {
-      ttt()
-    } else {
-      const timeout = setTimeout(() => {
-        ttt()
-
-        delayTimeouts.delete(timeout)
-      }, delay)
-
-      delayTimeouts.add(timeout)
-    }
-  })
+  const y = useTransform(progress, (progress) => `-${progress}lh`)
+  const currentOpacity = useTransform(progress, (progress) => 1 - progress)
 
   useEffect(() => {
-    return () => {
-      for (const timeout of delayTimeouts) {
-        clearTimeout(timeout)
-      }
+    if (!isInView) {
+      target.current = value
+      position.jump(value)
+      return
     }
-  }, [])
+
+    // Keep rolling forward when the digit wraps from 9 to 0.
+    const previous = target.current
+    const next = previous + wrap(value - previous, 0, 10)
+
+    if (next === previous) {
+      return
+    }
+
+    function roll() {
+      target.current = next
+      position.set(next)
+    }
+
+    if (delay === 0) {
+      roll()
+      return
+    }
+
+    const timeout = window.setTimeout(roll, delay)
+    return () => window.clearTimeout(timeout)
+  }, [value, delay, isInView])
 
   return (
     <span className="relative inline-block h-[1lh] w-[1ch]">
@@ -121,27 +70,10 @@ const RollingDigits = memo(({ value, delay }: RollingDigitsProps) => {
         className="absolute inline-flex flex-col will-change-transform"
         style={{ y }}
       >
-        <RollingDigit
-          className="absolute top-[-1lh]"
-          currentIndex={index}
-          digitIndex={-1}
-        >
-          {DIGITS[DIGITS.length - 1]}
-        </RollingDigit>
-        {DIGITS.map((digit) => (
-          <RollingDigit currentIndex={index} digitIndex={digit} key={digit}>
-            {digit}
-          </RollingDigit>
-        ))}
-        {DIGITS.map((digit) => (
-          <RollingDigit
-            currentIndex={index}
-            digitIndex={digit + DIGITS.length}
-            key={`${digit}:secondary`}
-          >
-            {digit}
-          </RollingDigit>
-        ))}
+        <motion.span style={{ opacity: currentOpacity }}>
+          {currentDigit}
+        </motion.span>
+        <motion.span style={{ opacity: progress }}>{nextDigit}</motion.span>
       </motion.span>
     </span>
   )
@@ -153,23 +85,16 @@ const RollingDigits = memo(({ value, delay }: RollingDigitsProps) => {
  * @param props - A set of `a` props.
  * @param [props.className] - A list of one or more classes.
  */
-export function InternetTime({ className, ...props }: ComponentProps<"a">) {
-  const time = useInternetTime()
-  const digits = useInitial(() => {
-    return time
-      .replace(".", "")
-      .split("")
-      .map((digit) => motionValue(Number(digit)))
-  })
-
-  useEffect(() => {
-    time
-      .replace(".", "")
-      .split("")
-      .forEach((digit, index) => {
-        digits[index].set(Number(digit))
-      })
-  }, [time])
+export function InternetTime({
+  className,
+  ref: forwardedRef,
+  ...props
+}: ComponentProps<"a">) {
+  const ref = useRef<HTMLAnchorElement>(null)
+  const composedRef = useComposedRefs(ref, forwardedRef)
+  const isInView = useInView(ref)
+  const time = useInternetTime(isInView)
+  const digits = time.replace(".", "").split("")
 
   return (
     <a
@@ -178,6 +103,7 @@ export function InternetTime({ className, ...props }: ComponentProps<"a">) {
         "focusable inline-flex h-[1.25em] cursor-help items-center rounded-xs font-semibold transition hover:opacity-60"
       )}
       href="https://en.wikipedia.org/wiki/Swatch_Internet_Time"
+      ref={composedRef}
       rel="noreferrer"
       target="_blank"
       {...props}
@@ -196,20 +122,17 @@ export function InternetTime({ className, ...props }: ComponentProps<"a">) {
           aria-hidden
           className="pointer-events-none inline-flex translate-y-[1lh] items-center"
         >
-          {digits.slice(0, 3).map((digit, index) => (
-            <RollingDigits
-              delay={(digits.length - index - 1) * STAGGER_DELAY}
-              key={index}
-              value={digit}
-            />
-          ))}
-          <span className="mx-[0.025ch] inline-block h-[1lh]">.</span>
-          {digits.slice(3).map((digit, index) => (
-            <RollingDigits
-              delay={(digits.length - (index + 3) - 1) * STAGGER_DELAY}
-              key={index + 3}
-              value={digit}
-            />
+          {digits.map((digit, index) => (
+            <Fragment key={index}>
+              {index === 3 && (
+                <span className="mx-[0.025ch] inline-block h-[1lh]">.</span>
+              )}
+              <RollingDigit
+                delay={(digits.length - index - 1) * STAGGER_DELAY}
+                isInView={isInView}
+                value={Number(digit)}
+              />
+            </Fragment>
           ))}
         </span>
       </span>

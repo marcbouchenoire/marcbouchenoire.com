@@ -57,6 +57,7 @@ function LatestSong({ song, className, ...props }: LatestSongProps) {
             alt={`${title} by ${artist}`}
             className="absolute h-full w-full object-cover"
             key={`${artist} ${title}`}
+            loading="lazy"
             src={cover}
           />
         )}

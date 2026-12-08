@@ -29,6 +29,8 @@
 .scrollGradient {
   @apply before:absolute before:h-[800%] before:w-full;
 
+  content-visibility: auto;
+
   &::before {
     background: linear-gradient(
       0deg,

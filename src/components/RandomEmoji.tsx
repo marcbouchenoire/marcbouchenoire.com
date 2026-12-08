@@ -1,7 +1,7 @@
 "use client"
 
-import type { ComponentProps } from "react"
-import { useEffect, useState } from "react"
+import { useComposedRefs, useInView } from "motion/react"
+import { type ComponentProps, useEffect, useRef, useState } from "react"
 
 const EMOJI = [
   "🤹",
@@ -53,10 +53,20 @@ function getRandomEmoji(exclude?: string) {
  *
  * @param props - A set of `span` props.
  */
-export function RandomEmoji(props: ComponentProps<"span">) {
+export function RandomEmoji({
+  ref: forwardedRef,
+  ...props
+}: ComponentProps<"span">) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const composedRef = useComposedRefs(ref, forwardedRef)
+  const isInView = useInView(ref)
   const [emoji, setEmoji] = useState(EMOJI[0])
 
   useEffect(() => {
+    if (!isInView) {
+      return
+    }
+
     const interval = window.setInterval(() => {
       setEmoji((emoji) => getRandomEmoji(emoji))
     }, 500)
@@ -64,7 +74,11 @@ export function RandomEmoji(props: ComponentProps<"span">) {
     return () => {
       window.clearInterval(interval)
     }
-  }, [])
+  }, [isInView])
 
-  return <span {...props}>{emoji}</span>
+  return (
+    <span ref={composedRef} {...props}>
+      {emoji}
+    </span>
+  )
 }

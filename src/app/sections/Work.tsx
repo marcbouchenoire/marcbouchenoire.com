@@ -26,6 +26,11 @@ interface BrowserProps extends Omit<ComponentProps<"div">, "title"> {
   title?: ReactNode
 
   /**
+   * Whether the window appears on its own and can skip the title bar blur on mobile.
+   */
+  standalone?: boolean
+
+  /**
    * Whether the window is a popup.
    */
   popup?: boolean
@@ -52,12 +57,14 @@ interface PhoneProps extends ComponentProps<"div"> {
  *
  * @param props - A set of `div` props.
  * @param [props.popup] - Whether the window is a popup.
+ * @param [props.standalone] - Whether this is a single-window illustration.
  * @param [props.title] - The window's current URL or title.
  * @param [props.children] - The window's content.
  * @param [props.className] - A list of one or more classes.
  */
 function Browser({
   title,
+  standalone,
   popup,
   children,
   className,
@@ -67,13 +74,14 @@ function Browser({
     <div
       className={clsx(
         className,
-        "dark:highlight-invert shadow-floaty overflow-hidden rounded-lg bg-gray-50/80 backdrop-blur-lg backdrop-saturate-200 dark:bg-gray-800/80"
+        "dark:highlight-invert shadow-floaty overflow-hidden rounded-lg"
       )}
       {...props}
     >
       <div
         className={clsx(
-          "relative grid flex-none grid-cols-[1fr_minmax(0,2fr)_minmax(0,1fr)] items-center gap-2",
+          "relative grid flex-none grid-cols-[1fr_minmax(0,2fr)_minmax(0,1fr)] items-center gap-2 bg-gray-50/80 backdrop-saturate-200 dark:bg-gray-800/80",
+          standalone ? "sm:backdrop-blur-lg" : "backdrop-blur-lg",
           popup ? "h-5 px-1.5" : "h-8 px-3"
         )}
       >
@@ -415,7 +423,7 @@ export function Work(props: ComponentProps<"section">) {
                 >
                   <div className="relative aspect-574/760 bg-black">
                     <LazyVideo
-                      autoPlay
+                      autoPlay="in-view"
                       className="absolute h-full w-full object-cover"
                       loop
                       muted
@@ -538,7 +546,7 @@ export function Work(props: ComponentProps<"section">) {
                 >
                   <div className="relative aspect-920/560 bg-black">
                     <LazyVideo
-                      autoPlay
+                      autoPlay="in-view"
                       className="absolute h-full w-full object-cover"
                       loop
                       muted
@@ -558,7 +566,7 @@ export function Work(props: ComponentProps<"section">) {
                 >
                   <div className="relative aspect-920/560 bg-black">
                     <LazyVideo
-                      autoPlay
+                      autoPlay="in-view"
                       className="absolute h-full w-full object-cover"
                       loop
                       muted
@@ -609,11 +617,12 @@ export function Work(props: ComponentProps<"section">) {
             <div className="perspective-far z-2 flex w-full max-w-sm items-center sm:absolute sm:inset-0 sm:max-w-none lg:-bottom-20">
               <Browser
                 className="w-full translate-x-[-2%] rotate-x-16 -rotate-y-20 rotate-z-8"
+                standalone
                 title="framer.com"
               >
                 <div className="relative aspect-920/560 bg-black">
                   <LazyVideo
-                    autoPlay
+                    autoPlay="in-view"
                     className="absolute h-full w-full object-cover"
                     loop
                     muted
@@ -672,7 +681,7 @@ export function Work(props: ComponentProps<"section">) {
                       alt="The Framer Motion website"
                       className="absolute h-full w-full object-cover"
                       src={framerMotion}
-                      width="280"
+                      width="350"
                     />
                   </div>
                 </Browser>
@@ -691,7 +700,7 @@ export function Work(props: ComponentProps<"section">) {
                 >
                   <div className="relative aspect-920/560 bg-black">
                     <LazyVideo
-                      autoPlay
+                      autoPlay="in-view"
                       className="absolute h-full w-full object-cover"
                       loop
                       muted
@@ -734,7 +743,7 @@ export function Work(props: ComponentProps<"section">) {
           <div className="perspective-far relative z-2 flex flex-1 items-center justify-center max-sm:-mb-6 sm:-mr-12 sm:basis-1/3">
             <div className="mx-12 mt-0 mb-24 grid aspect-square w-full max-w-sm translate-x-[-2%] rotate-x-6 -rotate-y-12 rotate-z-4 grid-cols-2 gap-8 sm:absolute sm:m-0 sm:max-w-[22rem] md:-top-16 lg:top-[-5.5rem] lg:grid-cols-[1fr_1.2fr]">
               <Phone
-                className="relative -mb-8 self-end md:-mb-16"
+                className="relative -mb-8 self-end max-sm:backdrop-blur-none md:-mb-16"
                 direction="right"
               >
                 <div
@@ -751,7 +760,10 @@ export function Work(props: ComponentProps<"section">) {
                   />
                 </div>
               </Phone>
-              <Phone className="relative" direction="right">
+              <Phone
+                className="relative max-sm:backdrop-blur-none"
+                direction="right"
+              >
                 <div
                   className={clsx(
                     styles.scrollGradient,
@@ -787,7 +799,7 @@ export function Work(props: ComponentProps<"section">) {
             <div className="perspective-far drop-shadow-floaty pointer-events-none relative z-2 aspect-4/3 w-full max-w-sm bg-green-600/0 sm:absolute sm:max-w-none lg:aspect-9/7">
               <Headset className="pointer-events-auto absolute top-[16%] w-[90%] -rotate-z-6">
                 <LazyVideo
-                  autoPlay
+                  autoPlay="in-view"
                   className="absolute h-full w-full object-cover"
                   loop
                   muted
@@ -811,7 +823,7 @@ export function Work(props: ComponentProps<"section">) {
                 direction="left"
               >
                 <LazyVideo
-                  autoPlay
+                  autoPlay="in-view"
                   className="absolute h-full w-full object-cover"
                   loop
                   muted
