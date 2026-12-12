@@ -346,11 +346,11 @@ export function Work({ className, ...props }: ComponentProps<"section">) {
               .
             </p>
           </div>
-          <div className="relative flex flex-1 items-center justify-center px-6 pt-6 pb-14 sm:basis-1/2 sm:p-0 lg:-ml-6">
+          <div className="xs:pt-10 xs:pb-18 relative flex flex-1 items-center justify-center px-[min(3rem,14%)] pt-8 pb-16 sm:-ml-8 sm:basis-1/2 sm:p-0 lg:-ml-6">
             <div
               className={clsx(
                 styles.frimousseVisual,
-                "perspective-far @container relative z-3 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none sm:max-lg:left-0 sm:max-lg:w-[104%]"
+                "perspective-far @container relative z-3 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none"
               )}
             >
               <Browser
