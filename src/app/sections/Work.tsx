@@ -11,7 +11,6 @@ import masterThesis from "public/work/master/thesis.png"
 import masterVive from "public/work/master/vive.png"
 import type { ComponentProps, ReactNode } from "react"
 import { LazyVideo } from "src/components/LazyVideo"
-import { withExternalCdn } from "src/utils/with-external-cdn"
 import {
   CodeHighlight,
   type CodeHighlightProps
@@ -367,7 +366,7 @@ export function Work(props: ComponentProps<"section">) {
                   playsInline
                   poster="/work/frimousse/site.jpg"
                   preload="metadata"
-                  src={withExternalCdn("/work/frimousse/site.mp4")}
+                  src="/work/frimousse/site.mp4"
                   tabIndex={-1}
                 />
               </Browser>
@@ -579,7 +578,7 @@ export function Work(props: ComponentProps<"section">) {
                     playsInline
                     poster="/work/liveblocks-ui/ai-chat.jpg"
                     preload="metadata"
-                    src={withExternalCdn("/work/liveblocks-ui/ai-chat.mp4")}
+                    src="/work/liveblocks-ui/ai-chat.mp4"
                     tabIndex={-1}
                   />
                 </div>
@@ -688,7 +687,7 @@ export function Work(props: ComponentProps<"section">) {
                     playsInline
                     poster="/work/liveblocks/product.jpg"
                     preload="metadata"
-                    src={withExternalCdn("/work/liveblocks/product.mp4")}
+                    src="/work/liveblocks/product.mp4"
                     tabIndex={-1}
                   />
                 </div>
@@ -706,7 +705,7 @@ export function Work(props: ComponentProps<"section">) {
                     playsInline
                     poster="/work/liveblocks/marketing.jpg"
                     preload="metadata"
-                    src={withExternalCdn("/work/liveblocks/marketing.mp4")}
+                    src="/work/liveblocks/marketing.mp4"
                     tabIndex={-1}
                   />
                 </div>
@@ -725,7 +724,7 @@ export function Work(props: ComponentProps<"section">) {
                     playsInline
                     poster="/work/liveblocks/devtools.jpg"
                     preload="metadata"
-                    src={withExternalCdn("/work/liveblocks/devtools.mp4")}
+                    src="/work/liveblocks/devtools.mp4"
                     tabIndex={-1}
                   />
                 </div>
@@ -780,7 +779,7 @@ export function Work(props: ComponentProps<"section">) {
                     playsInline
                     poster="/work/framer.com/video.jpg"
                     preload="metadata"
-                    src={withExternalCdn("/work/framer.com/video.mp4")}
+                    src="/work/framer.com/video.mp4"
                     tabIndex={-1}
                   />
                 </div>
@@ -858,7 +857,7 @@ export function Work(props: ComponentProps<"section">) {
                       playsInline
                       poster="/work/framer-motion/video.jpg"
                       preload="metadata"
-                      src={withExternalCdn("/work/framer-motion/video.mp4")}
+                      src="/work/framer-motion/video.mp4"
                       tabIndex={-1}
                     />
                   </div>
@@ -965,7 +964,7 @@ export function Work(props: ComponentProps<"section">) {
                   playsInline
                   poster="/work/master/headset.jpg"
                   preload="metadata"
-                  src={withExternalCdn("/work/master/headset.mp4")}
+                  src="/work/master/headset.mp4"
                   tabIndex={-1}
                 />
               </Headset>
@@ -989,7 +988,7 @@ export function Work(props: ComponentProps<"section">) {
                   playsInline
                   poster="/work/master/phone.jpg"
                   preload="metadata"
-                  src={withExternalCdn("/work/master/phone.mp4")}
+                  src="/work/master/phone.mp4"
                   tabIndex={-1}
                 />
               </Phone>
