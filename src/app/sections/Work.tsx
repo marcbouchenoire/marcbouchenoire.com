@@ -283,10 +283,10 @@ function Book({ children, className, ...props }: ComponentProps<"div">) {
 export function Work(props: ComponentProps<"section">) {
   return (
     <section {...props}>
-      <div className="content content-lg">
+      <div className="content content-lg *:squircle-xl sm:*:squircle-2xl lg:*:squircle-3xl">
         <div
           className={clsx(
-            "squircle-3xl relative z-1 mb-5 flex flex-col bg-yellow-400 shadow-xl shadow-yellow-400/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-br before:from-amber-500/60 before:to-amber-500/0 sm:mb-8 sm:flex-row-reverse lg:mb-10 dark:bg-orange-300 dark:shadow-orange-400/10 dark:before:bg-linear-to-tl dark:before:from-yellow-300/60 dark:before:to-yellow-300/0",
+            "relative z-1 mb-5 flex flex-col bg-yellow-400 shadow-xl shadow-yellow-400/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-br before:from-amber-500/60 before:to-amber-500/0 sm:mb-8 sm:flex-row-reverse lg:mb-10 dark:bg-orange-300 dark:shadow-orange-400/10 dark:before:bg-linear-to-tl dark:before:from-yellow-300/60 dark:before:to-yellow-300/0",
             "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-yellow-900/20 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-yellow-900/40 **:[a]:focus-visible:ring-yellow-950/70 **:[a]:dark:decoration-orange-900/20 **:[a]:dark:hover:decoration-orange-900/40 **:[a]:dark:focus-visible:ring-orange-900/20"
           )}
         >
@@ -396,7 +396,7 @@ export function Work(props: ComponentProps<"section">) {
         </div>
         <div
           className={clsx(
-            "squircle-3xl relative my-5 flex flex-col bg-violet-500 shadow-xl shadow-violet-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-fuchsia-400/60 before:to-fuchsia-400/0 sm:my-8 sm:flex-row lg:my-10 dark:bg-violet-400 dark:shadow-violet-400/10 dark:before:from-fuchsia-300/60 dark:before:to-fuchsia-300/0",
+            "relative my-5 flex flex-col bg-violet-500 shadow-xl shadow-violet-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-fuchsia-400/60 before:to-fuchsia-400/0 sm:my-8 sm:flex-row lg:my-10 dark:bg-violet-400 dark:shadow-violet-400/10 dark:before:from-fuchsia-300/60 dark:before:to-fuchsia-300/0",
             "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-violet-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-violet-100/50 **:[a]:focus-visible:ring-violet-100/30 **:[a]:dark:decoration-violet-900/20 **:[a]:dark:hover:decoration-violet-900/40 **:[a]:dark:focus-visible:ring-violet-900/20"
           )}
         >
@@ -585,7 +585,7 @@ export function Work(props: ComponentProps<"section">) {
         </div>
         <div
           className={clsx(
-            "squircle-3xl relative my-5 flex flex-col bg-indigo-500 shadow-xl shadow-indigo-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-blue-500/40 before:to-blue-500/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-indigo-400 dark:shadow-indigo-400/10 dark:before:from-blue-400/40 dark:before:to-blue-400/0",
+            "relative my-5 flex flex-col bg-indigo-500 shadow-xl shadow-indigo-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-blue-500/40 before:to-blue-500/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-indigo-400 dark:shadow-indigo-400/10 dark:before:from-blue-400/40 dark:before:to-blue-400/0",
             "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-blue-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-blue-100/50 **:[a]:focus-visible:ring-blue-100/30 **:[a]:dark:decoration-blue-900/20 **:[a]:dark:hover:decoration-blue-900/40 **:[a]:dark:focus-visible:ring-blue-900/20"
           )}
         >
@@ -731,7 +731,7 @@ export function Work(props: ComponentProps<"section">) {
         </div>
         <div
           className={clsx(
-            "squircle-3xl relative mb-5 flex flex-col bg-sky-500 shadow-xl shadow-sky-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-cyan-400/80 before:to-cyan-400/0 sm:mb-8 sm:flex-row lg:mb-10 dark:bg-sky-400 dark:shadow-sky-400/10 dark:before:from-cyan-300/80 dark:before:to-cyan-300/0",
+            "relative mb-5 flex flex-col bg-sky-500 shadow-xl shadow-sky-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-cyan-400/80 before:to-cyan-400/0 sm:mb-8 sm:flex-row lg:mb-10 dark:bg-sky-400 dark:shadow-sky-400/10 dark:before:from-cyan-300/80 dark:before:to-cyan-300/0",
             "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-sky-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-sky-100/50 **:[a]:focus-visible:ring-sky-100/30 **:[a]:dark:decoration-sky-900/20 **:[a]:dark:hover:decoration-sky-900/40 **:[a]:dark:focus-visible:ring-sky-900/20"
           )}
         >
@@ -786,7 +786,7 @@ export function Work(props: ComponentProps<"section">) {
         </div>
         <div
           className={clsx(
-            "squircle-3xl relative my-5 flex flex-col bg-fuchsia-600 shadow-xl shadow-fuchsia-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-rose-400/60 before:to-rose-400/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-fuchsia-400 dark:shadow-fuchsia-400/10 dark:before:from-rose-300/60 dark:before:to-rose-300/0",
+            "relative my-5 flex flex-col bg-fuchsia-600 shadow-xl shadow-fuchsia-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-rose-400/60 before:to-rose-400/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-fuchsia-400 dark:shadow-fuchsia-400/10 dark:before:from-rose-300/60 dark:before:to-rose-300/0",
             "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-fuchsia-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-fuchsia-100/50 **:[a]:focus-visible:ring-fuchsia-100/30 **:[a]:dark:decoration-fuchsia-900/20 **:[a]:dark:hover:decoration-fuchsia-900/40 **:[a]:dark:focus-visible:ring-fuchsia-900/20"
           )}
         >
@@ -865,7 +865,7 @@ export function Work(props: ComponentProps<"section">) {
         </div>
         <div
           className={clsx(
-            "squircle-3xl relative mt-5 flex flex-col bg-orange-500 shadow-xl shadow-orange-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-yellow-400/60 before:to-yellow-400/0 sm:mt-8 sm:flex-row lg:mt-10 dark:bg-orange-300 dark:shadow-orange-400/10 dark:before:from-yellow-300/60 dark:before:to-yellow-300/0",
+            "relative mt-5 flex flex-col bg-orange-500 shadow-xl shadow-orange-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-yellow-400/60 before:to-yellow-400/0 sm:mt-8 sm:flex-row lg:mt-10 dark:bg-orange-300 dark:shadow-orange-400/10 dark:before:from-yellow-300/60 dark:before:to-yellow-300/0",
             "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-orange-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-orange-100/50 **:[a]:focus-visible:ring-orange-100/30 **:[a]:dark:decoration-orange-900/20 **:[a]:dark:hover:decoration-orange-900/40 **:[a]:dark:focus-visible:ring-orange-900/20"
           )}
         >
@@ -937,7 +937,7 @@ export function Work(props: ComponentProps<"section">) {
             </div>
           </div>
         </div>
-        <div className="squircle-3xl relative my-5 flex flex-col bg-rose-500 shadow-xl shadow-rose-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-orange-400/60 before:to-orange-400/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-rose-400 dark:shadow-rose-400/10 dark:before:from-orange-300/60 dark:before:to-orange-300/0">
+        <div className="relative my-5 flex flex-col bg-rose-500 shadow-xl shadow-rose-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-orange-400/60 before:to-orange-400/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-rose-400 dark:shadow-rose-400/10 dark:before:from-orange-300/60 dark:before:to-orange-300/0">
           <div className="z-1 flex-1 p-8 selection:bg-white/30 sm:basis-1/2 sm:p-12 dark:selection:bg-rose-900/30">
             <h3 className="mb-3 text-lg leading-none font-semibold text-pretty text-white dark:text-rose-900">
               Master’s degree
