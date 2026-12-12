@@ -113,7 +113,7 @@ export function FrimoussePicker({
         aria-label="Frimousse emoji picker"
         className={clsx(
           className,
-          "shadow-floaty dark:highlight-invert @container flex rotate-x-14 -rotate-y-14 rotate-z-6 flex-col overflow-hidden rounded-[3cqw] bg-white text-neutral-950 dark:bg-neutral-900 dark:text-neutral-50"
+          "shadow-floaty dark:highlight-invert @container flex rotate-x-14 -rotate-y-14 rotate-z-6 flex-col overflow-hidden rounded-[3cqw] bg-white text-gray-950 dark:bg-gray-900 dark:text-gray-50"
         )}
         onEmojiSelect={(emoji) => {
           launchEmojiBurst(burstRef.current, emoji.emoji)
@@ -125,7 +125,7 @@ export function FrimoussePicker({
         <div className="relative z-1 mx-[3.5cqw] mt-[3.5cqw]">
           <svg
             aria-hidden
-            className="pointer-events-none absolute top-1/2 left-[3cqw] size-[5.5cqw] -translate-y-1/2 text-neutral-400"
+            className="pointer-events-none absolute top-1/2 left-[3cqw] size-[5.5cqw] -translate-y-1/2 text-gray-400"
             fill="none"
             stroke="currentColor"
             strokeLinecap="round"
@@ -136,7 +136,7 @@ export function FrimoussePicker({
           </svg>
           <EmojiPicker.Search
             aria-label="Search emoji"
-            className="focusable block h-[12cqw] w-full appearance-none rounded-[3cqw] bg-neutral-100 pr-[3cqw] pl-[11cqw] text-[max(0.5rem,5cqw)] inset-ring inset-ring-black/4 placeholder:text-neutral-400 focus-visible:ring-[1cqw] dark:bg-neutral-800 dark:inset-ring-white/5"
+            className="focusable block h-[12cqw] w-full appearance-none rounded-[3cqw] bg-gray-100 pr-[3cqw] pl-[11cqw] text-[max(0.5rem,5cqw)] inset-ring inset-ring-black/4 placeholder:text-gray-400 focus-visible:ring-[1cqw] dark:bg-gray-800 dark:inset-ring-white/5"
           />
         </div>
         <EmojiPicker.Viewport className="relative min-h-0 flex-1 scrollbar-thin overscroll-contain outline-none">
@@ -162,21 +162,20 @@ export function FrimoussePicker({
             components={{ Emoji: EmojiButton }}
           />
         </EmojiPicker.Viewport>
-        <div className="flex h-[16cqw] items-center gap-[3.5cqw] border-t border-neutral-200/65 px-[5cqw] text-[max(0.5rem,4.75cqw)] font-medium text-neutral-600 dark:border-neutral-800 dark:text-neutral-300">
+        <div className="flex h-[16cqw] items-center gap-[3.5cqw] border-t border-gray-200/65 px-[4.5cqw] text-[max(0.5rem,4.75cqw)] dark:border-gray-800">
           <EmojiPicker.ActiveEmoji>
             {({ emoji }) => {
-              const preview = emoji ?? {
-                emoji: "🫠",
-                label: "Select an emoji…"
-              }
-
-              return (
+              return emoji ? (
                 <>
                   <span aria-hidden className={styles.preview}>
-                    {preview.emoji}
+                    {emoji.emoji}
                   </span>
-                  <span className="truncate">{preview.label}</span>
+                  <span className="truncate text-gray-600 dark:text-gray-300">
+                    {emoji.label}
+                  </span>
                 </>
+              ) : (
+                <span className="text-gray-450 truncate">Select an emoji…</span>
               )
             }}
           </EmojiPicker.ActiveEmoji>

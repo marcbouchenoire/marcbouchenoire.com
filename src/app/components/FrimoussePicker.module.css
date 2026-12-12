@@ -13,7 +13,7 @@
 }
 
 .preview {
-  @apply shrink-0 text-[8cqw] leading-none;
+  @apply shrink-0 text-[6cqw] leading-none;
 }
 
 .list {
@@ -62,6 +62,6 @@
   }
 
   .preview {
-    @apply text-[9.5cqw];
+    @apply text-[7.5cqw];
   }
 }
