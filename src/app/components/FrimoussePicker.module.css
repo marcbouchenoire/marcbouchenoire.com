@@ -1,0 +1,51 @@
+@reference "../../styles/main.css";
+
+.message {
+  @apply absolute inset-0 grid place-items-center text-[max(0.5rem,5cqw)] text-neutral-500;
+}
+
+.preview {
+  @apply shrink-0 text-[8cqw] leading-none;
+}
+
+.list {
+  @apply pb-[3%] select-none;
+
+  [frimousse-category-header] {
+    @apply bg-white px-[5cqw] pt-[4cqw] pb-[1.5cqw] text-[max(0.5rem,4.5cqw)] leading-[6.5cqw] font-medium text-neutral-600;
+
+    :global(.dark) & {
+      @apply bg-neutral-900 text-neutral-400;
+    }
+  }
+
+  [frimousse-row] {
+    @apply scroll-my-[3cqw] px-[3cqw];
+  }
+
+  [frimousse-emoji] {
+    @apply relative isolate grid aspect-square w-[calc(100%/var(--frimousse-list-columns))] cursor-pointer place-items-center overflow-hidden rounded-[2.5cqw] text-[max(0.5rem,5.5cqw)] leading-none;
+
+    &[data-active] {
+      @apply bg-neutral-100;
+
+      &::before {
+        @apply pointer-events-none absolute -z-1 text-[2.5em] blur-[5cqw] saturate-200 content-[attr(data-emoji)];
+      }
+
+      :global(.dark) & {
+        @apply bg-neutral-800;
+      }
+    }
+  }
+}
+
+@media (min-resolution: 2dppx) {
+  .list [frimousse-emoji] {
+    @apply text-[max(0.5rem,6.5cqw)];
+  }
+
+  .preview {
+    @apply text-[9.5cqw];
+  }
+}

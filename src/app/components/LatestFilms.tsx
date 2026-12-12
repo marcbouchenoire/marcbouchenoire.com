@@ -111,10 +111,7 @@ function LatestFilm({ film, className, ...props }: LatestFilmProps) {
         <div className="flex items-center gap-1.5">
           <div
             aria-label={`${rating ?? 0} out of 5`}
-            className={clsx(
-              "relative -ml-px h-[20px] w-[96px]",
-              !rating && "skeleton"
-            )}
+            className={clsx("relative -ml-px h-5 w-24", !rating && "skeleton")}
             role="img"
             title={`${rating ?? 0} out of 5`}
           >

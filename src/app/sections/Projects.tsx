@@ -4,8 +4,6 @@ import Image from "next/image"
 import alembic from "public/projects/alembic.png"
 import dimmmensionsDark from "public/projects/dimmmensions-dark.png"
 import dimmmensionsLight from "public/projects/dimmmensions-light.png"
-import frimousseDark from "public/projects/frimousse-dark.png"
-import frimousseLight from "public/projects/frimousse-light.png"
 import sketchConstraints from "public/projects/sketch-constraints.png"
 import sketchMaps from "public/projects/sketch-maps.png"
 import splatoon from "public/projects/splatoon.png"
@@ -114,52 +112,6 @@ export function Projects(props: ComponentProps<"section">) {
         </p>
       </div>
       <div className="content mt-8 flex flex-col gap-7">
-        <a
-          className="focusable focus-visible:ring-frimousse/40 dark:focus-visible:ring-frimousse-dark/40 -mx-1.5 -mt-1 -mb-0.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 dark:ring-offset-gray-900"
-          href="https://frimousse.liveblocks.io/"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <div className="flex flex-1 flex-col gap-2.5">
-            <h3 className="text-frimousse dark:text-frimousse-dark inline-flex items-center gap-2 font-semibold">
-              <svg
-                aria-label="Frimousse"
-                className="inline-block size-4.5"
-                role="img"
-                viewBox="0 0 18 18"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M2 0h14v2H2V0Zm0 16H0V2h2v14Zm14 0v2H2v-2h14Zm0 0h2V2h-2v14ZM7 5H5v2h2V5Zm4 0h2v2h-2V5Zm-5 6V9H4v2h2Zm6 0v2H6v-2h6Zm0 0h2V9h-2v2Z"
-                  fill="currentColor"
-                />
-              </svg>
-              <span>Frimousse</span>
-            </h3>
-            <p className="dark:text-gray-350 -mt-0.5 leading-relaxed text-pretty text-gray-500">
-              A lightweight, unstyled, and composable emoji picker for React.
-            </p>
-            <ProjectDetails
-              date="2025-03-20"
-              repository="liveblocks/frimousse"
-            />
-          </div>
-          <div className="highlight dark:highlight-invert xs:h-21 relative aspect-16/10 h-18 flex-none self-start overflow-hidden rounded-md">
-            <Image
-              alt="Frimousse"
-              className="absolute inset-0 size-full object-cover dark:hidden"
-              height={84}
-              src={frimousseLight}
-            />
-            <Image
-              alt="Frimousse"
-              aria-hidden
-              className="absolute inset-0 hidden size-full object-cover dark:block"
-              height={84}
-              src={frimousseDark}
-            />
-          </div>
-        </a>
         <a
           className="focusable focus-visible:ring-splatoon/40 dark:focus-visible:ring-splatoon-dark/40 -mx-1.5 -mt-1 -mb-0.5 flex gap-4 rounded-sm px-1.5 pt-1 pb-0.5 ring-offset-4 transition hover:opacity-60 dark:ring-offset-gray-900"
           href="https://www.raycast.com/marcbouchenoire/splatoon"

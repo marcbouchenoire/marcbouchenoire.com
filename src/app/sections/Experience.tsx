@@ -42,7 +42,7 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
               </h3>
               <ul className="mt-1.5 grid gap-1.5">
                 <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
-                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                  <span className="min-w-0 flex-1 overflow-hidden after:mr-[-100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
                     Staff Design Engineer
                   </span>
                   <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
@@ -54,7 +54,7 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                   </span>
                 </li>
                 <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
-                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                  <span className="min-w-0 flex-1 overflow-hidden after:mr-[-100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
                     Senior Design Engineer
                   </span>
                   <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
@@ -92,7 +92,7 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
               </h3>
               <ul className="mt-1.5 grid gap-1.5">
                 <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
-                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                  <span className="min-w-0 flex-1 overflow-hidden after:mr-[-100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
                     Design Engineer
                   </span>
                   <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
@@ -102,7 +102,7 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                   </span>
                 </li>
                 <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
-                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                  <span className="min-w-0 flex-1 overflow-hidden after:mr-[-100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
                     Product Designer
                   </span>
                   <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
@@ -112,7 +112,7 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                   </span>
                 </li>
                 <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
-                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                  <span className="min-w-0 flex-1 overflow-hidden after:mr-[-100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
                     Product Design Intern
                   </span>
                   <time
@@ -151,7 +151,7 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
               </h3>
               <ul className="mt-1.5 grid gap-1.5">
                 <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
-                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                  <span className="min-w-0 flex-1 overflow-hidden after:mr-[-100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
                     Product Design Intern
                   </span>
                   <time
@@ -190,7 +190,7 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
               </h3>
               <ul className="mt-1.5 grid gap-1.5">
                 <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
-                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                  <span className="min-w-0 flex-1 overflow-hidden after:mr-[-100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
                     Master’s degree in Immersive Design
                   </span>
                   <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">
@@ -200,7 +200,7 @@ export function Experience({ className, ...props }: ComponentProps<"section">) {
                   </span>
                 </li>
                 <li className="flex items-baseline-last gap-3 text-gray-500 dark:text-gray-400">
-                  <span className="min-w-0 flex-1 overflow-hidden after:-mr-[100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
+                  <span className="min-w-0 flex-1 overflow-hidden after:mr-[-100%] after:inline-block after:w-full after:translate-x-3 after:border-b after:border-dotted after:border-gray-300 after:align-[0.15em] dark:after:border-gray-700">
                     Bachelor’s degree in Interaction Design
                   </span>
                   <span className="shrink-0 whitespace-nowrap text-gray-400 tabular-nums dark:text-gray-500">

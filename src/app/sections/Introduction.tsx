@@ -20,7 +20,7 @@ export function Introduction({
   return (
     <section className={clsx(className, "content")} {...props}>
       <div>
-        <div className="relative size-[80px]">
+        <div className="relative size-20">
           <div className="highlight dark:highlight-invert absolute h-full w-full rounded-full bg-gray-800/10 select-none dark:bg-gray-100/10">
             <Image
               alt="Marc Bouchenoire"
@@ -32,7 +32,7 @@ export function Introduction({
               width="80"
             />
           </div>
-          <TofuPolaroid className="right-[-3.65rem] bottom-[-4.35rem] w-[8.5rem]" />
+          <TofuPolaroid className="right-[-3.65rem] bottom-[-4.35rem] w-34" />
         </div>
         <h1 className="mt-5 mb-2.5 text-2xl font-semibold text-gray-800 dark:text-white">
           Marc Bouchenoire
@@ -60,14 +60,14 @@ export function Introduction({
           >
             <span
               aria-hidden
-              className="before:bg-liveblocks after:bg-liveblocks dark:after:bg-liveblocks-dark dark:before:bg-liveblocks-dark pointer-events-none absolute top-[-0.075lh] left-0 h-[0.75lh] w-full select-none before:absolute before:inset-0 before:-z-1 before:rounded-r-sm before:opacity-10 before:transition group-hover:before:opacity-20 group-focus-visible:before:opacity-20 after:absolute after:top-[-25%] after:-left-px after:h-[125%] after:w-[2px] after:rounded-full dark:before:opacity-20 dark:group-hover:before:opacity-30 dark:group-focus-visible:before:opacity-30"
+              className="before:bg-liveblocks after:bg-liveblocks dark:after:bg-liveblocks-dark dark:before:bg-liveblocks-dark pointer-events-none absolute top-[-0.075lh] left-0 h-[0.75lh] w-full select-none before:absolute before:inset-0 before:-z-1 before:rounded-r-sm before:opacity-10 before:transition group-hover:before:opacity-20 group-focus-visible:before:opacity-20 after:absolute after:top-[-25%] after:-left-px after:h-[125%] after:w-0.5 after:rounded-full dark:before:opacity-20 dark:group-hover:before:opacity-30 dark:group-focus-visible:before:opacity-30"
             >
-              <span className="bg-liveblocks dark:bg-liveblocks-dark absolute top-[-25%] -left-px h-[125%] w-[2px] rounded-full" />
-              <span className="bg-liveblocks text-2xs dark:bg-liveblocks-dark absolute top-0 -left-px origin-top-left -translate-y-full rounded-[0.35em] rounded-bl-none px-[0.3rem] py-[0.25rem] leading-none font-medium whitespace-nowrap text-white">
+              <span className="bg-liveblocks dark:bg-liveblocks-dark absolute top-[-25%] -left-px h-[125%] w-0.5 rounded-full" />
+              <span className="bg-liveblocks text-2xs dark:bg-liveblocks-dark absolute top-0 -left-px origin-top-left -translate-y-full rounded-[0.35em] rounded-bl-none px-[0.3rem] py-1 leading-none font-medium whitespace-nowrap text-white">
                 Marc
                 {/* biome-ignore lint/a11y/noSvgWithoutTitle: The parent element has an `aria-hidden` attribute */}
                 <svg
-                  className="text-liveblocks dark:text-liveblocks-dark absolute bottom-[-0.25rem] left-[2px] z-1 size-[0.25rem] overflow-visible"
+                  className="text-liveblocks dark:text-liveblocks-dark absolute -bottom-1 left-0.5 z-1 size-1 overflow-visible"
                   fill="none"
                   viewBox="0 0 4 4"
                   xmlns="http://www.w3.org/2000/svg"
@@ -88,12 +88,12 @@ export function Introduction({
       </div>
       <div className={styles.links}>
         <a
-          aria-label="Twitter (or 𝕏)"
+          aria-label="𝕏 (formerly Twitter)"
           className="focusable text-twitter hover:text-twitter/50 hover:shadow-twitter/5 focus-visible:ring-twitter/40 dark:text-twitter-dark dark:focus-visible:ring-twitter-dark/40 dark:hover:text-twitter-dark/50 flex h-10 w-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-full font-medium transition"
           href="https://twitter.com/marcbouchenoire"
           rel="me noreferrer"
           target="_blank"
-          title="Twitter (or 𝕏)"
+          title="𝕏 (formerly Twitter)"
         >
           <svg
             className="scale-y-[-1]"

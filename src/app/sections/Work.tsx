@@ -4,10 +4,9 @@ import headsetReflections from "public/various/headset-reflections.png"
 import elementsFood from "public/work/elements/food.png"
 import elementsMusic from "public/work/elements/music.png"
 import framerMotion from "public/work/framer-motion/static.png"
-import liveblocksEmojiPicker from "public/work/liveblocks/emoji-picker.png"
-import liveblocksInbox from "public/work/liveblocks/inbox.png"
-import liveblocksMentionSuggestions from "public/work/liveblocks/mention-suggestions.png"
-import liveblocksThread from "public/work/liveblocks/thread.png"
+import liveblocksInbox from "public/work/liveblocks-ui/inbox.png"
+import liveblocksMentionSuggestions from "public/work/liveblocks-ui/mention-suggestions.png"
+import liveblocksThread from "public/work/liveblocks-ui/thread.png"
 import masterThesis from "public/work/master/thesis.png"
 import masterVive from "public/work/master/vive.png"
 import type { ComponentProps, ReactNode } from "react"
@@ -17,6 +16,7 @@ import {
   CodeHighlight,
   type CodeHighlightProps
 } from "../components/CodeHighlight"
+import { FrimoussePicker } from "../components/FrimoussePicker"
 import styles from "./Work.module.css"
 
 interface BrowserProps extends Omit<ComponentProps<"div">, "title"> {
@@ -74,40 +74,43 @@ function Browser({
     <div
       className={clsx(
         className,
-        "dark:highlight-invert shadow-floaty overflow-hidden rounded-lg"
+        "dark:highlight-invert shadow-floaty overflow-hidden",
+        popup ? "rounded-md" : "rounded-lg"
       )}
       {...props}
     >
       <div
         className={clsx(
-          "relative grid flex-none grid-cols-[1fr_minmax(0,2fr)_minmax(0,1fr)] items-center gap-2 bg-gray-50/80 backdrop-saturate-200 dark:bg-gray-800/80",
+          "relative grid flex-none items-center bg-gray-50/80 backdrop-saturate-200 dark:bg-gray-800/80",
           standalone ? "sm:backdrop-blur-lg" : "backdrop-blur-lg",
-          popup ? "h-5 px-1.5" : "h-8 px-3"
+          popup
+            ? "h-3.5 grid-cols-[1fr_auto_minmax(0,1fr)] gap-0.5 px-1"
+            : "h-8 grid-cols-[1fr_minmax(0,2fr)_minmax(0,1fr)] gap-2 px-3"
         )}
       >
-        <div className={clsx("flex", popup ? "gap-1" : "gap-1.5")}>
+        <div className={clsx("flex", popup ? "gap-0.5" : "gap-1.5")}>
           <div
             className={clsx(
               "aspect-square rounded-full bg-black/10 dark:bg-white/20",
-              popup ? "w-2" : "w-2.5"
+              popup ? "w-1.25" : "w-2.5"
             )}
           />
           <div
             className={clsx(
               "aspect-square rounded-full bg-black/10 dark:bg-white/20",
-              popup ? "w-2" : "w-2.5"
+              popup ? "w-1.25" : "w-2.5"
             )}
           />
           <div
             className={clsx(
               "aspect-square rounded-full bg-black/10 dark:bg-white/20",
-              popup ? "w-2" : "w-2.5"
+              popup ? "w-1.25" : "w-2.5"
             )}
           />
         </div>
         {title &&
           (popup ? (
-            <div className="text-3xs text-center text-black/40 dark:text-white/40">
+            <div className="text-center text-[0.375rem] leading-none text-black/40 dark:text-white/40">
               {title}
             </div>
           ) : (
@@ -137,7 +140,7 @@ function Code({ children, lang, title, className, ...props }: CodeProps) {
     <div
       className={clsx(
         className,
-        "highlight-invert shadow-floaty overflow-hidden rounded-lg bg-gray-800/80 backdrop-blur-lg backdrop-saturate-200"
+        "highlight-invert shadow-floaty overflow-hidden rounded-lg bg-gray-800/90 backdrop-blur-lg backdrop-saturate-200"
       )}
       {...props}
     >
@@ -155,7 +158,7 @@ function Code({ children, lang, title, className, ...props }: CodeProps) {
         <CodeHighlight
           className={styles.codeHighlight}
           lang={lang}
-          themes="poimandres"
+          themes="catppuccin-mocha"
         >
           {children}
         </CodeHighlight>
@@ -284,32 +287,126 @@ export function Work(props: ComponentProps<"section">) {
       <div className="content content-lg">
         <div
           className={clsx(
-            "squircle-3xl relative z-1 mb-5 flex flex-col bg-blue-500 shadow-xl shadow-blue-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-cyan-400/60 before:to-cyan-400/0 sm:mb-8 sm:flex-row lg:mb-10 dark:bg-blue-400 dark:shadow-blue-400/10 dark:before:from-cyan-300/60 dark:before:to-cyan-300/0",
-            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-blue-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-blue-100/50 **:[a]:focus-visible:ring-blue-100/30 **:[a]:dark:decoration-blue-900/20 **:[a]:dark:hover:decoration-blue-900/40 **:[a]:dark:focus-visible:ring-blue-900/20"
+            "squircle-3xl relative z-1 mb-5 flex flex-col bg-yellow-400 shadow-xl shadow-yellow-400/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-br before:from-amber-500/60 before:to-amber-500/0 sm:mb-8 sm:flex-row-reverse lg:mb-10 dark:bg-orange-300 dark:shadow-orange-400/10 dark:before:bg-linear-to-tl dark:before:from-yellow-300/60 dark:before:to-yellow-300/0",
+            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-yellow-900/20 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-yellow-900/40 **:[a]:focus-visible:ring-yellow-950/70 **:[a]:dark:decoration-orange-900/20 **:[a]:dark:hover:decoration-orange-900/40 **:[a]:dark:focus-visible:ring-orange-900/20"
           )}
         >
-          <div className="z-1 flex-1 p-8 selection:bg-white/30 sm:basis-1/2 sm:p-12 sm:pr-10 dark:selection:bg-blue-900/30">
-            <h3 className="mb-3 text-lg leading-none font-semibold text-pretty text-white dark:text-blue-900">
-              Liveblocks
+          <div className="z-1 flex-1 p-8 selection:bg-yellow-100/70 sm:basis-1/2 sm:p-12 sm:pl-10 dark:selection:bg-orange-900/30">
+            <h3 className="mb-3 text-lg leading-none font-semibold text-pretty text-yellow-950/90 dark:text-orange-900">
+              Frimousse
             </h3>
-            <p className="leading-relaxed text-pretty text-blue-100 dark:text-blue-900/80">
-              I started getting involved on the product engineering side with{" "}
-              <a
-                href="https://liveblocks.io/devtools"
-                rel="noreferrer"
-                target="_blank"
-              >
-                our DevTools extension
-              </a>
-              , and it then became my primary side with{" "}
+            <p className="leading-relaxed text-pretty text-yellow-950/80 dark:text-orange-900/80">
+              I built an emoji picker for the{" "}
               <a
                 href="https://liveblocks.io/comments"
                 rel="noreferrer"
                 target="_blank"
               >
-                Comments
+                Liveblocks
+              </a>{" "}
+              packages and then open-sourced it as a standalone unstyled library
+              called{" "}
+              <a
+                href="https://frimousse.liveblocks.io/"
+                rel="noreferrer"
+                target="_blank"
+              >
+                Frimousse
               </a>
-              . I’m now focusing on the React layer of our opinionated products,
+              . It now gets around 10M downloads per month and is used in{" "}
+              <a
+                href="https://github.com/TypeCellOS/BlockNote"
+                rel="noreferrer"
+                target="_blank"
+              >
+                text
+              </a>{" "}
+              <a
+                href="https://github.com/udecode/plate"
+                rel="noreferrer"
+                target="_blank"
+              >
+                editors
+              </a>{" "}
+              and in products like{" "}
+              <a href="https://posthog.com/" rel="noreferrer" target="_blank">
+                PostHog
+              </a>
+              ,{" "}
+              <a href="https://buffer.com/" rel="noreferrer" target="_blank">
+                Buffer
+              </a>
+              , and{" "}
+              <a
+                href="https://github.com/NousResearch/hermes-agent"
+                rel="noreferrer"
+                target="_blank"
+              >
+                Hermes
+              </a>
+              .
+            </p>
+          </div>
+          <div className="relative flex flex-1 items-center justify-center px-6 pt-6 pb-14 sm:basis-1/2 sm:p-0 lg:-ml-6">
+            <div
+              className={clsx(
+                styles.frimousseVisual,
+                "perspective-far @container relative z-2 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none sm:max-lg:left-0 sm:max-lg:w-[104%]"
+              )}
+            >
+              <Browser
+                aria-hidden
+                className="absolute top-[-13%] left-[15%] w-[72%] rotate-x-16 -rotate-y-14 rotate-z-8 sm:max-lg:top-[-20%]"
+                title="frimousse.liveblocks.io"
+              >
+                <LazyVideo
+                  autoPlay="in-view"
+                  className="aspect-640/458 w-full bg-white object-cover"
+                  loop
+                  muted
+                  playsInline
+                  poster="/work/frimousse/site.jpg"
+                  preload="metadata"
+                  src={withExternalCdn("/work/frimousse/site.mp4")}
+                  tabIndex={-1}
+                />
+              </Browser>
+              <Code
+                className="absolute top-[35%] left-0 w-3/5 rotate-x-17 rotate-y-18 -rotate-z-8 text-[1.67cqw] lg:left-[-1%]"
+                lang="tsx"
+                title="Picker.tsx"
+              >
+                {`
+                  import { EmojiPicker } from "frimousse"
+
+                  export function Picker() {
+                    return (
+                      <EmojiPicker.Root>
+                        <EmojiPicker.Search />
+                        <EmojiPicker.Viewport>
+                          <EmojiPicker.List />
+                        </EmojiPicker.Viewport>
+                      </EmojiPicker.Root>
+                    )
+                  }
+                `}
+              </Code>
+              <FrimoussePicker className="absolute top-[22%] left-[45%] aspect-6/7 w-[55%] rotate-x-14 -rotate-y-14 rotate-z-6 sm:w-[52%] sm:max-lg:top-[26%]" />
+            </div>
+          </div>
+        </div>
+        <div
+          className={clsx(
+            "squircle-3xl relative my-5 flex flex-col bg-violet-500 shadow-xl shadow-violet-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-fuchsia-400/60 before:to-fuchsia-400/0 sm:my-8 sm:flex-row lg:my-10 dark:bg-violet-400 dark:shadow-violet-400/10 dark:before:from-fuchsia-300/60 dark:before:to-fuchsia-300/0",
+            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-violet-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-violet-100/50 **:[a]:focus-visible:ring-violet-100/30 **:[a]:dark:decoration-violet-900/20 **:[a]:dark:hover:decoration-violet-900/40 **:[a]:dark:focus-visible:ring-violet-900/20"
+          )}
+        >
+          <div className="z-1 flex-1 p-8 selection:bg-white/30 sm:basis-1/2 sm:p-12 dark:selection:bg-violet-900/30">
+            <h3 className="mb-3 text-lg leading-none font-semibold text-pretty text-white dark:text-violet-900">
+              Liveblocks UI
+            </h3>
+            <p className="leading-relaxed text-pretty text-violet-100 dark:text-violet-900/80">
+              I focus on the React and UI layers of the Liveblocks packages,
               from{" "}
               <a
                 href="https://liveblocks.io/docs/products/comments/default-components"
@@ -328,7 +425,7 @@ export function Work(props: ComponentProps<"section">) {
               </a>
               ,{" "}
               <a
-                href="https://liveblocks.io/docs/products/comments/styling-and-customization"
+                href="https://x.com/marcbouchenoire/status/1720133784966770824"
                 rel="noreferrer"
                 target="_blank"
               >
@@ -348,15 +445,31 @@ export function Work(props: ComponentProps<"section">) {
                 rel="noreferrer"
                 target="_blank"
               >
-                rich text editors
+                rich text editing
               </a>
               ,{" "}
               <a
-                href="https://liveblocks.io/docs/api-reference/liveblocks-react-ui#Overrides"
+                href="https://x.com/marcbouchenoire/status/1953123423359541670"
                 rel="noreferrer"
                 target="_blank"
               >
-                internationalization
+                Markdown streaming
+              </a>
+              ,{" "}
+              <a
+                href="https://liveblocks.io/docs/api-reference/liveblocks-react-flow"
+                rel="noreferrer"
+                target="_blank"
+              >
+                collaborative flowcharts
+              </a>
+              ,{" "}
+              <a
+                href="https://github.com/liveblocks/liveblocks/blob/main/packages/liveblocks-react-ui/src/utils/cursor-spring.ts"
+                rel="noreferrer"
+                target="_blank"
+              >
+                springs
               </a>
               ,{" "}
               <a
@@ -366,13 +479,26 @@ export function Work(props: ComponentProps<"section">) {
               >
                 codemods
               </a>
+              ,{" "}
+              <a
+                href="https://liveblocks.io/docs/api-reference/liveblocks-react-ui#Overrides"
+                rel="noreferrer"
+                target="_blank"
+              >
+                internationalization
+              </a>
               , and more.
             </p>
           </div>
-          <div className="relative flex flex-1 items-center justify-center p-12 pt-8 pb-20 sm:-mr-12 sm:aspect-auto sm:basis-1/3 sm:p-0 lg:basis-1/2">
-            <div className="relative z-2 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none lg:aspect-9/7">
-              <div className="perspective-far pointer-events-none absolute inset-0">
-                <div className="shadow-floaty pointer-events-auto absolute top-[-10%] right-[36%] aspect-460/520 w-[30%] translate-x-[-2%] rotate-x-14 rotate-y-6 -rotate-z-4 overflow-hidden rounded-[2.6087%/2.3077%] lg:top-[-12%] lg:right-[8%] lg:w-[40%]">
+          <div className="xs:pt-12 xs:pb-14 relative flex flex-1 items-center justify-center px-10 pt-8 pb-12 sm:basis-1/3 sm:p-0 lg:-mr-12 lg:basis-1/2">
+            <div className="@container relative z-2 aspect-9/7 w-full max-sm:max-w-100 sm:absolute sm:max-lg:-right-14 sm:max-lg:-left-8 sm:max-lg:w-auto">
+              <div
+                className={clsx(
+                  styles.liveblocksVisual,
+                  "perspective-far pointer-events-none absolute inset-0"
+                )}
+              >
+                <div className="shadow-floaty pointer-events-auto absolute top-[-15%] right-[7%] aspect-460/447 w-[42%] translate-x-[-2%] rotate-x-14 -rotate-y-6 rotate-z-4 overflow-hidden rounded-[2.6087%/2.6846%] sm:max-lg:top-[-21%]">
                   <div
                     className={clsx(
                       styles.scrollGradient,
@@ -390,7 +516,7 @@ export function Work(props: ComponentProps<"section">) {
                   </div>
                 </div>
                 <Code
-                  className="pointer-events-auto absolute top-[20%] left-[6%] h-[60%] w-[52%] translate-x-[2%] rotate-x-16 rotate-y-18 -rotate-z-6 text-[0.26rem] lg:top-[10%] lg:w-[52%] lg:text-[0.36rem]"
+                  className="pointer-events-auto absolute top-[14%] left-[6%] h-[60%] w-[52%] translate-x-[2%] rotate-x-16 rotate-y-18 -rotate-z-6 text-[1.175cqw] sm:max-lg:top-[10%] lg:text-[0.32rem]"
                   lang="tsx"
                   title="Primitives.tsx"
                 >
@@ -398,7 +524,7 @@ export function Work(props: ComponentProps<"section">) {
                     import {
                       Composer,
                       Comment,
-                    } from "@liveblocks/react-comments/primitives"
+                    } from "@liveblocks/react-ui/primitives"
 
                     function CustomComposer(props) {
                       return (
@@ -416,35 +542,7 @@ export function Work(props: ComponentProps<"section">) {
                     }
                   `}
                 </Code>
-                <Browser
-                  className="pointer-events-auto absolute right-[4%] bottom-[-10%] w-[50%] translate-x-[-2%] rotate-x-16 -rotate-y-20 rotate-z-8 lg:right-0 lg:bottom-[-20%] lg:w-[56%]"
-                  popup
-                  title="DevTools"
-                >
-                  <div className="relative aspect-574/760 bg-black">
-                    <LazyVideo
-                      autoPlay="in-view"
-                      className="absolute h-full w-full object-cover"
-                      loop
-                      muted
-                      playsInline
-                      poster="/work/liveblocks/devtools.jpg"
-                      preload="metadata"
-                      src={withExternalCdn("/work/liveblocks/devtools.mp4")}
-                      tabIndex={-1}
-                    />
-                  </div>
-                </Browser>
-                <div className="pointer-events-auto absolute bottom-[4%] left-0 aspect-648/463 w-[54%] translate-x-2 rotate-x-26 rotate-y-14 -rotate-z-10 lg:bottom-[12%]">
-                  <div className="shadow-floaty absolute top-[10.799%] right-[-17.9012%] z-1 aspect-292/332 w-[45.0617%] overflow-hidden rounded-[4.1096%/3.6145%]">
-                    <Image
-                      alt="An emoji picker"
-                      className="absolute h-full w-full object-cover"
-                      priority
-                      src={liveblocksEmojiPicker}
-                      width="120"
-                    />
-                  </div>
+                <div className="pointer-events-auto absolute bottom-[16%] left-[2%] aspect-648/463 w-[54%] translate-x-2 rotate-x-26 rotate-y-14 -rotate-z-8">
                   <div className="shadow-floaty absolute bottom-[15.982%] left-[32.4074%] z-1 aspect-135/253 w-[20.833%] overflow-hidden rounded-[6.6667%/3.5573%]">
                     <Image
                       alt="A list of mention suggestions"
@@ -471,54 +569,92 @@ export function Work(props: ComponentProps<"section">) {
                     </div>
                   </div>
                 </div>
+                <div className="shadow-floaty absolute right-[5%] bottom-[-3%] aspect-24/31 w-[48%] rotate-x-16 -rotate-y-18 rotate-z-9 rounded-[5.5556%/4.3011%] bg-white sm:max-lg:bottom-[3%]">
+                  <LazyVideo
+                    aria-label="An AI chat checking showtimes and reserving two seats for Mean Girls"
+                    autoPlay="in-view"
+                    className="h-full w-full rounded-[inherit]"
+                    loop
+                    muted
+                    playsInline
+                    poster="/work/liveblocks-ui/ai-chat.jpg"
+                    preload="metadata"
+                    src={withExternalCdn("/work/liveblocks-ui/ai-chat.mp4")}
+                    tabIndex={-1}
+                  />
+                </div>
               </div>
             </div>
           </div>
         </div>
         <div
           className={clsx(
-            "squircle-3xl relative my-5 flex flex-col bg-violet-500 shadow-xl shadow-violet-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-fuchsia-400/60 before:to-fuchsia-400/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-violet-400 dark:shadow-violet-400/10 dark:before:from-fuchsia-300/60 dark:before:to-fuchsia-300/0",
-            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-violet-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-violet-100/50 **:[a]:focus-visible:ring-violet-100/30 **:[a]:dark:decoration-violet-900/20 **:[a]:dark:hover:decoration-violet-900/40 **:[a]:dark:focus-visible:ring-violet-900/20"
+            "squircle-3xl relative my-5 flex flex-col bg-indigo-500 shadow-xl shadow-indigo-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-blue-500/40 before:to-blue-500/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-indigo-400 dark:shadow-indigo-400/10 dark:before:from-blue-400/40 dark:before:to-blue-400/0",
+            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-blue-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-blue-100/50 **:[a]:focus-visible:ring-blue-100/30 **:[a]:dark:decoration-blue-900/20 **:[a]:dark:hover:decoration-blue-900/40 **:[a]:dark:focus-visible:ring-blue-900/20"
           )}
         >
-          <div className="z-1 flex-1 p-8 selection:bg-white/30 sm:basis-1/2 sm:p-12 dark:selection:bg-violet-900/30">
-            <h3 className="mb-3 text-lg leading-none font-semibold text-pretty text-white dark:text-violet-900">
-              Liveblocks.io
+          <div className="z-1 flex-1 p-8 selection:bg-white/30 sm:basis-1/2 sm:p-12 dark:selection:bg-blue-900/30">
+            <h3 className="mb-3 text-lg leading-none font-semibold text-pretty text-white dark:text-blue-900">
+              Liveblocks
             </h3>
-            <p className="leading-relaxed text-pretty text-violet-100 dark:text-violet-900/80">
-              Before focusing on the product engineering side of{" "}
-              <a href="https://liveblocks.io" rel="noreferrer" target="_blank">
+            <p className="leading-relaxed text-pretty text-blue-100 dark:text-blue-900/80">
+              I was also involved in various other areas of{" "}
+              <a href="https://liveblocks.io/" rel="noreferrer" target="_blank">
                 Liveblocks
               </a>
-              , I was involved in many areas of{" "}
-              <a href="https://liveblocks.io/" rel="noreferrer" target="_blank">
-                liveblocks.io
-              </a>
-              . From refactoring{" "}
+              , from working on the dashboard,{" "}
               <a
                 href="https://liveblocks.io/docs"
                 rel="noreferrer"
                 target="_blank"
               >
                 the docs
+              </a>
+              , and the{" "}
+              <a
+                href="https://liveblocks.io/examples/collaborative-spreadsheet-advanced"
+                rel="noreferrer"
+                target="_blank"
+              >
+                examples
               </a>{" "}
-              and{" "}
               <a
                 href="https://liveblocks.io/examples"
                 rel="noreferrer"
                 target="_blank"
               >
-                examples gallery
-              </a>{" "}
-              to live in{" "}
+                gallery
+              </a>
+              , to building{" "}
               <a
-                href="https://github.com/liveblocks/liveblocks"
+                href="https://x.com/marcbouchenoire/status/2098051392497668604"
                 rel="noreferrer"
                 target="_blank"
               >
-                the public repo
+                fun
+              </a>{" "}
+              <a
+                href="https://x.com/marcbouchenoire/status/1800908933466587434"
+                rel="noreferrer"
+                target="_blank"
+              >
+                multiplayer
+              </a>{" "}
+              <a
+                href="https://x.com/marcbouchenoire/status/1622620130998906880"
+                rel="noreferrer"
+                target="_blank"
+              >
+                landing
+              </a>{" "}
+              <a
+                href="https://x.com/marcbouchenoire/status/1559853004597202944"
+                rel="noreferrer"
+                target="_blank"
+              >
+                pages
               </a>
-              , to building multiplayer landing pages,{" "}
+              ,{" "}
               <a
                 href="https://liveblocks.io/blog/how-to-build-undo-redo-in-a-multiplayer-environment"
                 rel="noreferrer"
@@ -528,57 +664,72 @@ export function Work(props: ComponentProps<"section">) {
               </a>
               ,{" "}
               <a
-                href="https://liveblocks.io/examples/collaborative-spreadsheet-advanced"
+                href="https://liveblocks.io/devtools"
                 rel="noreferrer"
                 target="_blank"
               >
-                advanced examples
+                a DevTools browser extension
               </a>
               , and more.
             </p>
           </div>
-          <div className="relative flex flex-1 items-center justify-center p-12 pt-0 sm:-ml-12 sm:aspect-auto sm:basis-1/3 sm:p-0 lg:basis-1/2">
-            <div className="relative z-2 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none lg:aspect-9/7">
-              <div className="perspective-far pointer-events-none absolute inset-0">
-                <Browser
-                  className="pointer-events-auto absolute bottom-0 left-0 w-[65%] translate-x-[2%] rotate-x-26 rotate-y-22 -rotate-z-12 lg:-bottom-8 lg:w-[75%]"
-                  title="liveblocks.io"
-                >
-                  <div className="relative aspect-920/560 bg-black">
-                    <LazyVideo
-                      autoPlay="in-view"
-                      className="absolute h-full w-full object-cover"
-                      loop
-                      muted
-                      playsInline
-                      poster="/work/liveblocks.io/product.jpg"
-                      preload="metadata"
-                      src={withExternalCdn("/work/liveblocks.io/product.mp4")}
-                      tabIndex={-1}
-                    />
-                  </div>
-                </Browser>
-              </div>
-              <div className="perspective-far pointer-events-none absolute inset-0">
-                <Browser
-                  className="pointer-events-auto absolute top-0 right-0 w-[65%] translate-x-[-2%] rotate-x-18 -rotate-y-16 rotate-z-8 lg:-top-3 lg:w-[75%]"
-                  title="liveblocks.io"
-                >
-                  <div className="relative aspect-920/560 bg-black">
-                    <LazyVideo
-                      autoPlay="in-view"
-                      className="absolute h-full w-full object-cover"
-                      loop
-                      muted
-                      playsInline
-                      poster="/work/liveblocks.io/marketing.jpg"
-                      preload="metadata"
-                      src={withExternalCdn("/work/liveblocks.io/marketing.mp4")}
-                      tabIndex={-1}
-                    />
-                  </div>
-                </Browser>
-              </div>
+          <div className="xs:pb-16 relative flex flex-1 items-center justify-center px-12 pb-14 sm:-ml-12 sm:basis-1/3 sm:p-0 lg:basis-1/2">
+            <div className="perspective-far pointer-events-none relative z-2 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none lg:aspect-9/7">
+              <Browser
+                className="pointer-events-auto absolute bottom-0 left-0 w-[65%] translate-x-[2%] rotate-x-26 rotate-y-22 -rotate-z-12 lg:-bottom-4 lg:w-[75%]"
+                title="liveblocks.io"
+              >
+                <div className="relative aspect-920/560 bg-black">
+                  <LazyVideo
+                    autoPlay="in-view"
+                    className="absolute h-full w-full object-cover"
+                    loop
+                    muted
+                    playsInline
+                    poster="/work/liveblocks/product.jpg"
+                    preload="metadata"
+                    src={withExternalCdn("/work/liveblocks/product.mp4")}
+                    tabIndex={-1}
+                  />
+                </div>
+              </Browser>
+              <Browser
+                className="pointer-events-auto absolute top-0 right-0 w-[65%] translate-x-[-2%] rotate-x-18 -rotate-y-16 rotate-z-8 lg:top-0 lg:w-[75%]"
+                title="liveblocks.io"
+              >
+                <div className="relative aspect-920/560 bg-black">
+                  <LazyVideo
+                    autoPlay="in-view"
+                    className="absolute h-full w-full object-cover"
+                    loop
+                    muted
+                    playsInline
+                    poster="/work/liveblocks/marketing.jpg"
+                    preload="metadata"
+                    src={withExternalCdn("/work/liveblocks/marketing.mp4")}
+                    tabIndex={-1}
+                  />
+                </div>
+              </Browser>
+              <Browser
+                className="pointer-events-auto absolute top-[53%] right-[18%] w-[29%] rotate-x-16 -rotate-y-18 rotate-z-8 sm:top-auto sm:right-[9%] sm:bottom-[-15%] sm:w-[31.5%] lg:right-[8.5%] lg:bottom-[-11.5%] lg:w-[28%]"
+                popup
+                title="DevTools"
+              >
+                <div className="relative aspect-574/760 bg-black">
+                  <LazyVideo
+                    autoPlay="in-view"
+                    className="absolute h-full w-full object-cover"
+                    loop
+                    muted
+                    playsInline
+                    poster="/work/liveblocks/devtools.jpg"
+                    preload="metadata"
+                    src={withExternalCdn("/work/liveblocks/devtools.mp4")}
+                    tabIndex={-1}
+                  />
+                </div>
+              </Browser>
             </div>
           </div>
         </div>
@@ -639,7 +790,7 @@ export function Work(props: ComponentProps<"section">) {
         </div>
         <div
           className={clsx(
-            "squircle-3xl relative my-5 flex flex-col bg-fuchsia-500 shadow-xl shadow-fuchsia-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-rose-400/60 before:to-rose-400/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-fuchsia-400 dark:shadow-fuchsia-400/10 dark:before:from-rose-300/60 dark:before:to-rose-300/0",
+            "squircle-3xl relative my-5 flex flex-col bg-fuchsia-600 shadow-xl shadow-fuchsia-500/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-tl before:from-rose-400/60 before:to-rose-400/0 sm:my-8 sm:flex-row-reverse lg:my-10 dark:bg-fuchsia-400 dark:shadow-fuchsia-400/10 dark:before:from-rose-300/60 dark:before:to-rose-300/0",
             "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-fuchsia-100/30 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-fuchsia-100/50 **:[a]:focus-visible:ring-fuchsia-100/30 **:[a]:dark:decoration-fuchsia-900/20 **:[a]:dark:hover:decoration-fuchsia-900/40 **:[a]:dark:focus-visible:ring-fuchsia-900/20"
           )}
         >
@@ -749,7 +900,7 @@ export function Work(props: ComponentProps<"section">) {
             </p>
           </div>
           <div className="perspective-far relative z-2 flex flex-1 items-center justify-center max-sm:-mb-6 sm:-mr-12 sm:basis-1/3">
-            <div className="mx-12 mt-0 mb-24 grid aspect-square w-full max-w-sm translate-x-[-2%] rotate-x-6 -rotate-y-12 rotate-z-4 grid-cols-2 gap-8 sm:absolute sm:m-0 sm:max-w-[22rem] md:-top-16 lg:top-[-5.5rem] lg:grid-cols-[1fr_1.2fr]">
+            <div className="mx-12 mt-0 mb-24 grid aspect-square w-full max-w-sm translate-x-[-2%] rotate-x-6 -rotate-y-12 rotate-z-4 grid-cols-2 gap-8 sm:absolute sm:m-0 sm:max-w-88 md:-top-16 lg:-top-22 lg:grid-cols-[1fr_1.2fr]">
               <Phone
                 className="relative -mb-8 self-end max-sm:backdrop-blur-none md:-mb-16"
                 direction="right"

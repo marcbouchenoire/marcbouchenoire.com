@@ -98,6 +98,27 @@
 .codeHighlight {
   pre,
   span {
-    @apply !bg-transparent;
+    @apply bg-transparent!;
+  }
+}
+
+.frimousseVisual {
+  --spacing: 0.85cqw;
+  --radius-lg: 1.9cqw;
+  --text-3xs: 2cqw;
+}
+
+.liveblocksVisual {
+  @variant max-sm {
+    .scrollGradient {
+      content-visibility: visible;
+    }
+  }
+
+  @variant max-lg {
+    --spacing: 0.92cqw;
+    --radius-lg: 1.83cqw;
+    --text-3xs: 2cqw;
+    --perspective-far: 230cqw;
   }
 }

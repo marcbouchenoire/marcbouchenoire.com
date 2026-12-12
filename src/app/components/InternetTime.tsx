@@ -65,7 +65,7 @@ const RollingDigit = memo(({ value, delay, isInView }: RollingDigitProps) => {
   }, [value, delay, isInView])
 
   return (
-    <span className="relative inline-block h-[1lh] w-[1ch]">
+    <span className="relative inline-block h-lh w-[1ch]">
       <motion.span
         className="absolute inline-flex flex-col will-change-transform"
         style={{ y }}
@@ -125,7 +125,7 @@ export function InternetTime({
           {digits.map((digit, index) => (
             <Fragment key={index}>
               {index === 3 && (
-                <span className="mx-[0.025ch] inline-block h-[1lh]">.</span>
+                <span className="mx-[0.025ch] inline-block h-lh">.</span>
               )}
               <RollingDigit
                 delay={(digits.length - index - 1) * STAGGER_DELAY}

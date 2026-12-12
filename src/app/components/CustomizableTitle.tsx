@@ -74,12 +74,9 @@ export function CustomizableTitle(props: ComponentProps<"span">) {
     <span {...props}>
       <CustomizableTitleSelect
         label="Discipline"
-        options={["Design", "Product", "Interaction", "System", "API"]}
+        options={["Design", "Product"]}
       />{" "}
-      <CustomizableTitleSelect
-        label="Role"
-        options={["Engineer", "Designer"]}
-      />
+      Engineer
     </span>
   )
 }

@@ -41,8 +41,6 @@
   --color-typometer-dark: oklch(79.71% 0.1339 211.53);
   --color-splatoon: oklch(65.02% 0.212 6.13);
   --color-splatoon-dark: oklch(72.14% 0.1701 1.81);
-  --color-frimousse: oklch(78.38% 0.1776 81.25);
-  --color-frimousse-dark: oklch(85.74% 0.1406 86.047);
   --color-liveblocks: oklch(59.93% 0.2015 290.16);
   --color-liveblocks-dark: oklch(67.27% 0.17 292.55);
   --color-liveblocks-alternate: oklch(46.6% 0.1226 288.99);
@@ -81,12 +79,13 @@
   @supports (corner-shape: squircle) {
     border-radius: calc(--value(--radius-*, [length]) * 1.65);
 
-    &, &::before, &::after {
+    &,
+    &::before,
+    &::after {
       corner-shape: squircle;
     }
   }
 }
-
 
 @utility focusable {
   @apply box-decoration-clone focus-visible:decoration-transparent! focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-gray-500/40 dark:focus-visible:ring-gray-400/40;

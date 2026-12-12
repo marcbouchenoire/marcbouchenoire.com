@@ -57,6 +57,7 @@ export async function CodeHighlight({
       dark: typeof themes === "string" ? themes : themes.dark
     },
     defaultColor: false,
+    tabindex: false,
     transformers: [
       transformerNotationDiff(),
       transformerNotationErrorLevel(),
