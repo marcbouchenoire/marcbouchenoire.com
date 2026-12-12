@@ -364,7 +364,7 @@ export function Work(props: ComponentProps<"section">) {
                   loop
                   muted
                   playsInline
-                  poster="/work/frimousse/site.jpg"
+                  poster="/work/frimousse/site.webp"
                   preload="metadata"
                   src="/work/frimousse/site.mp4"
                   tabIndex={-1}
@@ -508,7 +508,6 @@ export function Work(props: ComponentProps<"section">) {
                     <Image
                       alt="A notifications inbox"
                       className="absolute h-full w-full object-cover"
-                      priority
                       src={liveblocksInbox}
                       width="190"
                     />
@@ -546,7 +545,6 @@ export function Work(props: ComponentProps<"section">) {
                     <Image
                       alt="A list of mention suggestions"
                       className="absolute h-full w-full object-cover"
-                      priority
                       src={liveblocksMentionSuggestions}
                       width="60"
                     />
@@ -561,7 +559,6 @@ export function Work(props: ComponentProps<"section">) {
                       <Image
                         alt="A thread with 2 comments and a composer"
                         className="absolute h-full w-full object-cover"
-                        priority
                         src={liveblocksThread}
                         width="260"
                       />
@@ -576,7 +573,7 @@ export function Work(props: ComponentProps<"section">) {
                     loop
                     muted
                     playsInline
-                    poster="/work/liveblocks-ui/ai-chat.jpg"
+                    poster="/work/liveblocks-ui/ai-chat.webp"
                     preload="metadata"
                     src="/work/liveblocks-ui/ai-chat.mp4"
                     tabIndex={-1}
@@ -685,7 +682,7 @@ export function Work(props: ComponentProps<"section">) {
                     loop
                     muted
                     playsInline
-                    poster="/work/liveblocks/product.jpg"
+                    poster="/work/liveblocks/product.webp"
                     preload="metadata"
                     src="/work/liveblocks/product.mp4"
                     tabIndex={-1}
@@ -703,7 +700,7 @@ export function Work(props: ComponentProps<"section">) {
                     loop
                     muted
                     playsInline
-                    poster="/work/liveblocks/marketing.jpg"
+                    poster="/work/liveblocks/marketing.webp"
                     preload="metadata"
                     src="/work/liveblocks/marketing.mp4"
                     tabIndex={-1}
@@ -722,7 +719,7 @@ export function Work(props: ComponentProps<"section">) {
                     loop
                     muted
                     playsInline
-                    poster="/work/liveblocks/devtools.jpg"
+                    poster="/work/liveblocks/devtools.webp"
                     preload="metadata"
                     src="/work/liveblocks/devtools.mp4"
                     tabIndex={-1}
@@ -777,7 +774,7 @@ export function Work(props: ComponentProps<"section">) {
                     loop
                     muted
                     playsInline
-                    poster="/work/framer.com/video.jpg"
+                    poster="/work/framer.com/video.webp"
                     preload="metadata"
                     src="/work/framer.com/video.mp4"
                     tabIndex={-1}
@@ -855,7 +852,7 @@ export function Work(props: ComponentProps<"section">) {
                       loop
                       muted
                       playsInline
-                      poster="/work/framer-motion/video.jpg"
+                      poster="/work/framer-motion/video.webp"
                       preload="metadata"
                       src="/work/framer-motion/video.mp4"
                       tabIndex={-1}
@@ -962,7 +959,7 @@ export function Work(props: ComponentProps<"section">) {
                   loop
                   muted
                   playsInline
-                  poster="/work/master/headset.jpg"
+                  poster="/work/master/headset.webp"
                   preload="metadata"
                   src="/work/master/headset.mp4"
                   tabIndex={-1}
@@ -986,7 +983,7 @@ export function Work(props: ComponentProps<"section">) {
                   loop
                   muted
                   playsInline
-                  poster="/work/master/phone.jpg"
+                  poster="/work/master/phone.webp"
                   preload="metadata"
                   src="/work/master/phone.mp4"
                   tabIndex={-1}

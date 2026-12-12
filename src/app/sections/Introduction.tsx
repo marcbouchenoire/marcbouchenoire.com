@@ -25,7 +25,7 @@ export function Introduction({
             <Image
               alt="Marc Bouchenoire"
               className="pointer-events-none absolute inset-0 h-full w-full overflow-hidden rounded-full"
-              priority
+              preload
               quality={95}
               src={portrait}
               title="Marc Bouchenoire"

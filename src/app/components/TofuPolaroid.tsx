@@ -147,7 +147,7 @@ export function TofuPolaroid({
                 alt="Tofu, my cat"
                 className="absolute inset-0 h-full w-full"
                 key={index}
-                priority
+                preload
                 src={photo}
                 title="Tofu, my cat"
                 width="80"

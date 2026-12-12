@@ -28,7 +28,7 @@ function Breadcrumbs({ segment }: { segment: string }) {
             "highlight relative inline-block h-4 w-4 flex-none overflow-hidden rounded-full bg-white ring-offset-2 select-none"
           )}
           height="20"
-          priority
+          preload
           src={portrait}
           width="20"
         />
