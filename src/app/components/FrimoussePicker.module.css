@@ -24,13 +24,21 @@
   }
 
   [frimousse-emoji] {
-    @apply relative isolate grid aspect-square w-[calc(100%/var(--frimousse-list-columns))] cursor-pointer place-items-center overflow-hidden rounded-[2.5cqw] text-[max(0.5rem,5.5cqw)] leading-none;
+    @apply aspect-square w-[calc(100%/var(--frimousse-list-columns))] cursor-pointer text-[max(0.5rem,5.5cqw)] leading-none;
 
-    &[data-active] {
-      @apply bg-neutral-100;
+    > span {
+      @apply relative isolate grid size-full place-items-center overflow-hidden rounded-[2.5cqw] transition-colors duration-200 ease-out;
 
       &::before {
-        @apply pointer-events-none absolute -z-1 text-[2.5em] blur-[5cqw] saturate-200 content-[attr(data-emoji)];
+        @apply pointer-events-none absolute -z-1 hidden text-[2.5em] opacity-0 blur-[5cqw] transition-[display,opacity] transition-discrete duration-200 ease-out content-[attr(data-emoji)];
+      }
+    }
+
+    &[data-active] > span {
+      @apply bg-neutral-100 duration-0;
+
+      &::before {
+        @apply block opacity-60 duration-0;
       }
 
       :global(.dark) & {
@@ -42,7 +50,7 @@
 
 @media (min-resolution: 2dppx) {
   .list [frimousse-emoji] {
-    @apply text-[max(0.5rem,6.5cqw)];
+    @apply text-[max(0.5rem,6.25cqw)];
   }
 
   .preview {

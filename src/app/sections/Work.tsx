@@ -391,7 +391,7 @@ export function Work(props: ComponentProps<"section">) {
                   }
                 `}
               </Code>
-              <FrimoussePicker className="absolute top-[22%] left-[45%] aspect-6/7 w-[55%] rotate-x-14 -rotate-y-14 rotate-z-6 sm:w-[52%] sm:max-lg:top-[26%]" />
+              <FrimoussePicker className="absolute top-[22%] left-[45%] aspect-[0.842] w-[55%] rotate-x-14 -rotate-y-14 rotate-z-6 sm:w-[52%] sm:max-lg:top-[26%]" />
             </div>
           </div>
         </div>

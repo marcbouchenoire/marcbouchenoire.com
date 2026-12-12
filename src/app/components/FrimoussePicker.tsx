@@ -12,8 +12,8 @@ import styles from "./FrimoussePicker.module.css"
 
 function EmojiButton({ emoji, ...props }: EmojiPickerListEmojiProps) {
   return (
-    <button {...props} data-emoji={emoji.emoji} type="button">
-      {emoji.emoji}
+    <button {...props} type="button">
+      <span data-emoji={emoji.emoji}>{emoji.emoji}</span>
     </button>
   )
 }
