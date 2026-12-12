@@ -280,13 +280,13 @@ function Book({ children, className, ...props }: ComponentProps<"div">) {
  *
  * @param props - A set of `section` props.
  */
-export function Work(props: ComponentProps<"section">) {
+export function Work({ className, ...props }: ComponentProps<"section">) {
   return (
-    <section {...props}>
+    <section className={clsx(className, "overflow-x-clip")} {...props}>
       <div className="content content-lg *:squircle-xl sm:*:squircle-2xl lg:*:squircle-3xl">
         <div
           className={clsx(
-            "relative z-1 mb-5 flex flex-col bg-yellow-400 shadow-xl shadow-yellow-400/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-br before:from-amber-500/60 before:to-amber-500/0 sm:mb-8 sm:flex-row-reverse lg:mb-10 dark:bg-orange-300 dark:shadow-orange-400/10 dark:before:bg-linear-to-tl dark:before:from-yellow-300/60 dark:before:to-yellow-300/0",
+            "relative mb-5 flex flex-col bg-yellow-400 shadow-xl shadow-yellow-400/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-br before:from-amber-500/60 before:to-amber-500/0 sm:mb-8 sm:flex-row-reverse lg:mb-10 dark:bg-orange-300 dark:shadow-orange-400/10 dark:before:bg-linear-to-tl dark:before:from-yellow-300/60 dark:before:to-yellow-300/0",
             "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-yellow-900/20 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-yellow-900/40 **:[a]:focus-visible:ring-yellow-950/70 **:[a]:dark:decoration-orange-900/20 **:[a]:dark:hover:decoration-orange-900/40 **:[a]:dark:focus-visible:ring-orange-900/20"
           )}
         >
@@ -350,12 +350,12 @@ export function Work(props: ComponentProps<"section">) {
             <div
               className={clsx(
                 styles.frimousseVisual,
-                "perspective-far @container relative z-2 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none sm:max-lg:left-0 sm:max-lg:w-[104%]"
+                "perspective-far @container relative z-3 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none sm:max-lg:left-0 sm:max-lg:w-[104%]"
               )}
             >
               <Browser
                 aria-hidden
-                className="absolute top-[-13%] left-[15%] w-[72%] rotate-x-16 -rotate-y-14 rotate-z-8 sm:max-lg:top-[-20%]"
+                className="lg:*:backdrop-filter-none absolute top-[-13%] left-[15%] w-[72%] rotate-x-16 -rotate-y-14 rotate-z-8 sm:max-lg:top-[-20%]"
                 title="frimousse.liveblocks.io"
               >
                 <LazyVideo
@@ -390,7 +390,7 @@ export function Work(props: ComponentProps<"section">) {
                   }
                 `}
               </Code>
-              <FrimoussePicker className="absolute top-[22%] left-[45%] aspect-[0.842] w-[55%] rotate-x-14 -rotate-y-14 rotate-z-6 sm:w-[52%] sm:max-lg:top-[26%]" />
+              <FrimoussePicker className="absolute top-[22%] left-[45%] aspect-[0.842] w-[55%] sm:w-[52%] sm:max-lg:top-[26%]" />
             </div>
           </div>
         </div>

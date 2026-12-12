@@ -1,5 +1,13 @@
 @reference "../../styles/main.css";
 
+.burst {
+  @apply pointer-events-none text-[min(17cqw,4.5rem)] leading-none select-none;
+
+  > span {
+    @apply absolute top-1/4 left-1/2 -translate-1/2;
+  }
+}
+
 .message {
   @apply absolute inset-0 grid place-items-center text-[max(0.5rem,5cqw)] text-neutral-500;
 }
