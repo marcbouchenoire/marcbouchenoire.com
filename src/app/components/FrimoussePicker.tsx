@@ -113,7 +113,7 @@ export function FrimoussePicker({
         aria-label="Frimousse emoji picker"
         className={clsx(
           className,
-          "shadow-floaty dark:highlight-invert @container flex rotate-x-14 -rotate-y-14 rotate-z-6 flex-col overflow-hidden rounded-[3cqw] bg-white text-gray-950 dark:bg-gray-900 dark:text-gray-50"
+          "shadow-floaty dark:highlight-invert focusable @container flex rotate-x-14 -rotate-y-14 rotate-z-6 flex-col overflow-hidden rounded-[3cqw] bg-white text-gray-950 dark:bg-gray-900 dark:text-gray-50"
         )}
         onEmojiSelect={(emoji) => {
           launchEmojiBurst(burstRef.current, emoji.emoji)
@@ -136,7 +136,7 @@ export function FrimoussePicker({
           </svg>
           <EmojiPicker.Search
             aria-label="Search emoji"
-            className="focusable block h-[12cqw] w-full appearance-none rounded-[3cqw] bg-gray-100 pr-[3cqw] pl-[11cqw] text-[max(0.5rem,5cqw)] inset-ring inset-ring-black/4 placeholder:text-gray-400 focus-visible:ring-[1cqw] dark:bg-gray-800 dark:inset-ring-white/5"
+            className="focusable block h-[12cqw] w-full appearance-none rounded-[3cqw] bg-gray-100 pr-[3cqw] pl-[11cqw] text-[max(0.5rem,5cqw)] transition placeholder:text-gray-400 dark:bg-gray-800"
           />
         </div>
         <EmojiPicker.Viewport className="relative min-h-0 flex-1 scrollbar-thin overscroll-contain outline-none">
@@ -162,7 +162,7 @@ export function FrimoussePicker({
             components={{ Emoji: EmojiButton }}
           />
         </EmojiPicker.Viewport>
-        <div className="flex h-[16cqw] items-center gap-[3.5cqw] border-t border-gray-200/65 px-[4.5cqw] text-[max(0.5rem,4.75cqw)] dark:border-gray-800">
+        <div className="flex h-[16cqw] items-center gap-[3.5cqw] border-t border-gray-200/65 pr-[3.5cqw] pl-[4.5cqw] text-[max(0.5rem,4.75cqw)] dark:border-gray-800">
           <EmojiPicker.ActiveEmoji>
             {({ emoji }) => {
               return emoji ? (
@@ -179,6 +179,27 @@ export function FrimoussePicker({
               )
             }}
           </EmojiPicker.ActiveEmoji>
+          <a
+            aria-label="Go to Frimousse’s website"
+            className="focusable group relative ml-auto grid size-[9cqw] shrink-0 place-items-center rounded-full text-gray-400 transition before:absolute before:inset-[-1.5cqw] focus-visible:ring-[1cqw] dark:text-gray-500"
+            href="https://frimousse.liveblocks.io/"
+            rel="noreferrer"
+            target="_blank"
+            title="Go to Frimousse’s website"
+          >
+            <svg
+              className="size-[6.25cqw] transition-opacity group-hover:opacity-60 group-focus:opacity-60"
+              fill="none"
+              role="presentation"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              viewBox="0 0 16 16"
+            >
+              <circle cx="8" cy="8" r="6.75" />
+              <ellipse cx="8" cy="8" rx="2.75" ry="6.75" />
+              <path d="M1.25 8h13.5" />
+            </svg>
+          </a>
         </div>
       </EmojiPicker.Root>
     </>

@@ -57,11 +57,13 @@
 }
 
 @media (min-resolution: 2dppx) {
-  .list [frimousse-emoji] {
-    @apply text-[max(0.5rem,6.25cqw)];
-  }
+  @supports not (font: -apple-system-body) {
+    .list [frimousse-emoji] {
+      @apply text-[max(0.5rem,6.25cqw)];
+    }
 
-  .preview {
-    @apply text-[7.5cqw];
+    .preview {
+      @apply text-[7.5cqw];
+    }
   }
 }
