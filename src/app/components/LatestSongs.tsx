@@ -1,15 +1,15 @@
 import { clsx } from "clsx"
-import { type ComponentProps, Suspense } from "react"
-import { getLatestSongs, type Song } from "src/app/data/get-latest-songs"
+import type { ComponentProps } from "react"
+import type { Song } from "src/app/data/get-latest-songs"
 import { FadedImage } from "src/components/FadedImage"
 import { RelativeDate } from "src/components/RelativeDate"
 import { Skeleton } from "src/components/Skeleton"
 
 interface LatestSongsProps extends ComponentProps<"div"> {
   /**
-   * The maximum number of songs to display.
+   * The songs to display.
    */
-  limit?: number
+  songs: Song[]
 }
 
 interface LatestSongProps extends ComponentProps<"a"> {
@@ -147,8 +147,12 @@ function LatestSong({ song, className, ...props }: LatestSongProps) {
               />
             )}
           </svg>
-          {date ? (
-            <RelativeDate className="truncate" date={date} simplifyYesterday />
+          {date !== undefined ? (
+            <RelativeDate
+              className="truncate"
+              date={new Date(date)}
+              simplifyYesterday
+            />
           ) : playing ? (
             <span className="truncate">Currently playing</span>
           ) : (
@@ -171,37 +175,19 @@ function LatestSong({ song, className, ...props }: LatestSongProps) {
   )
 }
 
-function LatestSongsFallback({
-  limit
-}: Required<Pick<LatestSongsProps, "limit">>) {
-  return Array.from({ length: limit }, (_, index) => <LatestSong key={index} />)
-}
-
-async function LatestSongsData({
-  limit
-}: Required<Pick<LatestSongsProps, "limit">>) {
-  const songs = await getLatestSongs(limit)
-
-  return songs.map((song, index) => <LatestSong key={index} song={song} />)
-}
-
 /**
  * Display the latest songs I listened to from Last.fm.
  *
  * @param props - A set of `div` props.
- * @param [props.limit] - The maximum number of songs to display.
+ * @param props.songs - The songs to display.
  * @param [props.className] - A list of one or more classes.
  */
-export function LatestSongs({
-  limit = 1,
-  className,
-  ...props
-}: LatestSongsProps) {
+export function LatestSongs({ songs, className, ...props }: LatestSongsProps) {
   return (
     <div className={clsx(className, "flex flex-col gap-6")} {...props}>
-      <Suspense fallback={<LatestSongsFallback limit={limit} />}>
-        <LatestSongsData limit={limit} />
-      </Suspense>
+      {Array.from({ length: songs.length }, (_, index) => (
+        <LatestSong key={index} song={songs[index]} />
+      ))}
     </div>
   )
 }

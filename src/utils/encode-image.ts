@@ -1,4 +1,4 @@
-"use cache"
+"use cache: remote"
 
 import { defaultPool } from "@next/safe-image-optimization"
 import { cacheLife } from "next/cache"
@@ -16,7 +16,7 @@ export async function encodeImage(
   height?: number
 ): Promise<string | undefined> {
   try {
-    const response = await fetch(url)
+    const response = await fetch(url, { signal: AbortSignal.timeout(5000) })
     const mime = response.headers.get("content-type")?.split(";")[0].trim()
 
     if (response.ok && mime && /^image\/[\w.+-]+$/i.test(mime)) {
@@ -37,7 +37,7 @@ export async function encodeImage(
           .toBuffer()
           .catch(() => undefined)
 
-        cacheLife("days")
+        cacheLife("weeks")
 
         if (thumbnail && thumbnail.length < original.length) {
           return `data:image/webp;base64,${thumbnail.toString("base64")}`

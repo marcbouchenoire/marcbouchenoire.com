@@ -1,3 +1,6 @@
+import { cacheLife } from "next/cache"
+import { getLatestFilms } from "./data/get-latest-films"
+import { getLatestSongs } from "./data/get-latest-songs"
 import { Activity } from "./sections/Activity"
 import { Experience } from "./sections/Experience"
 import { Introduction } from "./sections/Introduction"
@@ -11,7 +14,33 @@ export default function Page() {
       <Work />
       <Projects />
       <Experience />
-      <Activity />
+      <RecentActivity />
     </div>
   )
+}
+
+async function RecentActivity() {
+  "use cache"
+
+  const [songs, films] = await Promise.all([
+    getLatestSongs({ includeNowPlaying: false }),
+    getLatestFilms()
+  ])
+
+  if (songs.length && films.length) {
+    cacheLife("days")
+  } else {
+    cacheLife("minutes")
+  }
+
+  return (
+    <Activity films={films} refreshAction={refreshActivity} songs={songs} />
+  )
+}
+
+async function refreshActivity() {
+  "use server"
+
+  const [songs, films] = await Promise.all([getLatestSongs(), getLatestFilms()])
+  return { songs, films }
 }

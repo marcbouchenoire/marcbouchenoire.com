@@ -1,16 +1,15 @@
 import { clsx } from "clsx"
-import { type ComponentProps, Suspense } from "react"
+import type { ComponentProps } from "react"
 import type { Film } from "src/app/data/get-latest-films"
-import { getLatestFilms } from "src/app/data/get-latest-films"
 import { FadedImage } from "src/components/FadedImage"
 import { RelativeDate } from "src/components/RelativeDate"
 import { Skeleton } from "src/components/Skeleton"
 
 interface LatestFilmsProps extends ComponentProps<"div"> {
   /**
-   * The maximum number of films to display.
+   * The films to display.
    */
-  limit?: number
+  films: Film[]
 }
 
 interface LatestFilmProps extends ComponentProps<"a"> {
@@ -170,37 +169,19 @@ function LatestFilm({ film, className, ...props }: LatestFilmProps) {
   )
 }
 
-function LatestFilmsFallback({
-  limit
-}: Required<Pick<LatestFilmsProps, "limit">>) {
-  return Array.from({ length: limit }, (_, index) => <LatestFilm key={index} />)
-}
-
-async function LatestFilmsData({
-  limit
-}: Required<Pick<LatestFilmsProps, "limit">>) {
-  const films = await getLatestFilms(limit)
-
-  return films.map((film, index) => <LatestFilm film={film} key={index} />)
-}
-
 /**
  * Display the latest films I watched from Letterboxd.
  *
  * @param props - A set of `div` props.
- * @param [props.limit] - The maximum number of films to display.
+ * @param props.films - The films to display.
  * @param [props.className] - A list of one or more classes.
  */
-export function LatestFilms({
-  limit = 1,
-  className,
-  ...props
-}: LatestFilmsProps) {
+export function LatestFilms({ films, className, ...props }: LatestFilmsProps) {
   return (
     <div className={clsx(className, "flex flex-col gap-6")} {...props}>
-      <Suspense fallback={<LatestFilmsFallback limit={limit} />}>
-        <LatestFilmsData limit={limit} />
-      </Suspense>
+      {Array.from({ length: films.length }, (_, index) => (
+        <LatestFilm film={films[index]} key={index} />
+      ))}
     </div>
   )
 }

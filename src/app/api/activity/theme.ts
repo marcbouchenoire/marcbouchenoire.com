@@ -1,7 +1,31 @@
+import { notFound } from "next/navigation"
+
+export const WIDTH = 380
+export const HEIGHT = 80
+
+export function generateStaticParams() {
+  return [{ theme: [] }, { theme: ["dark"] }]
+}
+
+export function isDarkTheme([theme, ...segments]: string[] = []): boolean {
+  const dark = theme === "dark"
+
+  if (segments.length > 0 || (theme !== undefined && !dark)) {
+    notFound()
+  }
+
+  return dark
+}
+
 /**
  * A subset of the theme from `src/styles/main.css`.
  */
-export const theme = `
+export function getTheme({
+  appearance = "light"
+}: {
+  appearance: "light" | "dark"
+}): string {
+  return `
 <style>
   :root {
     --color-gray-50: oklch(0.985 0 0);
@@ -82,5 +106,10 @@ export const theme = `
     --tracking-wide: 0.025em;
     --tracking-wider: 0.05em;
     --tracking-widest: 0.1em;
+
+    color-scheme: ${appearance};
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
   }
 </style>`
+}

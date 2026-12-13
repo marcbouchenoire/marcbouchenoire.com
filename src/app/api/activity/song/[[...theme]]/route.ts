@@ -1,13 +1,13 @@
-import type { NextRequest } from "next/server"
+import { cacheLife } from "next/cache"
 import { getLatestSongs } from "src/app/data/get-latest-songs"
 import { encodeImage } from "src/utils/encode-image"
 import { escapeHtml } from "src/utils/escape-html"
 import { formatRelativeDate } from "src/utils/format-relative-date"
 import { truncate } from "src/utils/truncate"
-import { theme } from "../theme"
+import { getTheme, HEIGHT, isDarkTheme, WIDTH } from "../../theme"
 
-const WIDTH = 380
-const HEIGHT = 80
+export { generateStaticParams } from "../../theme"
+
 const PADDING = 16
 const LABEL_LENGTH = 30
 const COVER_WIDTH = HEIGHT
@@ -20,29 +20,53 @@ const ICON_SIZE = 20
 /**
  * A Route Handler generating an SVG image of the latest song I listened to.
  *
- * @param request - The incoming request.
+ * @param context - The route context.
  */
-export async function GET(request: NextRequest) {
-  const dark = request.nextUrl.searchParams.get("dark") !== null
-  const [song] = await getLatestSongs(1)
+export async function GET(
+  _: Request,
+  { params }: RouteContext<"/api/activity/song/[[...theme]]">
+): Promise<Response> {
+  const { theme } = await params
+  const svg = await getSong(isDarkTheme(theme))
 
+  if (!svg) {
+    return new Response(null, {
+      status: 503,
+      headers: { "Cache-Control": "no-store" }
+    })
+  }
+
+  return new Response(svg, { headers: { "Content-Type": "image/svg+xml" } })
+}
+
+async function getSong(dark: boolean): Promise<string | undefined> {
+  "use cache"
+
+  const [song] = await getLatestSongs()
   if (!song) {
-    return new Response(undefined, { status: 500 })
+    cacheLife({ revalidate: 0, expire: 0 })
+    return undefined
+  }
+
+  if (song.playing) {
+    cacheLife({ revalidate: 15, expire: 300 })
+  } else {
+    cacheLife({ revalidate: 60, expire: 604800 })
   }
 
   const cover = song.cover
     ? await encodeImage(song.cover, COVER_WIDTH, COVER_HEIGHT)
     : undefined
-  const date = song.date
-    ? formatRelativeDate(song.date, {
-        simplifyYesterday: true
-      })
-    : song.playing
-      ? "Currently playing"
-      : "Not playing"
+  const date =
+    song.date !== undefined
+      ? formatRelativeDate(new Date(song.date), {
+          simplifyYesterday: true
+        })
+      : song.playing
+        ? "Currently playing"
+        : "Not playing"
 
-  return new Response(
-    `
+  return `
 <svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" fill="none">
   <title>${escapeHtml(`${song.title} by ${song.artist}`)}</title>
   <defs>
@@ -51,14 +75,7 @@ export async function GET(request: NextRequest) {
       <use href="#cover" />
     </clipPath>
   </defs>
-  ${theme}
-  <style>
-    :root {
-      color-scheme: ${dark ? "dark" : "light"};
-      font-family: var(--font-sans); 
-      font-size: var(--text-base); 
-    }
-  </style>
+  ${getTheme({ appearance: dark ? "dark" : "light" })}
   <g clip-path="url(#cover-mask)">
     <use href="#cover" fill="light-dark(var(--color-gray-100), var(--color-gray-800))" />
     <path
@@ -130,11 +147,5 @@ export async function GET(request: NextRequest) {
       ${escapeHtml(truncate(song.artist, LABEL_LENGTH))}
     </text>
   </g>
-</svg>`,
-    {
-      headers: {
-        "Content-Type": "image/svg+xml"
-      }
-    }
-  )
+</svg>`
 }

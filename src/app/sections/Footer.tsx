@@ -12,7 +12,7 @@ import { RandomEmoji } from "src/components/RandomEmoji"
 async function Year(props: ComponentProps<"time">) {
   "use cache"
 
-  cacheLife("hours")
+  cacheLife("days")
 
   const year = String(new Date().getFullYear())
 

@@ -1,4 +1,4 @@
-"use cache"
+"use cache: remote"
 
 import { XMLParser } from "fast-xml-parser"
 import { decode } from "html-entities"
@@ -8,6 +8,7 @@ const LETTERBOXD_USERNAME = "marcbouchenoire"
 const LETTERBOXD_URL = "https://letterboxd.com"
 const LETTERBOXD_FEED = `${LETTERBOXD_URL}/${LETTERBOXD_USERNAME}/rss/`
 const LETTERBOXD_FILM_URL = (film: string) => `${LETTERBOXD_URL}/film/${film}/`
+const FILMS_LIMIT = 3
 
 interface XMLParserDocument<T> {
   /**
@@ -159,43 +160,47 @@ function formatFilm(entry: LetterboxdFilmEntry): Film {
 
 /**
  * Fetch the latest films I watched from Letterboxd.
- *
- * @param limit - The maximum number of films to return.
  */
-export async function getLatestFilms(limit: number): Promise<Film[]> {
-  cacheLife("hours")
-
+export async function getLatestFilms(): Promise<Film[]> {
   try {
-    const response = await fetch(LETTERBOXD_FEED).then((response) => {
-      if (!response.ok) {
-        throw new Error(
-          "There was an error while fetching the Letterboxd feed."
-        )
-      }
-
-      return response.text()
+    const response = await fetch(LETTERBOXD_FEED, {
+      signal: AbortSignal.timeout(5000)
     })
+    if (!response.ok) {
+      throw new Error(
+        `Could not fetch the Letterboxd feed (${response.status})`
+      )
+    }
 
     const parser = new XMLParser({
       isArray: (_, path) => path === "rss.channel.item",
       tagValueProcessor: (tag, value) =>
         tag === "letterboxd:filmTitle" ? undefined : value
     })
-    const { rss }: XMLParserDocument<LetterboxdResponse> =
-      parser.parse(response)
+    const { rss }: XMLParserDocument<LetterboxdResponse> = parser.parse(
+      await response.text()
+    )
 
     const films = (rss.channel.item ?? [])
       .filter(
         (item): item is LetterboxdFilmEntry => "letterboxd:watchedDate" in item
       )
-      .sort((a, b) =>
-        b["letterboxd:watchedDate"].localeCompare(a["letterboxd:watchedDate"])
+      .sort((first, second) =>
+        second["letterboxd:watchedDate"].localeCompare(
+          first["letterboxd:watchedDate"]
+        )
       )
+      .slice(0, FILMS_LIMIT)
+      .map(formatFilm)
 
-    return films.slice(0, limit).map(formatFilm)
+    if (films.length) {
+      cacheLife("hours")
+      return films
+    }
   } catch (error) {
     console.error(error)
-
-    return []
   }
+
+  cacheLife({ revalidate: 0, expire: 0 })
+  return []
 }

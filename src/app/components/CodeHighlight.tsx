@@ -8,6 +8,7 @@ import {
 } from "@shikijs/transformers"
 import clsx from "clsx"
 import dedent from "dedent"
+import { cacheLife } from "next/cache"
 import type { ComponentProps, CSSProperties } from "react"
 import { type BundledTheme, codeToHtml } from "shiki"
 import styles from "./CodeHighlight.module.css"
@@ -49,6 +50,8 @@ export async function CodeHighlight({
   style,
   ...props
 }: CodeHighlightProps) {
+  cacheLife("max")
+
   const code = dedent(children).replaceAll(TRIM_NEWLINES_REGEX, "")
   const html = await codeToHtml(code, {
     lang: lang ?? "",

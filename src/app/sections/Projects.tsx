@@ -12,21 +12,21 @@ import symbolistDark from "public/projects/symbolist-dark.png"
 import symbolistLight from "public/projects/symbolist-light.png"
 import typometerDark from "public/projects/typometer-dark.png"
 import typometerLight from "public/projects/typometer-light.png"
-import { type ComponentProps, Suspense } from "react"
-import { Skeleton } from "src/components/Skeleton"
-import { GitHubStars } from "../components/GitHubStars"
+import type { ComponentProps } from "react"
+import { getRepository } from "../data/get-repository"
 
 interface ProjectDetailsProps extends ComponentProps<"small"> {
   date: string
   repository?: string
 }
 
-function ProjectDetails({
+async function ProjectDetails({
   date,
-  repository,
+  repository: path,
   className,
   ...props
 }: ProjectDetailsProps) {
+  const repository = path ? await getRepository(path) : undefined
   const parsedDate = new Date(date)
   const formattedDate = format(parsedDate, "MMMM yyyy")
 
@@ -77,9 +77,7 @@ function ProjectDetails({
               fillRule="evenodd"
             />
           </svg>
-          <Suspense fallback={<Skeleton className="h-[1.2em] w-10" />}>
-            <GitHubStars repository={repository} />
-          </Suspense>
+          <span>{repository.stars}</span>
         </span>
       ) : null}
     </small>

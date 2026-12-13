@@ -86,24 +86,20 @@ interface Repository {
 export async function getRepository(
   repository: string
 ): Promise<Repository | undefined> {
-  cacheLife("hours")
+  const token = process.env.GITHUB_ACCESS_TOKEN
 
   try {
-    const response: GitHubResponse = await fetch(
-      `${GITHUB_API}/repos/${repository}`,
-      {
-        headers: {
-          Authorization: `Token ${process.env.GITHUB_ACCESS_TOKEN}`
-        }
-      }
-    ).then((response) => {
-      if (!response.ok) {
-        throw new Error(`There was an error while fetching "${repository}".`)
-      }
-
-      return response.json()
+    const result = await fetch(`${GITHUB_API}/repos/${repository}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      signal: AbortSignal.timeout(5000)
     })
+    if (!result.ok) {
+      throw new Error(`Could not fetch ${repository} (${result.status})`)
+    }
 
+    const response: GitHubResponse = await result.json()
+
+    cacheLife("days")
     return {
       created: response.created_at,
       updated: response.updated_at,
@@ -115,7 +111,7 @@ export async function getRepository(
     }
   } catch (error) {
     console.error(error)
-
-    return
+    cacheLife("minutes")
+    return undefined
   }
 }

@@ -1,12 +1,14 @@
-"use cache"
+"use cache: remote"
 
 import { cacheLife } from "next/cache"
+import { PHASE_PRODUCTION_BUILD } from "next/constants"
 
 const LASTFM_API = "https://ws.audioscrobbler.com/2.0"
 const LASTFM_USERNAME = "marcbouchenoire"
 const LASTFM_ENDPOINT = (limit: number) => {
   return `${LASTFM_API}?method=user.getRecentTracks&api_key=${process.env.LASTFM_API_TOKEN}&format=json&user=${LASTFM_USERNAME}&limit=${limit}`
 }
+const SONGS_LIMIT = 3
 const NOW_PLAYING_DEDUPLICATION_THRESHOLD = 5 * 60 * 1000
 
 type LastFmBoolean = "0" | "1"
@@ -156,9 +158,9 @@ export interface Song {
   cover?: string
 
   /**
-   * The date at which the song was listened to.
+   * The date at which the song was listened to as a timestamp in milliseconds.
    */
-  date?: Date
+  date?: number
 
   /**
    * Whether the song is currently playing.
@@ -172,9 +174,7 @@ export interface Song {
  * @param track - A Last.fm track.
  */
 function formatSong(track: LastFmRecentTrack): Song {
-  const date = track.date?.uts
-    ? new Date(Number(track.date.uts) * 1000)
-    : undefined
+  const date = track.date?.uts ? Number(track.date.uts) * 1000 : undefined
 
   return {
     title: track.name,
@@ -182,49 +182,62 @@ function formatSong(track: LastFmRecentTrack): Song {
     date,
     url: track.url,
     cover: track.image.find((image) => image.size === "large")?.["#text"],
-    playing: Boolean(track["@attr"]?.nowplaying) ?? !date
+    playing: track["@attr"]?.nowplaying === "true"
   }
+}
+
+interface GetLatestSongsOptions {
+  includeNowPlaying?: boolean
 }
 
 /**
  * Fetch the latest songs I listened to from Last.fm.
  *
- * @param limit - The maximum number of songs to return.
+ * @param [options.includeNowPlaying] - Whether to include the currently playing song.
  */
-export async function getLatestSongs(limit: number): Promise<Song[]> {
-  cacheLife("seconds")
+export async function getLatestSongs({
+  includeNowPlaying = process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD
+}: GetLatestSongsOptions = {}): Promise<Song[]> {
+  if (!process.env.LASTFM_API_TOKEN) {
+    cacheLife({ revalidate: 0, expire: 0 })
+    return []
+  }
 
   try {
-    const response: LastFmResponse = await fetch(
-      LASTFM_ENDPOINT(limit + 1)
-    ).then((response) => {
-      if (!response.ok) {
-        throw new Error("There was an error while querying the Last.fm API.")
-      }
-
-      return response.json()
+    const response = await fetch(LASTFM_ENDPOINT(SONGS_LIMIT + 1), {
+      signal: AbortSignal.timeout(5000)
     })
+    if (!response.ok) {
+      throw new Error(`Could not fetch Last.fm tracks (${response.status})`)
+    }
 
-    const songs = response.recenttracks.track
-      .slice(0, limit + 1)
-      .map(formatSong)
+    const { recenttracks }: LastFmResponse = await response.json()
+    let songs = recenttracks.track.map(formatSong)
+    if (!includeNowPlaying) {
+      songs = songs.filter((song) => !song.playing && song.date !== undefined)
+    }
+
     const [latestSong, previousSong] = songs
 
     // De-duplicate the first "now playing" song if needed
     if (
       latestSong?.playing &&
-      previousSong?.date &&
+      previousSong?.date !== undefined &&
       latestSong.url === previousSong.url &&
-      Date.now() - previousSong.date.getTime() <
-        NOW_PLAYING_DEDUPLICATION_THRESHOLD
+      Date.now() - previousSong.date < NOW_PLAYING_DEDUPLICATION_THRESHOLD
     ) {
+      // Last.fm can list the same listen as both playing and completed.
       songs.splice(1, 1)
     }
 
-    return songs.slice(0, limit)
+    if (songs.length) {
+      cacheLife("seconds")
+      return songs.slice(0, SONGS_LIMIT)
+    }
   } catch (error) {
     console.error(error)
-
-    return []
   }
+
+  cacheLife({ revalidate: 0, expire: 0 })
+  return []
 }

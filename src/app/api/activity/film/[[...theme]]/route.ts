@@ -1,13 +1,13 @@
-import type { NextRequest } from "next/server"
+import { cacheLife } from "next/cache"
 import { getLatestFilms } from "src/app/data/get-latest-films"
 import { encodeImage } from "src/utils/encode-image"
 import { escapeHtml } from "src/utils/escape-html"
 import { formatRelativeDate } from "src/utils/format-relative-date"
 import { truncate } from "src/utils/truncate"
-import { theme } from "../theme"
+import { getTheme, HEIGHT, isDarkTheme, WIDTH } from "../../theme"
 
-const WIDTH = 380
-const HEIGHT = 80
+export { generateStaticParams } from "../../theme"
+
 const PADDING = 16
 const LABEL_LENGTH = 35
 const POSTER_ASPECT_RATIO = 2 / 3
@@ -23,15 +23,35 @@ const RATING_HEIGHT = 20
 /**
  * A Route Handler generating an SVG image of the latest film I watched.
  *
- * @param request - The incoming request.
+ * @param context - The route context.
  */
-export async function GET(request: NextRequest) {
-  const dark = request.nextUrl.searchParams.get("dark") !== null
-  const [film] = await getLatestFilms(1)
+export async function GET(
+  _: Request,
+  { params }: RouteContext<"/api/activity/film/[[...theme]]">
+): Promise<Response> {
+  const { theme } = await params
+  const svg = await getFilm(isDarkTheme(theme))
 
-  if (!film) {
-    return new Response(undefined, { status: 500 })
+  if (!svg) {
+    return new Response(null, {
+      status: 503,
+      headers: { "Cache-Control": "no-store" }
+    })
   }
+
+  return new Response(svg, { headers: { "Content-Type": "image/svg+xml" } })
+}
+
+async function getFilm(dark: boolean): Promise<string | undefined> {
+  "use cache"
+
+  const [film] = await getLatestFilms()
+  if (!film) {
+    cacheLife({ revalidate: 0, expire: 0 })
+    return undefined
+  }
+
+  cacheLife({ revalidate: 3600, expire: 604800 })
 
   const poster = film.poster
     ? await encodeImage(film.poster, POSTER_WIDTH, POSTER_HEIGHT)
@@ -41,8 +61,7 @@ export async function GET(request: NextRequest) {
     simplifyYesterday: true
   })
 
-  return new Response(
-    `
+  return `
 <svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" fill="none">
   <title>${escapeHtml(film.title)} (${film.year})</title>
   <defs> 
@@ -58,14 +77,7 @@ export async function GET(request: NextRequest) {
       <use href="#rating" />
     </clipPath>
   </defs>
-  ${theme}
-  <style>
-    :root {
-      color-scheme: ${dark ? "dark" : "light"};
-      font-family: var(--font-sans); 
-      font-size: var(--text-base); 
-    }
-  </style>
+  ${getTheme({ appearance: dark ? "dark" : "light" })}
   <g clip-path="url(#poster-mask)">
     <use href="#poster" fill="light-dark(var(--color-gray-100), var(--color-gray-800))" />
     <path
@@ -129,11 +141,5 @@ export async function GET(request: NextRequest) {
       }
     </g>
   </g>
-</svg>`,
-    {
-      headers: {
-        "Content-Type": "image/svg+xml"
-      }
-    }
-  )
+</svg>`
 }
