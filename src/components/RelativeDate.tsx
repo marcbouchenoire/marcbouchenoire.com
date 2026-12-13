@@ -3,14 +3,10 @@
 import type { ComponentProps } from "react"
 import {
   type FormatRelativeDateOptions,
+  formatAbsoluteDate,
   formatRelativeDate
-} from "src/utils/format-relative-date"
+} from "src/utils/format"
 import { useMounted } from "src/utils/use-mounted"
-
-const initialDateFormatter = new Intl.DateTimeFormat("en-US", {
-  dateStyle: "long",
-  timeZone: "UTC"
-})
 
 interface RelativeDateProps
   extends ComponentProps<"time">,
@@ -48,7 +44,7 @@ export function RelativeDate({
             simplifyTomorrow,
             simplifyYesterday
           })
-        : initialDateFormatter.format(new Date(date))}
+        : formatAbsoluteDate(date)}
     </time>
   )
 }

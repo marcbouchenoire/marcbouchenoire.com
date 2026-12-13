@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache"
 import { getLatestFilms } from "src/app/data/get-latest-films"
 import { encodeImage } from "src/utils/encode-image"
 import { escapeHtml } from "src/utils/escape-html"
-import { formatRelativeDate } from "src/utils/format-relative-date"
+import { formatAbsoluteDate } from "src/utils/format"
 import { truncate } from "src/utils/truncate"
 import { getTheme, HEIGHT, isDarkTheme, WIDTH } from "../../theme"
 
@@ -56,10 +56,6 @@ async function getFilm(dark: boolean): Promise<string | undefined> {
   const poster = film.poster
     ? await encodeImage(film.poster, POSTER_WIDTH, POSTER_HEIGHT)
     : undefined
-  const date = formatRelativeDate(film.date, {
-    simplifyToday: true,
-    simplifyYesterday: true
-  })
 
   return `
 <svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" fill="none">
@@ -109,7 +105,7 @@ async function getFilm(dark: boolean): Promise<string | undefined> {
         style="letter-spacing: var(--tracking-widest); text-transform: uppercase;"
         transform="translate(${ICON_SIZE + 4}, 14)"
       >
-        ${date}
+        ${formatAbsoluteDate(film.date)}
       </text>
     </g>
     <text

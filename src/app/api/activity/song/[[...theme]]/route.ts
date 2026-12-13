@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache"
 import { getLatestSongs } from "src/app/data/get-latest-songs"
 import { encodeImage } from "src/utils/encode-image"
 import { escapeHtml } from "src/utils/escape-html"
-import { formatRelativeDate } from "src/utils/format-relative-date"
+import { formatAbsoluteDate } from "src/utils/format"
 import { truncate } from "src/utils/truncate"
 import { getTheme, HEIGHT, isDarkTheme, WIDTH } from "../../theme"
 
@@ -42,29 +42,17 @@ export async function GET(
 async function getSong(dark: boolean): Promise<string | undefined> {
   "use cache"
 
-  const [song] = await getLatestSongs()
-  if (!song) {
+  const [song] = await getLatestSongs({ includeNowPlaying: false })
+  if (song?.date === undefined) {
     cacheLife({ revalidate: 0, expire: 0 })
     return undefined
   }
 
-  if (song.playing) {
-    cacheLife({ revalidate: 15, expire: 300 })
-  } else {
-    cacheLife({ revalidate: 60, expire: 604800 })
-  }
+  cacheLife({ revalidate: 60, expire: 604800 })
 
   const cover = song.cover
     ? await encodeImage(song.cover, COVER_WIDTH, COVER_HEIGHT)
     : undefined
-  const date =
-    song.date !== undefined
-      ? formatRelativeDate(new Date(song.date), {
-          simplifyYesterday: true
-        })
-      : song.playing
-        ? "Currently playing"
-        : "Not playing"
 
   return `
 <svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" fill="none">
@@ -94,35 +82,12 @@ async function getSong(dark: boolean): Promise<string | undefined> {
   </g>
   <g transform="translate(${COVER_WIDTH + PADDING}, 0)">
     <g color="light-dark(var(--color-rose-500), var(--color-rose-400))" fill="currentColor" transform="translate(-2, 1)">
-      ${
-        song.playing
-          ? `
-      <g>
-        <rect width="2" height="8" rx="1" x="3" y="6" fill="currentColor">
-          <animate attributeName="height" calcMode="linear" dur="1s" repeatCount="indefinite" values="8;4;2;6;4;8" />
-          <animate attributeName="y" calcMode="linear" dur="1s" repeatCount="indefinite" values="6;8;9;7;8;6" />
-        </rect>
-        <rect width="2" height="12" rx="1" x="7" y="4" fill="currentColor">
-          <animate attributeName="height" calcMode="linear" dur="1s" repeatCount="indefinite" values="12;8;10;8;14;12" />
-          <animate attributeName="y" calcMode="linear" dur="1s" repeatCount="indefinite" values="4;6;5;6;3;4" />
-        </rect>
-        <rect width="2" height="6" rx="1" x="11" y="7" fill="currentColor">
-          <animate attributeName="height" calcMode="linear" dur="1s" repeatCount="indefinite" values="6;8;6;10;8;6" />
-          <animate attributeName="y" calcMode="linear" dur="1s" repeatCount="indefinite" values="7;6;7;5;6;7" />
-        </rect>
-        <rect width="2" height="8" rx="1" x="15" y="6" fill="currentColor">
-          <animate attributeName="height" calcMode="linear" dur="1s" repeatCount="indefinite" values="8;4;6;4;2;8" />
-          <animate attributeName="y" calcMode="linear" dur="1s" repeatCount="indefinite" values="6;8;7;8;9;6" />
-        </rect>
-      </g>`
-          : `
       <path
         fill="currentColor"
         clip-rule="evenodd"
         fill-rule="evenodd"
         d="M16 6a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0V7a1 1 0 0 1 1-1ZM12 7a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0V8a1 1 0 0 1 1-1ZM8 4a1 1 0 0 1 1 1v10a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1ZM4 6a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0V7a1 1 0 0 1 1-1Z"
-      />`
-      }
+      />
       <text
         fill="currentColor"
         font-size="var(--text-2xs)"
@@ -130,7 +95,7 @@ async function getSong(dark: boolean): Promise<string | undefined> {
         style="letter-spacing: var(--tracking-widest); text-transform: uppercase;"
         transform="translate(${ICON_SIZE + 4}, 14)"
       >
-        ${date}
+        ${formatAbsoluteDate(song.date)}
       </text>
     </g>
     <text

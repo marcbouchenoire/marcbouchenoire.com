@@ -1,7 +1,6 @@
 "use cache: remote"
 
 import { cacheLife } from "next/cache"
-import { PHASE_PRODUCTION_BUILD } from "next/constants"
 
 const LASTFM_API = "https://ws.audioscrobbler.com/2.0"
 const LASTFM_USERNAME = "marcbouchenoire"
@@ -196,7 +195,7 @@ interface GetLatestSongsOptions {
  * @param [options.includeNowPlaying] - Whether to include the currently playing song.
  */
 export async function getLatestSongs({
-  includeNowPlaying = process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD
+  includeNowPlaying = true
 }: GetLatestSongsOptions = {}): Promise<Song[]> {
   if (!process.env.LASTFM_API_TOKEN) {
     cacheLife({ revalidate: 0, expire: 0 })

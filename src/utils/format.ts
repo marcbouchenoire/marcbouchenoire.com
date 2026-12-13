@@ -9,6 +9,17 @@ import {
 } from "date-fns"
 import { capitalize } from "./capitalize"
 
+const absoluteDateFormatter = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC"
+})
+
+export function formatAbsoluteDate(date: Date | number | string): string {
+  return absoluteDateFormatter.format(
+    typeof date === "string" ? new Date(date) : date
+  )
+}
+
 export interface FormatRelativeDateOptions {
   /**
    * Whether to simplify a date from today as "Today".

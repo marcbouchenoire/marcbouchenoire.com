@@ -1,6 +1,20 @@
 import { describe, expect, it, setSystemTime } from "bun:test"
 import { addDays, subDays } from "date-fns"
-import { formatRelativeDate } from "../format-relative-date"
+import { formatAbsoluteDate, formatRelativeDate } from "../format"
+
+describe("formatAbsoluteDate", () => {
+  it("preserves the calendar day of a date-only string", () => {
+    expect(formatAbsoluteDate("2026-09-30")).toBe("September 30, 2026")
+  })
+
+  it("uses the UTC day for timestamps and dates near midnight", () => {
+    const start = Date.parse("2026-09-30T00:01:00Z")
+    const end = new Date("2026-09-30T23:59:00Z")
+
+    expect(formatAbsoluteDate(start)).toBe("September 30, 2026")
+    expect(formatAbsoluteDate(end)).toBe("September 30, 2026")
+  })
+})
 
 describe("formatRelativeDate", () => {
   const now = new Date()
