@@ -16,6 +16,7 @@ import {
   type CodeHighlightProps
 } from "../components/CodeHighlight"
 import { FrimoussePicker } from "../components/FrimoussePicker"
+import { getMonthlyDownloads } from "../data/get-monthly-downloads"
 import styles from "./Work.module.css"
 
 interface BrowserProps extends Omit<ComponentProps<"div">, "title"> {
@@ -280,7 +281,11 @@ function Book({ children, className, ...props }: ComponentProps<"div">) {
  *
  * @param props - A set of `section` props.
  */
-export function Work({ className, ...props }: ComponentProps<"section">) {
+export async function Work({ className, ...props }: ComponentProps<"section">) {
+  const frimousseDownloads = (
+    await getMonthlyDownloads("frimousse")
+  )?.toLocaleString("en-US", { notation: "compact" })
+
   return (
     <section className={clsx(className, "overflow-x-clip")} {...props}>
       <div className="content content-lg *:squircle-xl sm:*:squircle-2xl lg:*:squircle-3xl">
@@ -312,7 +317,9 @@ export function Work({ className, ...props }: ComponentProps<"section">) {
               >
                 Frimousse
               </a>
-              . It now gets around 10M downloads per month and is used in{" "}
+              . It now gets{" "}
+              {frimousseDownloads ? `${frimousseDownloads}` : "millions of"}{" "}
+              downloads monthly and is used in{" "}
               <a
                 href="https://github.com/TypeCellOS/BlockNote"
                 rel="noreferrer"
@@ -327,7 +334,7 @@ export function Work({ className, ...props }: ComponentProps<"section">) {
               >
                 editors
               </a>{" "}
-              and in products like{" "}
+              out of the box and in products like{" "}
               <a href="https://posthog.com/" rel="noreferrer" target="_blank">
                 PostHog
               </a>
