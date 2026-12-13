@@ -22,18 +22,24 @@ function launchEmojiBurst(layer: HTMLDivElement | null, emoji: string) {
   const center = bounds.left + bounds.width / 2
   const right = window.innerWidth - center
   const bottom = window.innerHeight - bounds.top
+  const fallCoefficient = 1350
+  const fadeDuration = 0.15
   const directions = [-1, -0.65, -0.35, 0.35, 0.65, 1]
   const burst = document.createDocumentFragment()
 
-  for (const size of [0.4, 0.52, 0.64, 0.76, 0.88, 1]) {
+  for (const size of [0.4, 0.55, 0.7, 0.85, 1]) {
     const index = Math.floor(Math.random() * directions.length)
     const [direction] = directions.splice(index, 1)
     const space = direction < 0 ? center : right
 
     const height = 220 - size * 105 + Math.random() * 82
+    const delay = (1 - size) * 0.12
     const riseDuration = 0.18 + height * 0.0012
-    const fallDuration = Math.sqrt((height + bottom) / 1350)
-    const duration = riseDuration + fallDuration
+    const timeToBottom = Math.sqrt((height + bottom) / fallCoefficient)
+    // Leave room for Motion to interpolate between frames at the viewport edge.
+    const fadeStart = riseDuration + timeToBottom + 0.03
+    const duration = fadeStart + fadeDuration
+    const endY = fallCoefficient * (duration - riseDuration) ** 2 - height
 
     const speed =
       direction * Math.min(space * 2, 750) * (0.8 + Math.random() * 0.4)
@@ -51,12 +57,13 @@ function launchEmojiBurst(layer: HTMLDivElement | null, emoji: string) {
       copy,
       {
         x: [0, distance],
-        y: [0, -height, bottom],
+        y: [0, -height, endY],
         rotate: [tilt, tilt + spin],
-        scale: [0, 1.08, 1, 1]
+        scale: [0, 1.08, 1, 1],
+        opacity: [1, 0]
       },
       {
-        delay: (1 - size) * 0.12,
+        delay,
         x: {
           duration,
           ease: (progress) => (progress * (1 + drag)) / (1 + drag * progress)
@@ -70,6 +77,11 @@ function launchEmojiBurst(layer: HTMLDivElement | null, emoji: string) {
         scale: {
           duration,
           times: [0, 0.16 / duration, 0.32 / duration, 1],
+          ease: "easeOut"
+        },
+        opacity: {
+          delay: delay + fadeStart,
+          duration: fadeDuration,
           ease: "easeOut"
         },
         onComplete: () => copy.remove()
