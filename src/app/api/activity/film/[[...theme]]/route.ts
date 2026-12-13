@@ -27,7 +27,7 @@ const RATING_HEIGHT = 20
  */
 export async function GET(
   _: Request,
-  { params }: RouteContext<"/api/activity/film/[[...theme]]">
+  { params }: { params: Promise<{ theme?: string[] }> }
 ): Promise<Response> {
   const { theme } = await params
   const svg = await getFilm(isDarkTheme(theme))

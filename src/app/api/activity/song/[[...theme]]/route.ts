@@ -24,7 +24,7 @@ const ICON_SIZE = 20
  */
 export async function GET(
   _: Request,
-  { params }: RouteContext<"/api/activity/song/[[...theme]]">
+  { params }: { params: Promise<{ theme?: string[] }> }
 ): Promise<Response> {
   const { theme } = await params
   const svg = await getSong(isDarkTheme(theme))
