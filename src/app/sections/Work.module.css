@@ -102,10 +102,70 @@
   }
 }
 
+.panels {
+  @apply flex items-center justify-center;
+
+  container-type: size;
+
+  /* A shared 3D stacking context can clip backdrop blur in Firefox. Start each
+     panel at the group center so they share a vanishing point, then position it
+     within its own perspective. Percentages here measure the panel itself. */
+  > * {
+    --right: calc(100cqw - 100%);
+    --bottom: calc(100cqh - 100%);
+
+    @apply absolute z-2;
+
+    transform: perspective(var(--perspective-far))
+      translate(
+        calc(var(--left) - var(--right) / 2),
+        calc(var(--top) - var(--bottom) / 2)
+      )
+      var(--rotation,);
+  }
+}
+
 .frimousseVisual {
   --spacing: 0.85cqw;
   --radius-lg: 1.9cqw;
   --text-3xs: 2cqw;
+
+  > * {
+    z-index: 3;
+  }
+}
+
+.frimousseBrowser {
+  --left: 15cqw;
+  --top: -13cqh;
+  --rotation: rotateX(16deg) rotateY(-14deg) rotateZ(8deg);
+
+  @media (theme(--breakpoint-sm) <= width < theme(--breakpoint-lg)) {
+    --top: -20cqh;
+  }
+}
+
+.frimousseCode {
+  --left: 0px;
+  --top: 35cqh;
+  --rotation: rotateX(17deg) rotateY(18deg) rotateZ(-8deg);
+
+  @variant lg {
+    --left: -1cqw;
+  }
+}
+
+.frimoussePicker {
+  --left: 45cqw;
+  --top: 22cqh;
+
+  &[frimousse-root] {
+    --rotation: rotateX(14deg) rotateY(-14deg) rotateZ(6deg);
+  }
+
+  @media (theme(--breakpoint-sm) <= width < theme(--breakpoint-lg)) {
+    --top: 26cqh;
+  }
 }
 
 .liveblocksVisual {
@@ -120,5 +180,117 @@
     --radius-lg: 1.83cqw;
     --text-3xs: 2cqw;
     --perspective-far: 230cqw;
+  }
+}
+
+.liveblocksInbox {
+  --left: calc(var(--right) - 7cqw - 2%);
+  --top: -15cqh;
+  --rotation: rotateX(14deg) rotateY(-6deg) rotateZ(4deg);
+
+  @media (theme(--breakpoint-sm) <= width < theme(--breakpoint-lg)) {
+    --top: -21cqh;
+  }
+}
+
+.liveblocksCode {
+  --left: calc(6cqw + 2%);
+  --top: 14cqh;
+  --rotation: rotateX(16deg) rotateY(18deg) rotateZ(-6deg);
+
+  @media (theme(--breakpoint-sm) <= width < theme(--breakpoint-lg)) {
+    --top: 10cqh;
+  }
+}
+
+.liveblocksThread {
+  --left: calc(2cqw + var(--spacing) * 2);
+  --top: calc(var(--bottom) - 16cqh);
+  --rotation: rotateX(26deg) rotateY(14deg) rotateZ(-8deg);
+}
+
+.liveblocksChat {
+  --left: calc(var(--right) - 5cqw);
+  --top: calc(var(--bottom) + 3cqh);
+  --rotation: rotateX(16deg) rotateY(-18deg) rotateZ(9deg);
+
+  @media (theme(--breakpoint-sm) <= width < theme(--breakpoint-lg)) {
+    --top: calc(var(--bottom) - 3cqh);
+  }
+}
+
+.liveblocksProduct {
+  --left: 2%;
+  --top: var(--bottom);
+  --rotation: rotateX(26deg) rotateY(22deg) rotateZ(-12deg);
+
+  @variant lg {
+    --top: calc(var(--bottom) + --spacing(4));
+  }
+}
+
+.liveblocksMarketing {
+  --left: calc(var(--right) - 2%);
+  --top: 0px;
+  --rotation: rotateX(18deg) rotateY(-16deg) rotateZ(8deg);
+}
+
+.liveblocksDevTools {
+  --left: calc(var(--right) - 18cqw);
+  --top: 53cqh;
+  --rotation: rotateX(16deg) rotateY(-18deg) rotateZ(8deg);
+
+  @variant sm {
+    --left: calc(var(--right) - 9cqw);
+    --top: calc(var(--bottom) + 15cqh);
+  }
+
+  @variant lg {
+    --left: calc(var(--right) - 8.5cqw);
+    --top: calc(var(--bottom) + 11.5cqh);
+  }
+}
+
+.framerBrowser {
+  transform: perspective(var(--perspective-far)) translateX(-2%) rotateX(16deg)
+    rotateY(-20deg) rotateZ(8deg);
+}
+
+.framerMotionOriginal {
+  --left: 2%;
+  --top: 0px;
+  --rotation: rotateX(12deg) rotateY(16deg) rotateZ(-4deg);
+
+  @variant lg {
+    --top: calc(-1 * --spacing(10));
+  }
+}
+
+.framerMotionRedesign {
+  --left: calc(var(--right) - 2%);
+  --top: var(--bottom);
+  --rotation: rotateX(18deg) rotateY(-20deg) rotateZ(8deg);
+
+  @variant lg {
+    --top: calc(var(--bottom) + --spacing(2));
+  }
+}
+
+.sketchPhones {
+  --offset-y: calc(-1 * --spacing(12));
+
+  transform: perspective(var(--perspective-far)) translate(-2%, var(--offset-y))
+    rotateX(6deg) rotateY(-12deg) rotateZ(4deg);
+
+  @variant sm {
+    --offset-y: 0px;
+  }
+
+  @variant md {
+    --offset-y: calc(50% - 50cqh - --spacing(16));
+  }
+
+  @variant lg {
+    --offset-y: calc(50% - 50cqh - --spacing(22));
   }
 }

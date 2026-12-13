@@ -113,7 +113,7 @@ export function FrimoussePicker({
         aria-label="Frimousse emoji picker"
         className={clsx(
           className,
-          "shadow-floaty dark:highlight-invert focusable @container flex rotate-x-14 -rotate-y-14 rotate-z-6 flex-col overflow-hidden rounded-[3cqw] bg-white text-gray-950 dark:bg-gray-900 dark:text-gray-50"
+          "shadow-floaty dark:highlight-invert focusable @container flex flex-col overflow-hidden rounded-[3cqw] bg-white text-gray-950 dark:bg-gray-900 dark:text-gray-50"
         )}
         onEmojiSelect={(emoji) => {
           launchEmojiBurst(burstRef.current, emoji.emoji)

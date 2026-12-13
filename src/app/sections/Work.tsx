@@ -356,13 +356,17 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
           <div className="xs:pt-10 xs:pb-18 relative flex flex-1 items-center justify-center px-[min(3rem,14%)] pt-8 pb-16 sm:-ml-8 sm:basis-1/2 sm:p-0 lg:-ml-6">
             <div
               className={clsx(
+                styles.panels,
                 styles.frimousseVisual,
-                "perspective-far @container relative z-3 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none"
+                "relative aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none"
               )}
             >
               <Browser
                 aria-hidden
-                className="lg:*:backdrop-filter-none absolute top-[-13%] left-[15%] w-[72%] rotate-x-16 -rotate-y-14 rotate-z-8 sm:max-lg:top-[-20%]"
+                className={clsx(
+                  styles.frimousseBrowser,
+                  "lg:*:backdrop-filter-none w-[72%]"
+                )}
                 title="frimousse.liveblocks.io"
               >
                 <LazyVideo
@@ -378,7 +382,7 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                 />
               </Browser>
               <Code
-                className="absolute top-[35%] left-0 w-3/5 rotate-x-17 rotate-y-18 -rotate-z-8 text-[1.67cqw] lg:left-[-1%]"
+                className={clsx(styles.frimousseCode, "w-3/5 text-[1.67cqw]")}
                 lang="tsx"
                 title="Picker.tsx"
               >
@@ -397,7 +401,12 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                   }
                 `}
               </Code>
-              <FrimoussePicker className="absolute top-[22%] left-[45%] aspect-[0.842] w-[55%] sm:w-[52%] sm:max-lg:top-[26%]" />
+              <FrimoussePicker
+                className={clsx(
+                  styles.frimoussePicker,
+                  "aspect-[0.842] w-[55%] sm:w-[52%]"
+                )}
+              />
             </div>
           </div>
         </div>
@@ -497,14 +506,20 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
             </p>
           </div>
           <div className="xs:pt-12 xs:pb-14 relative flex flex-1 items-center justify-center px-10 pt-8 pb-12 sm:basis-1/3 sm:p-0 lg:-mr-12 lg:basis-1/2">
-            <div className="@container relative z-2 aspect-9/7 w-full max-sm:max-w-100 sm:absolute sm:max-lg:-right-14 sm:max-lg:-left-8 sm:max-lg:w-auto">
+            <div className="@container relative aspect-9/7 w-full max-sm:max-w-100 sm:absolute sm:max-lg:-right-14 sm:max-lg:-left-8 sm:max-lg:w-auto">
               <div
                 className={clsx(
+                  styles.panels,
                   styles.liveblocksVisual,
-                  "perspective-far pointer-events-none absolute inset-0"
+                  "pointer-events-none absolute inset-0"
                 )}
               >
-                <div className="shadow-floaty pointer-events-auto absolute top-[-15%] right-[7%] aspect-460/447 w-[42%] translate-x-[-2%] rotate-x-14 -rotate-y-6 rotate-z-4 overflow-hidden rounded-[2.6087%/2.6846%] sm:max-lg:top-[-21%]">
+                <div
+                  className={clsx(
+                    styles.liveblocksInbox,
+                    "shadow-floaty pointer-events-auto aspect-460/447 w-[42%] overflow-hidden rounded-[2.6087%/2.6846%]"
+                  )}
+                >
                   <div
                     className={clsx(
                       styles.scrollGradient,
@@ -521,7 +536,10 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                   </div>
                 </div>
                 <Code
-                  className="pointer-events-auto absolute top-[14%] left-[6%] h-[60%] w-[52%] translate-x-[2%] rotate-x-16 rotate-y-18 -rotate-z-6 text-[1.175cqw] sm:max-lg:top-[10%] lg:text-[0.32rem]"
+                  className={clsx(
+                    styles.liveblocksCode,
+                    "pointer-events-auto h-[60%] w-[52%] text-[1.175cqw] lg:text-[0.32rem]"
+                  )}
                   lang="tsx"
                   title="Primitives.tsx"
                 >
@@ -547,7 +565,12 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                     }
                   `}
                 </Code>
-                <div className="pointer-events-auto absolute bottom-[16%] left-[2%] aspect-648/463 w-[54%] translate-x-2 rotate-x-26 rotate-y-14 -rotate-z-8">
+                <div
+                  className={clsx(
+                    styles.liveblocksThread,
+                    "pointer-events-auto aspect-648/463 w-[54%]"
+                  )}
+                >
                   <div className="shadow-floaty absolute bottom-[15.982%] left-[32.4074%] z-1 aspect-135/253 w-[20.833%] overflow-hidden rounded-[6.6667%/3.5573%]">
                     <Image
                       alt="A list of mention suggestions"
@@ -572,7 +595,12 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                     </div>
                   </div>
                 </div>
-                <div className="shadow-floaty absolute right-[5%] bottom-[-3%] aspect-24/31 w-[48%] rotate-x-16 -rotate-y-18 rotate-z-9 rounded-[5.5556%/4.3011%] bg-white sm:max-lg:bottom-[3%]">
+                <div
+                  className={clsx(
+                    styles.liveblocksChat,
+                    "shadow-floaty aspect-24/31 w-[48%] rounded-[5.5556%/4.3011%] bg-white"
+                  )}
+                >
                   <LazyVideo
                     aria-label="An AI chat checking showtimes and reserving two seats for Mean Girls"
                     autoPlay="in-view"
@@ -677,9 +705,17 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
             </p>
           </div>
           <div className="xs:pb-16 relative flex flex-1 items-center justify-center px-12 pb-14 sm:-ml-12 sm:basis-1/3 sm:p-0 lg:basis-1/2">
-            <div className="perspective-far pointer-events-none relative z-2 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none lg:aspect-9/7">
+            <div
+              className={clsx(
+                styles.panels,
+                "pointer-events-none relative aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none lg:aspect-9/7"
+              )}
+            >
               <Browser
-                className="pointer-events-auto absolute bottom-0 left-0 w-[65%] translate-x-[2%] rotate-x-26 rotate-y-22 -rotate-z-12 lg:-bottom-4 lg:w-[75%]"
+                className={clsx(
+                  styles.liveblocksProduct,
+                  "pointer-events-auto w-[65%] lg:w-[75%]"
+                )}
                 title="liveblocks.io"
               >
                 <div className="relative aspect-920/560 bg-black">
@@ -697,7 +733,10 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                 </div>
               </Browser>
               <Browser
-                className="pointer-events-auto absolute top-0 right-0 w-[65%] translate-x-[-2%] rotate-x-18 -rotate-y-16 rotate-z-8 lg:top-0 lg:w-[75%]"
+                className={clsx(
+                  styles.liveblocksMarketing,
+                  "pointer-events-auto w-[65%] lg:w-[75%]"
+                )}
                 title="liveblocks.io"
               >
                 <div className="relative aspect-920/560 bg-black">
@@ -715,7 +754,10 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                 </div>
               </Browser>
               <Browser
-                className="pointer-events-auto absolute top-[53%] right-[18%] w-[29%] rotate-x-16 -rotate-y-18 rotate-z-8 sm:top-auto sm:right-[9%] sm:bottom-[-15%] sm:w-[31.5%] lg:right-[8.5%] lg:bottom-[-11.5%] lg:w-[28%]"
+                className={clsx(
+                  styles.liveblocksDevTools,
+                  "pointer-events-auto w-[29%] sm:w-[31.5%] lg:w-[28%]"
+                )}
                 popup
                 title="DevTools"
               >
@@ -768,9 +810,9 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
             </p>
           </div>
           <div className="relative flex flex-1 items-center justify-center p-12 pt-0 pb-16 sm:-mr-12 sm:basis-1/3 sm:p-0 lg:-mr-12 lg:basis-1/2">
-            <div className="perspective-far z-2 flex w-full max-w-sm items-center sm:absolute sm:inset-0 sm:max-w-none lg:-bottom-20">
+            <div className="flex w-full max-w-sm items-center sm:absolute sm:inset-0 sm:max-w-none lg:-bottom-20">
               <Browser
-                className="w-full translate-x-[-2%] rotate-x-16 -rotate-y-20 rotate-z-8"
+                className={clsx(styles.framerBrowser, "z-2 w-full")}
                 standalone
                 title="framer.com"
               >
@@ -817,56 +859,63 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
             </p>
           </div>
           <div className="relative flex flex-1 items-center justify-center p-12 pt-0 sm:-ml-12 sm:aspect-auto sm:basis-1/3 sm:p-0 lg:basis-1/2">
-            <div className="relative z-2 aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none lg:aspect-9/7">
-              <div className="perspective-far pointer-events-none absolute inset-0">
-                <Browser
-                  className="pointer-events-auto absolute top-0 left-0 w-[60%] translate-x-[2%] rotate-x-12 rotate-y-16 -rotate-z-4 lg:-top-10 lg:w-[80%]"
-                  title={
-                    <>
-                      framer.com
-                      <span className="text-black/20 dark:text-white/20">
-                        /motion
-                      </span>
-                    </>
-                  }
-                >
-                  <div className="relative aspect-920/560 bg-black">
-                    <Image
-                      alt="The Framer Motion website"
-                      className="absolute h-full w-full object-cover"
-                      src={framerMotion}
-                      width="350"
-                    />
-                  </div>
-                </Browser>
-              </div>
-              <div className="perspective-far pointer-events-none absolute inset-0">
-                <Browser
-                  className="pointer-events-auto absolute right-0 bottom-0 w-[80%] translate-x-[-2%] rotate-x-18 -rotate-y-20 rotate-z-8 lg:-bottom-2"
-                  title={
-                    <>
-                      framer.com
-                      <span className="text-black/20 dark:text-white/20">
-                        /motion
-                      </span>
-                    </>
-                  }
-                >
-                  <div className="relative aspect-920/560 bg-black">
-                    <LazyVideo
-                      autoPlay="in-view"
-                      className="absolute h-full w-full object-cover"
-                      loop
-                      muted
-                      playsInline
-                      poster="/work/framer-motion/video.webp"
-                      preload="metadata"
-                      src="/work/framer-motion/video.mp4"
-                      tabIndex={-1}
-                    />
-                  </div>
-                </Browser>
-              </div>
+            <div
+              className={clsx(
+                styles.panels,
+                "pointer-events-none relative aspect-4/3 w-full max-w-sm sm:absolute sm:max-w-none lg:aspect-9/7"
+              )}
+            >
+              <Browser
+                className={clsx(
+                  styles.framerMotionOriginal,
+                  "pointer-events-auto w-[60%] lg:w-[80%]"
+                )}
+                title={
+                  <>
+                    framer.com
+                    <span className="text-black/20 dark:text-white/20">
+                      /motion
+                    </span>
+                  </>
+                }
+              >
+                <div className="relative aspect-920/560 bg-black">
+                  <Image
+                    alt="The Framer Motion website"
+                    className="absolute h-full w-full object-cover"
+                    src={framerMotion}
+                    width="350"
+                  />
+                </div>
+              </Browser>
+              <Browser
+                className={clsx(
+                  styles.framerMotionRedesign,
+                  "pointer-events-auto w-[80%]"
+                )}
+                title={
+                  <>
+                    framer.com
+                    <span className="text-black/20 dark:text-white/20">
+                      /motion
+                    </span>
+                  </>
+                }
+              >
+                <div className="relative aspect-920/560 bg-black">
+                  <LazyVideo
+                    autoPlay="in-view"
+                    className="absolute h-full w-full object-cover"
+                    loop
+                    muted
+                    playsInline
+                    poster="/work/framer-motion/video.webp"
+                    preload="metadata"
+                    src="/work/framer-motion/video.mp4"
+                    tabIndex={-1}
+                  />
+                </div>
+              </Browser>
             </div>
           </div>
         </div>
@@ -902,8 +951,13 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
               customization, showcasing advanced Symbols use cases.
             </p>
           </div>
-          <div className="perspective-far relative z-2 flex flex-1 items-center justify-center max-sm:-mb-6 sm:-mr-12 sm:basis-1/3">
-            <div className="mx-12 mt-0 mb-24 grid aspect-square w-full max-w-sm translate-x-[-2%] rotate-x-6 -rotate-y-12 rotate-z-4 grid-cols-2 gap-8 sm:absolute sm:m-0 sm:max-w-88 md:-top-16 lg:-top-22 lg:grid-cols-[1fr_1.2fr]">
+          <div className="md:@container-size relative flex flex-1 items-center justify-center max-sm:-mb-6 sm:-mr-12 sm:basis-1/3">
+            <div
+              className={clsx(
+                styles.sketchPhones,
+                "relative z-2 m-12 grid aspect-square w-full max-w-sm grid-cols-2 gap-8 sm:absolute sm:m-0 sm:max-w-88 lg:grid-cols-[1fr_1.2fr]"
+              )}
+            >
               <Phone
                 className="relative -mb-8 self-end max-sm:backdrop-blur-none md:-mb-16"
                 direction="right"
@@ -958,7 +1012,7 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
             </p>
           </div>
           <div className="relative flex flex-1 items-center justify-center p-12 pt-0 sm:-ml-12 sm:aspect-auto sm:basis-1/3 sm:p-0 lg:basis-1/2">
-            <div className="perspective-far drop-shadow-floaty pointer-events-none relative z-2 aspect-4/3 w-full max-w-sm bg-green-600/0 sm:absolute sm:max-w-none lg:aspect-9/7">
+            <div className="drop-shadow-floaty pointer-events-none relative z-2 aspect-4/3 w-full max-w-sm bg-green-600/0 sm:absolute sm:max-w-none lg:aspect-9/7">
               <Headset className="pointer-events-auto absolute top-[16%] w-[90%] -rotate-z-6">
                 <LazyVideo
                   autoPlay="in-view"
