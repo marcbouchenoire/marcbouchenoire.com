@@ -616,7 +616,7 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
               Liveblocks
             </h3>
             <p className="leading-relaxed text-pretty text-blue-100 dark:text-blue-900/80">
-              I was also involved in various other areas of{" "}
+              I’m also involved in various other areas of{" "}
               <a href="https://liveblocks.io/" rel="noreferrer" target="_blank">
                 Liveblocks
               </a>

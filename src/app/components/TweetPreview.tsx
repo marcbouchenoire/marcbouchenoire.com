@@ -5,7 +5,7 @@ import { clsx } from "clsx"
 import { AnimatePresence, MotionConfig, motion } from "motion/react"
 import Image from "next/image"
 import portrait from "public/portrait.jpg"
-import { type ComponentProps, Fragment } from "react"
+import { type ComponentProps, Fragment, useRef } from "react"
 import { METADATA } from "src/metadata"
 import { TWEETS, type Tweet } from "../data/tweets"
 import styles from "./TweetPreview.module.css"
@@ -21,7 +21,8 @@ interface TweetPreviewLinkProps extends ComponentProps<"a"> {
 }
 
 /**
- * A link that previews a tweet on hover or focus.
+ * A link that previews a tweet on mouse hover. Keyboard focus also opens
+ * the preview when the primary input supports hover.
  *
  * @param props - A set of `a` props.
  * @param props.tweet - Which tweet to link to and preview.
@@ -164,12 +165,38 @@ function TweetPreview({ tweet }: { tweet: Tweet }) {
  *
  * @param props - A set of `div` props.
  */
-export function TweetPreviewRoot(props: ComponentProps<"div">) {
+export function TweetPreviewRoot({
+  onPointerOver,
+  ...props
+}: ComponentProps<"div">) {
+  const isMousePointer = useRef(false)
+
   return (
-    <PreviewCard.Root<Tweet>>
+    <PreviewCard.Root<Tweet>
+      onOpenChange={(open, details) => {
+        if (!open) {
+          return
+        }
+
+        const canPreview =
+          details.reason === "trigger-hover"
+            ? isMousePointer.current
+            : window.matchMedia("(hover: hover)").matches
+
+        if (!canPreview) {
+          details.cancel()
+        }
+      }}
+    >
       {({ payload: tweet }) => (
         <Fragment key="content">
-          <div {...props} />
+          <div
+            onPointerOver={(event) => {
+              isMousePointer.current = event.pointerType === "mouse"
+              onPointerOver?.(event)
+            }}
+            {...props}
+          />
           <PreviewCard.Portal>
             <PreviewCard.Positioner
               className="z-50 data-anchor-hidden:invisible"
