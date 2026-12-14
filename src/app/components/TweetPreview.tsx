@@ -2,6 +2,7 @@
 
 import { PreviewCard } from "@base-ui/react/preview-card"
 import { clsx } from "clsx"
+import { AnimatePresence, MotionConfig, motion } from "motion/react"
 import Image from "next/image"
 import portrait from "public/portrait.jpg"
 import type { ComponentProps } from "react"
@@ -47,6 +48,117 @@ export function TweetPreviewLink({
   )
 }
 
+function TweetPreview({ tweet }: { tweet: Tweet }) {
+  return (
+    <MotionConfig
+      transition={{
+        layout: { type: "spring", duration: 0.3, bounce: 0 },
+        opacity: { duration: 0.15 }
+      }}
+    >
+      <PreviewCard.Popup
+        className={styles.popup}
+        render={(props, { transitionStatus }) => {
+          const animateLayout = transitionStatus !== "starting"
+          const layout = animateLayout && "position"
+
+          return (
+            <div {...props}>
+              <motion.div
+                className="highlight dark:highlight-invert shadow-floaty dark:bg-gray-850 squircle-3xl relative flex w-84 max-w-(--available-width) flex-col gap-3 bg-white p-3.5 text-gray-900 dark:text-gray-50"
+                layout={animateLayout}
+              >
+                <motion.div
+                  className="relative flex items-baseline gap-2.5"
+                  layout={layout}
+                >
+                  <a
+                    className="group focusable flex min-w-0 items-baseline gap-2.5 rounded-xs"
+                    href={PROFILE_URL}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    <Image
+                      alt=""
+                      className="size-7.5 shrink-0 self-center rounded-full"
+                      src={portrait}
+                      width="30"
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm leading-tight font-semibold group-hover:underline">
+                        {METADATA.name}
+                      </p>
+                      <p className="truncate text-xs text-gray-500 dark:text-gray-400">
+                        {METADATA.twitter}
+                      </p>
+                    </div>
+                  </a>
+                  <AnimatePresence
+                    anchorX="right"
+                    initial={false}
+                    mode="popLayout"
+                  >
+                    <motion.span
+                      animate={{ opacity: 1 }}
+                      className="ml-auto shrink-0 text-xs leading-5 text-gray-500 dark:text-gray-400"
+                      exit={{ opacity: 0 }}
+                      initial={{ opacity: 0 }}
+                      key={tweet.id}
+                    >
+                      {tweet.date}
+                    </motion.span>
+                  </AnimatePresence>
+                </motion.div>
+                <motion.div className="relative shrink-0" layout={layout}>
+                  <AnimatePresence initial={false} mode="popLayout">
+                    <motion.p
+                      animate={{ opacity: 1 }}
+                      className="text-[0.8125rem] leading-snug text-pretty whitespace-pre-line"
+                      exit={{ opacity: 0 }}
+                      initial={{ opacity: 0 }}
+                      key={tweet.id}
+                    >
+                      {tweet.text}
+                    </motion.p>
+                  </AnimatePresence>
+                </motion.div>
+                <motion.a
+                  aria-label="View post on 𝕏 (formerly Twitter)"
+                  className="focusable highlight dark:highlight-invert relative aspect-8/5 min-h-0 w-full overflow-hidden rounded-lg"
+                  href={TWEET_URL(tweet)}
+                  layout={layout}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <AnimatePresence initial={false}>
+                    <motion.video
+                      animate={{
+                        opacity: 1,
+                        zIndex: 0,
+                        transition: { duration: 0 }
+                      }}
+                      autoPlay
+                      className="absolute inset-0 size-full object-cover"
+                      exit={{ opacity: 0, zIndex: 1 }}
+                      key={tweet.id}
+                      loop
+                      muted
+                      playsInline
+                      poster={`/work/tweets/${tweet.id}.webp`}
+                      src={`/work/tweets/${tweet.id}.mp4`}
+                      tabIndex={-1}
+                    />
+                  </AnimatePresence>
+                </motion.a>
+              </motion.div>
+            </div>
+          )
+        }}
+      />
+    </MotionConfig>
+  )
+}
+
 /**
  * A tweet preview card.
  *
@@ -66,65 +178,7 @@ export function TweetPreviewRoot(props: ComponentProps<"div">) {
               side="top"
               sideOffset={10}
             >
-              <PreviewCard.Popup
-                className={clsx(
-                  styles.popup,
-                  "highlight dark:highlight-invert shadow-floaty dark:bg-gray-850 squircle-3xl relative flex w-84 max-w-(--available-width) flex-col gap-3 bg-white p-3.5 text-gray-900 dark:text-gray-50"
-                )}
-              >
-                {tweet ? (
-                  <>
-                    <div className="flex items-baseline gap-2.5">
-                      <a
-                        className="group focusable flex min-w-0 items-baseline gap-2.5 rounded-xs"
-                        href={PROFILE_URL}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        <Image
-                          alt=""
-                          className="size-7.5 shrink-0 self-center rounded-full"
-                          src={portrait}
-                          width="30"
-                        />
-                        <div className="min-w-0">
-                          <p className="truncate text-sm leading-tight font-semibold group-hover:underline">
-                            {METADATA.name}
-                          </p>
-                          <p className="truncate text-xs text-gray-500 dark:text-gray-400">
-                            {METADATA.twitter}
-                          </p>
-                        </div>
-                      </a>
-                      <span className="ml-auto shrink-0 text-xs leading-5 text-gray-500 dark:text-gray-400">
-                        {tweet.date}
-                      </span>
-                    </div>
-                    <p className="shrink-0 text-[0.8125rem] leading-snug text-pretty whitespace-pre-line">
-                      {tweet.text}
-                    </p>
-                    <a
-                      aria-label="View tweet on X"
-                      className="focusable highlight dark:highlight-invert relative aspect-8/5 min-h-0 w-full overflow-hidden rounded-lg"
-                      href={TWEET_URL(tweet)}
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      <video
-                        autoPlay
-                        className="size-full object-cover"
-                        key={tweet.id}
-                        loop
-                        muted
-                        playsInline
-                        poster={`/work/tweets/${tweet.id}.webp`}
-                        src={`/work/tweets/${tweet.id}.mp4`}
-                        tabIndex={-1}
-                      />
-                    </a>
-                  </>
-                ) : null}
-              </PreviewCard.Popup>
+              {tweet ? <TweetPreview tweet={tweet} /> : null}
             </PreviewCard.Positioner>
           </PreviewCard.Portal>
         </>
