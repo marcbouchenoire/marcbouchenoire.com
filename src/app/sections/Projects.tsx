@@ -41,23 +41,18 @@ async function ProjectDetails({
       <span className="flex items-center">
         <svg
           className="mr-1 -ml-px flex-none"
+          fill="none"
           height="20"
           role="presentation"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
           width="20"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <path
-            clipRule="evenodd"
-            d="M10 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm-7 5a7 7 0 1 1 14 0 7 7 0 0 1-14 0Z"
-            fill="currentColor"
-            fillRule="evenodd"
-          />
-          <path
-            clipRule="evenodd"
-            d="M10 6a1 1 0 0 1 1 1v2.382l1.447.724a1 1 0 1 1-.894 1.788l-2-1A1 1 0 0 1 9 10V7a1 1 0 0 1 1-1Z"
-            fill="currentColor"
-            fillRule="evenodd"
-          />
+          <circle cx="10" cy="10" r="6" />
+          <path d="M10 7v3l2 1" />
         </svg>
         <time dateTime={parsedDate.toISOString()}>{formattedDate}</time>
       </span>
@@ -65,17 +60,17 @@ async function ProjectDetails({
         <span className="flex items-center">
           <svg
             className="mr-1 -ml-px flex-none"
+            fill="none"
             height="20"
             role="presentation"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="1.5"
             width="20"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <path
-              clipRule="evenodd"
-              d="M10 3a1 1 0 0 1 .905.575l1.628 3.467 3.619.556a1 1 0 0 1 .563 1.687l-2.647 2.712.627 3.842a1 1 0 0 1-1.47 1.036L10 15.092l-3.224 1.783a1 1 0 0 1-1.47-1.036l.626-3.842-2.647-2.712a1 1 0 0 1 .563-1.687l3.62-.556 1.627-3.467A1 1 0 0 1 10 3Zm0 3.353-.949 2.021a1 1 0 0 1-.753.564l-2.224.342 1.642 1.68a1 1 0 0 1 .271.86l-.376 2.308 1.905-1.054a1 1 0 0 1 .968 0l1.905 1.054-.376-2.308a1 1 0 0 1 .271-.86l1.642-1.68-2.224-.342a1 1 0 0 1-.753-.564L10 6.354Z"
-              fill="currentColor"
-              fillRule="evenodd"
-            />
+            <polygon points="10,4 11.86,7.95 16,8.59 13,11.66 13.71,16 10,13.95 6.29,16 7,11.66 4,8.59 8.14,7.95" />
           </svg>
           <span>{repository.stars}</span>
         </span>
