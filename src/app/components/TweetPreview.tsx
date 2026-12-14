@@ -5,7 +5,7 @@ import { clsx } from "clsx"
 import { AnimatePresence, MotionConfig, motion } from "motion/react"
 import Image from "next/image"
 import portrait from "public/portrait.jpg"
-import type { ComponentProps } from "react"
+import { type ComponentProps, Fragment } from "react"
 import { METADATA } from "src/metadata"
 import { TWEETS, type Tweet } from "../data/tweets"
 import styles from "./TweetPreview.module.css"
@@ -168,7 +168,7 @@ export function TweetPreviewRoot(props: ComponentProps<"div">) {
   return (
     <PreviewCard.Root<Tweet>>
       {({ payload: tweet }) => (
-        <>
+        <Fragment key="content">
           <div {...props} />
           <PreviewCard.Portal>
             <PreviewCard.Positioner
@@ -181,7 +181,7 @@ export function TweetPreviewRoot(props: ComponentProps<"div">) {
               {tweet ? <TweetPreview tweet={tweet} /> : null}
             </PreviewCard.Positioner>
           </PreviewCard.Portal>
-        </>
+        </Fragment>
       )}
     </PreviewCard.Root>
   )
