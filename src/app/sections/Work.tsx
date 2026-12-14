@@ -517,7 +517,7 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                 <div
                   className={clsx(
                     styles.liveblocksInbox,
-                    "shadow-floaty pointer-events-auto aspect-460/447 w-[42%] overflow-hidden rounded-[2.6087%/2.6846%]"
+                    "shadow-floaty pointer-events-auto aspect-460/447 w-[42%] overflow-hidden rounded-[calc(2.6087%+2px)/calc(2.6846%+2px)]"
                   )}
                 >
                   <div
@@ -571,7 +571,12 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                     "pointer-events-auto aspect-648/463 w-[54%]"
                   )}
                 >
-                  <div className="shadow-floaty absolute bottom-[15.982%] left-[32.4074%] z-1 aspect-135/253 w-[20.833%] overflow-hidden rounded-[6.6667%/3.5573%]">
+                  <div
+                    className={clsx(
+                      styles.liveblocksMentionSuggestions,
+                      "shadow-floaty absolute bottom-[15.982%] left-[32.4074%] z-1 aspect-135/253 w-[20.833%] overflow-hidden rounded-[6.6667%/3.5573%]"
+                    )}
+                  >
                     <Image
                       alt="A list of mention suggestions"
                       className="absolute h-full w-full object-cover"
@@ -579,7 +584,7 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                       width="60"
                     />
                   </div>
-                  <div className="shadow-floaty absolute h-full w-full overflow-hidden rounded-[1.8518%/2.5918%]">
+                  <div className="shadow-floaty absolute h-full w-full overflow-hidden rounded-[calc(1.8518%+4px)/calc(2.5918%+4px)]">
                     <div
                       className={clsx(
                         styles.scrollGradient,

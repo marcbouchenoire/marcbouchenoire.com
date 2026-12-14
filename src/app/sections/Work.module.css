@@ -10,6 +10,21 @@
   }
 }
 
+@keyframes mention-suggestions {
+  0%,
+  60%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+
+  64%,
+  95% {
+    opacity: 0;
+    transform: translateY(4%) scale(0.94);
+  }
+}
+
 .phoneShadow {
   @apply before:absolute before:inset-0 before:rounded-[inherit];
 
@@ -207,6 +222,13 @@
   --left: calc(2cqw + var(--spacing) * 2);
   --top: calc(var(--bottom) - 16cqh);
   --rotation: rotateX(26deg) rotateY(14deg) rotateZ(-8deg);
+}
+
+.liveblocksMentionSuggestions {
+  @variant motion-safe {
+    transform-origin: bottom left;
+    animation: 5s ease-in-out infinite mention-suggestions;
+  }
 }
 
 .liveblocksChat {
