@@ -1,4 +1,4 @@
-import type { PropsWithChildren, ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 
 export interface Tweet {
   /**
@@ -17,11 +17,16 @@ export interface Tweet {
   text: ReactNode
 }
 
-function Highlight({ children }: PropsWithChildren) {
+function TweetLink({ href, children }: ComponentProps<"a">) {
   return (
-    <span className="text-twitter dark:text-twitter-dark underline decoration-current/50 underline-offset-2">
+    <a
+      className="focusable text-twitter dark:text-twitter-dark rounded-xs underline decoration-current/50 underline-offset-2 hover:decoration-current"
+      href={href}
+      rel="noreferrer"
+      target="_blank"
+    >
       {children}
-    </span>
+    </a>
   )
 }
 
@@ -32,9 +37,11 @@ export const TWEETS = {
     text: (
       <>
         We’re open-sourcing Frimousse—a lightweight, unstyled (but with a{" "}
-        <Highlight>@shadcn</Highlight>/ui version too), and composable emoji
-        picker for React. 😊{"\n\n"}
-        <Highlight>frimousse.liveblocks.io</Highlight>
+        <TweetLink href="https://x.com/shadcn">@shadcn</TweetLink>/ui version
+        too), and composable emoji picker for React. 😊{"\n\n"}
+        <TweetLink href="https://frimousse.liveblocks.io">
+          frimousse.liveblocks.io
+        </TweetLink>
       </>
     )
   },
@@ -53,7 +60,9 @@ export const TWEETS = {
     date: "Sep 10, 2026",
     text: (
       <>
-        We made a new <Highlight>liveblocks.io</Highlight> 3D hero 💧
+        We made a new{" "}
+        <TweetLink href="https://liveblocks.io">liveblocks.io</TweetLink> 3D
+        hero 💧
       </>
     )
   },
@@ -62,7 +71,8 @@ export const TWEETS = {
     date: "Jun 12, 2024",
     text: (
       <>
-        New <Highlight>liveblocks.io</Highlight>, new multiplayer hero. 🎲
+        New <TweetLink href="https://liveblocks.io">liveblocks.io</TweetLink>,
+        new multiplayer hero. 🎲
       </>
     )
   },
@@ -72,7 +82,7 @@ export const TWEETS = {
     text: (
       <>
         We made another multiplayer grid for the new{" "}
-        <Highlight>liveblocks.io</Highlight>. 🫧
+        <TweetLink href="https://liveblocks.io">liveblocks.io</TweetLink>. 🫧
       </>
     )
   },
@@ -83,7 +93,10 @@ export const TWEETS = {
       <>
         Yesterday we released our new examples gallery and its multiplayer
         header background. 🏁{"\n\n"}
-        Give it a try → <Highlight>liveblocks.io/examples</Highlight>
+        Give it a try →{" "}
+        <TweetLink href="https://liveblocks.io/examples">
+          liveblocks.io/examples
+        </TweetLink>
       </>
     )
   },
@@ -94,7 +107,9 @@ export const TWEETS = {
       <>
         🛠️ Introducing Liveblocks DevTools for Chrome, Firefox, and Edge.{"\n\n"}
         A browser extension to inspect your collaborative experiences.{"\n\n"}
-        <Highlight>liveblocks.io/devtools</Highlight>
+        <TweetLink href="https://liveblocks.io/devtools">
+          liveblocks.io/devtools
+        </TweetLink>
       </>
     )
   }

@@ -9,6 +9,9 @@ import { METADATA } from "src/metadata"
 import { TWEETS, type Tweet } from "../data/tweets"
 import styles from "./TweetPreview.module.css"
 
+const PROFILE_URL = `https://x.com/${METADATA.twitter.slice(1)}`
+const TWEET_URL = (tweet: Tweet) => `${PROFILE_URL}/status/${tweet.id}`
+
 interface TweetPreviewLinkProps extends ComponentProps<"a"> {
   /**
    * Which tweet to link to and preview.
@@ -33,9 +36,9 @@ export function TweetPreviewLink({
   return (
     <PreviewCard.Trigger
       className={clsx(className, "decoration-wavy")}
-      closeDelay={100}
+      closeDelay={200}
       delay={100}
-      href={`https://x.com/marcbouchenoire/status/${tweet.id}`}
+      href={TWEET_URL(tweet)}
       payload={tweet}
       rel="noreferrer"
       target="_blank"
@@ -55,7 +58,7 @@ export function TweetPreviewRoot(props: ComponentProps<"div">) {
       {({ payload: tweet }) => (
         <>
           <div {...props} />
-          <PreviewCard.Portal aria-hidden>
+          <PreviewCard.Portal>
             <PreviewCard.Positioner
               className="z-50 data-anchor-hidden:invisible"
               collisionAvoidance={{ side: "none", align: "shift" }}
@@ -71,26 +74,28 @@ export function TweetPreviewRoot(props: ComponentProps<"div">) {
               >
                 {tweet ? (
                   <>
-                    <div
-                      className={clsx(
-                        styles.header,
-                        "flex items-baseline gap-2.5"
-                      )}
-                    >
-                      <Image
-                        alt=""
-                        className="size-7.5 self-center rounded-full"
-                        src={portrait}
-                        width="30"
-                      />
-                      <div className="min-w-0">
-                        <p className="truncate text-sm leading-tight font-semibold">
-                          {METADATA.name}
-                        </p>
-                        <p className="truncate text-xs text-gray-500 dark:text-gray-400">
-                          {METADATA.twitter}
-                        </p>
-                      </div>
+                    <div className="flex items-baseline gap-2.5">
+                      <a
+                        className="group focusable flex min-w-0 items-baseline gap-2.5 rounded-xs"
+                        href={PROFILE_URL}
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        <Image
+                          alt=""
+                          className="size-7.5 shrink-0 self-center rounded-full"
+                          src={portrait}
+                          width="30"
+                        />
+                        <div className="min-w-0">
+                          <p className="truncate text-sm leading-tight font-semibold group-hover:underline">
+                            {METADATA.name}
+                          </p>
+                          <p className="truncate text-xs text-gray-500 dark:text-gray-400">
+                            {METADATA.twitter}
+                          </p>
+                        </div>
+                      </a>
                       <span className="ml-auto shrink-0 text-xs leading-5 text-gray-500 dark:text-gray-400">
                         {tweet.date}
                       </span>
@@ -98,7 +103,13 @@ export function TweetPreviewRoot(props: ComponentProps<"div">) {
                     <p className="shrink-0 text-[0.8125rem] leading-snug text-pretty whitespace-pre-line">
                       {tweet.text}
                     </p>
-                    <div className="highlight dark:highlight-invert relative aspect-8/5 min-h-0 w-full overflow-hidden rounded-lg">
+                    <a
+                      aria-label="View tweet on X"
+                      className="focusable highlight dark:highlight-invert relative aspect-8/5 min-h-0 w-full overflow-hidden rounded-lg"
+                      href={TWEET_URL(tweet)}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
                       <video
                         autoPlay
                         className="size-full object-cover"
@@ -110,7 +121,7 @@ export function TweetPreviewRoot(props: ComponentProps<"div">) {
                         src={`/work/tweets/${tweet.id}.mp4`}
                         tabIndex={-1}
                       />
-                    </div>
+                    </a>
                   </>
                 ) : null}
               </PreviewCard.Popup>
