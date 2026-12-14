@@ -16,6 +16,7 @@
     "lint": "biome lint --write && tsc --noEmit"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@next/safe-image-optimization": "0.0.5",
     "@shikijs/transformers": "^4.6.1",
     "clsx": "^2.1.1",

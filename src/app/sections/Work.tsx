@@ -16,6 +16,7 @@ import {
   type CodeHighlightProps
 } from "../components/CodeHighlight"
 import { FrimoussePicker } from "../components/FrimoussePicker"
+import { TweetPreviewLink, TweetPreviewRoot } from "../components/TweetPreview"
 import { getMonthlyDownloads } from "../data/get-monthly-downloads"
 import styles from "./Work.module.css"
 
@@ -288,38 +289,27 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
 
   return (
     <section className={clsx(className, "overflow-x-clip")} {...props}>
-      <div className="content content-lg *:squircle-xl sm:*:squircle-2xl lg:*:squircle-3xl">
-        <div
-          className={clsx(
-            "relative mb-5 flex flex-col bg-yellow-400 shadow-xl shadow-yellow-400/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-br before:from-amber-500/60 before:to-amber-500/0 sm:mb-8 sm:flex-row-reverse lg:mb-10 dark:bg-orange-300 dark:shadow-orange-400/10 dark:before:bg-linear-to-tl dark:before:from-yellow-300/60 dark:before:to-yellow-300/0",
-            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-yellow-900/20 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-yellow-900/40 **:[a]:focus-visible:ring-yellow-900/20 **:[a]:dark:decoration-orange-900/20 **:[a]:dark:hover:decoration-orange-900/40 **:[a]:dark:focus-visible:ring-orange-900/20"
-          )}
-        >
-          <div className="z-1 flex-1 p-8 selection:bg-yellow-100/70 sm:basis-1/2 sm:p-12 sm:pl-10 dark:selection:bg-orange-900/30">
+      <TweetPreviewRoot className="content content-lg *:squircle-xl sm:*:squircle-2xl lg:*:squircle-3xl">
+        <div className="relative mb-5 flex flex-col bg-yellow-400 shadow-xl shadow-yellow-400/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-br before:from-amber-500/60 before:to-amber-500/0 sm:mb-8 sm:flex-row-reverse lg:mb-10 dark:bg-orange-300 dark:shadow-orange-400/10 dark:before:bg-linear-to-tl dark:before:from-yellow-300/60 dark:before:to-yellow-300/0">
+          <div
+            className={clsx(
+              "z-1 flex-1 p-8 selection:bg-yellow-100/70 sm:basis-1/2 sm:p-12 sm:pl-10 dark:selection:bg-orange-900/30",
+              "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-yellow-900/20 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-yellow-900/40 **:[a]:focus-visible:ring-yellow-900/20 **:[a]:dark:decoration-orange-900/20 **:[a]:dark:hover:decoration-orange-900/40 **:[a]:dark:focus-visible:ring-orange-900/20"
+            )}
+          >
             <h3 className="mb-3 text-lg leading-none font-semibold text-pretty text-yellow-950/90 dark:text-orange-900">
               Frimousse
             </h3>
             <p className="leading-relaxed text-pretty text-yellow-950/80 dark:text-orange-900/80">
               I built an emoji picker for the{" "}
-              <a
-                href="https://liveblocks.io/comments"
-                rel="noreferrer"
-                target="_blank"
-              >
+              <a href="https://liveblocks.io" rel="noreferrer" target="_blank">
                 Liveblocks
               </a>{" "}
               packages and then open-sourced it as a standalone unstyled library
               called{" "}
-              <a
-                href="https://frimousse.liveblocks.io/"
-                rel="noreferrer"
-                target="_blank"
-              >
-                Frimousse
-              </a>
-              . It now gets{" "}
-              {frimousseDownloads ? `${frimousseDownloads}` : "millions of"}{" "}
-              downloads monthly and is used in{" "}
+              <TweetPreviewLink tweet="frimousse">Frimousse</TweetPreviewLink>.
+              It now gets {frimousseDownloads ?? "millions of"} downloads
+              monthly and is used in{" "}
               <a
                 href="https://github.com/TypeCellOS/BlockNote"
                 rel="noreferrer"
@@ -439,13 +429,9 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                 hooks
               </a>
               ,{" "}
-              <a
-                href="https://x.com/marcbouchenoire/status/1720133784966770824"
-                rel="noreferrer"
-                target="_blank"
-              >
-                default styles
-              </a>
+              <TweetPreviewLink tweet="styleSystems">
+                style systems
+              </TweetPreviewLink>
               ,{" "}
               <a
                 href="https://liveblocks.io/docs/products/comments/primitives"
@@ -463,13 +449,9 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                 rich text editing
               </a>
               ,{" "}
-              <a
-                href="https://x.com/marcbouchenoire/status/1953123423359541670"
-                rel="noreferrer"
-                target="_blank"
-              >
+              <TweetPreviewLink tweet="markdownStreaming">
                 Markdown streaming
-              </a>
+              </TweetPreviewLink>
               ,{" "}
               <a
                 href="https://liveblocks.io/docs/api-reference/liveblocks-react-flow"
@@ -662,34 +644,16 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                 gallery
               </a>
               , to building{" "}
-              <a
-                href="https://x.com/marcbouchenoire/status/2098051392497668604"
-                rel="noreferrer"
-                target="_blank"
-              >
+              <TweetPreviewLink tweet="multiplayerCursors">
                 fun
-              </a>{" "}
-              <a
-                href="https://x.com/marcbouchenoire/status/1800908933466587434"
-                rel="noreferrer"
-                target="_blank"
-              >
+              </TweetPreviewLink>{" "}
+              <TweetPreviewLink tweet="multiplayerHero">
                 multiplayer
-              </a>{" "}
-              <a
-                href="https://x.com/marcbouchenoire/status/1622620130998906880"
-                rel="noreferrer"
-                target="_blank"
-              >
+              </TweetPreviewLink>{" "}
+              <TweetPreviewLink tweet="multiplayerGrid">
                 landing
-              </a>{" "}
-              <a
-                href="https://x.com/marcbouchenoire/status/1559853004597202944"
-                rel="noreferrer"
-                target="_blank"
-              >
-                pages
-              </a>
+              </TweetPreviewLink>{" "}
+              <TweetPreviewLink tweet="examplesGallery">pages</TweetPreviewLink>
               ,{" "}
               <a
                 href="https://liveblocks.io/blog/how-to-build-undo-redo-in-a-multiplayer-environment"
@@ -699,13 +663,9 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
                 interactive blog posts
               </a>
               ,{" "}
-              <a
-                href="https://liveblocks.io/devtools"
-                rel="noreferrer"
-                target="_blank"
-              >
+              <TweetPreviewLink tweet="devTools">
                 a DevTools browser extension
-              </a>
+              </TweetPreviewLink>
               , and more.
             </p>
           </div>
@@ -1066,7 +1026,7 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
             </div>
           </div>
         </div>
-      </div>
+      </TweetPreviewRoot>
     </section>
   )
 }
