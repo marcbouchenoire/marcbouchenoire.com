@@ -157,6 +157,12 @@
 }
 
 @layer base {
+  .changing-theme *,
+  .changing-theme *::before,
+  .changing-theme *::after {
+    @apply transition-none!;
+  }
+
   html,
   body {
     @apply max-w-full overflow-x-hidden;

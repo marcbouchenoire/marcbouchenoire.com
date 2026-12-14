@@ -2,7 +2,12 @@
 
 import { PreviewCard } from "@base-ui/react/preview-card"
 import { clsx } from "clsx"
-import { AnimatePresence, MotionConfig, motion } from "motion/react"
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useIsPresent
+} from "motion/react"
 import Image from "next/image"
 import portrait from "public/portrait.jpg"
 import { type ComponentProps, Fragment, useRef } from "react"
@@ -46,6 +51,24 @@ export function TweetPreviewLink({
       target="_blank"
       {...props}
     />
+  )
+}
+
+function TweetText({ tweet }: { tweet: Tweet }) {
+  const isPresent = useIsPresent()
+
+  return (
+    <motion.p
+      animate={{ opacity: 1 }}
+      className={clsx(
+        "text-[0.8125rem] leading-snug text-pretty whitespace-pre-line",
+        !isPresent && "absolute inset-x-0 top-0"
+      )}
+      exit={{ opacity: 0 }}
+      initial={{ opacity: 0 }}
+    >
+      {tweet.text}
+    </motion.p>
   )
 }
 
@@ -94,33 +117,23 @@ function TweetPreview({ tweet }: { tweet: Tweet }) {
                       </p>
                     </div>
                   </a>
-                  <AnimatePresence
-                    anchorX="right"
-                    initial={false}
-                    mode="popLayout"
-                  >
-                    <motion.span
-                      animate={{ opacity: 1 }}
-                      className="ml-auto shrink-0 text-xs leading-5 text-gray-500 dark:text-gray-400"
-                      exit={{ opacity: 0 }}
-                      initial={{ opacity: 0 }}
-                      key={tweet.id}
-                    >
-                      {tweet.date}
-                    </motion.span>
-                  </AnimatePresence>
+                  <span className="ml-auto grid shrink-0 justify-items-end text-xs leading-5 text-gray-500 dark:text-gray-400">
+                    <AnimatePresence initial={false}>
+                      <motion.span
+                        animate={{ opacity: 1 }}
+                        className="col-start-1 row-start-1"
+                        exit={{ opacity: 0 }}
+                        initial={{ opacity: 0 }}
+                        key={tweet.id}
+                      >
+                        {tweet.date}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
                 </motion.div>
                 <motion.div className="relative shrink-0" layout={layout}>
-                  <AnimatePresence initial={false} mode="popLayout">
-                    <motion.p
-                      animate={{ opacity: 1 }}
-                      className="text-[0.8125rem] leading-snug text-pretty whitespace-pre-line"
-                      exit={{ opacity: 0 }}
-                      initial={{ opacity: 0 }}
-                      key={tweet.id}
-                    >
-                      {tweet.text}
-                    </motion.p>
+                  <AnimatePresence initial={false}>
+                    <TweetText key={tweet.id} tweet={tweet} />
                   </AnimatePresence>
                 </motion.div>
                 <motion.a

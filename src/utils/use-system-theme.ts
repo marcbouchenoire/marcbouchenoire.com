@@ -1,5 +1,5 @@
 import { useTheme } from "next-themes"
-import { useCallback, useEffect, useMemo } from "react"
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from "react"
 
 type Theme = "light" | "dark"
 
@@ -53,6 +53,7 @@ function getThemeMediaQuery(theme: Theme) {
  */
 export function useSystemTheme(): [ResolvedTheme, () => void] {
   const { theme, resolvedTheme, setTheme } = useTheme()
+  const previousTheme = useRef(resolvedTheme)
   const isSystemTheme = useMemo(
     () => (theme as SystemTheme) === "system",
     [theme]
@@ -75,6 +76,26 @@ export function useSystemTheme(): [ResolvedTheme, () => void] {
   const handleDarkMediaQueryChange: MediaQueryListCallback = useCallback(() => {
     setTheme("system")
   }, [setTheme])
+
+  useLayoutEffect(() => {
+    if (previousTheme.current === resolvedTheme) {
+      return
+    }
+
+    previousTheme.current = resolvedTheme
+    const root = document.documentElement
+    root.classList.add("changing-theme")
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() =>
+        root.classList.remove("changing-theme")
+      )
+    })
+
+    return () => {
+      cancelAnimationFrame(frame)
+      root.classList.remove("changing-theme")
+    }
+  }, [resolvedTheme])
 
   useEffect(() => {
     if (isSystemTheme) {
