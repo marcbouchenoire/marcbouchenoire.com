@@ -292,7 +292,7 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
         <div
           className={clsx(
             "relative mb-5 flex flex-col bg-yellow-400 shadow-xl shadow-yellow-400/10 before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:bg-linear-to-br before:from-amber-500/60 before:to-amber-500/0 sm:mb-8 sm:flex-row-reverse lg:mb-10 dark:bg-orange-300 dark:shadow-orange-400/10 dark:before:bg-linear-to-tl dark:before:from-yellow-300/60 dark:before:to-yellow-300/0",
-            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-yellow-900/20 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-yellow-900/40 **:[a]:focus-visible:ring-yellow-950/70 **:[a]:dark:decoration-orange-900/20 **:[a]:dark:hover:decoration-orange-900/40 **:[a]:dark:focus-visible:ring-orange-900/20"
+            "**:[a]:focusable **:[a]:rounded-xs **:[a]:font-medium **:[a]:underline **:[a]:decoration-yellow-900/20 **:[a]:decoration-2 **:[a]:underline-offset-2 **:[a]:transition **:[a]:duration-100 **:[a]:hover:decoration-yellow-900/40 **:[a]:focus-visible:ring-yellow-900/20 **:[a]:dark:decoration-orange-900/20 **:[a]:dark:hover:decoration-orange-900/40 **:[a]:dark:focus-visible:ring-orange-900/20"
           )}
         >
           <div className="z-1 flex-1 p-8 selection:bg-yellow-100/70 sm:basis-1/2 sm:p-12 sm:pl-10 dark:selection:bg-orange-900/30">
