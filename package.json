@@ -19,6 +19,7 @@
     "@base-ui/react": "^1.9.0",
     "@next/safe-image-optimization": "0.0.5",
     "@shikijs/transformers": "^4.6.1",
+    "@vercel/blob": "^2.9.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "dedent": "^1.7.2",
