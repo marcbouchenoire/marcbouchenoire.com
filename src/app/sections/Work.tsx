@@ -332,6 +332,10 @@ export async function Work({ className, ...props }: ComponentProps<"section">) {
               <a href="https://buffer.com/" rel="noreferrer" target="_blank">
                 Buffer
               </a>
+              ,{" "}
+              <a href="https://paper.design/" rel="noreferrer" target="_blank">
+                Paper
+              </a>
               , and{" "}
               <a
                 href="https://github.com/NousResearch/hermes-agent"
